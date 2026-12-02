@@ -494,6 +494,7 @@ void CStreaming__Init2_hook()
     *(uint32_t*)(g_libGTASA+(VER_x32 ? 0x00685FA0:0x85EBD8)) = 536870912;
 }
 
+void CrashLog(const char *fmt, ...);
 static int (*CdStreamRead_orig)(int, void*, unsigned int, unsigned int) = nullptr;
 static int CdStreamRead_hook(int ch, void* buf, unsigned int off, unsigned int cnt) {
     uintptr_t* tbl = (uintptr_t*)(g_libGTASA + 0x8EAA40);
