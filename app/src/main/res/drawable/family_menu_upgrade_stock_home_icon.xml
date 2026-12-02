@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android" xmlns:aapt="http://schemas.android.com/aapt"
+    android:height="47dp"
+    android:width="49dp"
+    android:viewportWidth="49"
+    android:viewportHeight="47">
+    <path
+        android:fillColor="@drawable/_family_menu_upgrade_stock_home_icon__0_res_0x7f08035a"
+        android:pathData="M12.875,37.111H18.688V25.444H30.313V37.111H36.125V19.611L24.5,10.861L12.875,19.611V37.111ZM9,41V17.667L24.5,6L40,17.667V41H26.438V29.333H22.563V41H9Z"/>
+</vector>

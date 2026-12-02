@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android" xmlns:aapt="http://schemas.android.com/aapt"
+    android:height="200dp"
+    android:width="350dp"
+    android:viewportWidth="350"
+    android:viewportHeight="200">
+    <path
+        android:fillColor="@drawable/_tablet_contact_black_list_button_bg__0_res_0x7f0805c9"
+        android:pathData="M40,0L310,0A40,40 0,0 1,350 40L350,160A40,40 0,0 1,310 200L40,200A40,40 0,0 1,0 160L0,40A40,40 0,0 1,40 0z"/>
+</vector>

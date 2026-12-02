@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android" xmlns:aapt="http://schemas.android.com/aapt"
+    android:height="136dp"
+    android:width="136dp"
+    android:viewportWidth="136"
+    android:viewportHeight="136">
+    <path
+        android:fillColor="@drawable/_statistic_skill_item_hunger_active_ic__0_res_0x7f080767"
+        android:pathData="M64.17,53.07C64.17,55.95 61.57,59.05 58.26,59.05V107.81C58.26,114.73 49.05,114.73 49.05,107.81V59.05C45.81,59.05 43,56.46 43,52.63V25.8C43,23.42 46.31,23.35 46.31,25.88V45.71H49.05H52.28H52.07V25.73C52.07,23.5 55.1,23.35 55.1,25.8V45.71H61V25.73C61,23.57 64.24,23.5 64.24,25.8V53.07H64.17ZM93,32.01V107.74C93,114.44 83.79,114.37 83.79,107.74V77.73H78.94V32.01C78.86,21.48 93,21.48 93,32.01Z"/>
+</vector>

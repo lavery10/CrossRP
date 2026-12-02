@@ -1,0 +1,1055 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/launcherMain"
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/launcherUiRoot"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:visibility="invisibвle"
+        android:clickable="true"
+        android:focusable="true"
+        android:clipChildren="false"
+        android:clipToPadding="false"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/mainContent"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="@drawable/test"
+            android:focusable="true"
+            android:clickable="true"
+            android:clipChildren="false"
+            android:clipToPadding="false"
+            android:clipToOutline="false">
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/header"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:background="@drawable/launcher_lobby_header_background"
+                android:clipChildren="false"
+                android:clipToPadding="false"
+                android:clipToOutline="false"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintHeight_percent="0.1481"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintVertical_bias="0.0313"
+                app:layout_constraintWidth_percent="0.6102">
+
+                <com.criminal.moscow.core.PercentTextView
+                    android:layout_width="0dp"
+                    android:layout_height="0dp"
+                    app:blurRadius="@dimen/_14sdp"
+                    app:circleColor="#80ffffff"
+                    app:innerRadius="@dimen/_17sdp"
+                    app:layout_constraintBottom_toBottomOf="@+id/socialYT"
+                    app:layout_constraintEnd_toEndOf="@+id/socialYT"
+                    app:layout_constraintHeight_percent="0.75"
+                    app:layout_constraintStart_toStartOf="@+id/socialYT"
+                    app:layout_constraintTop_toTopOf="@+id/socialYT"
+                    app:layout_constraintWidth_percent="0.084"/>
+
+                <ImageView
+                    android:id="@+id/socialYT"
+                    android:layout_width="0dp"
+                    android:layout_height="0dp"
+                    android:src="@drawable/launcher_main_yt_social"
+                    android:translationZ="@dimen/_10sdp"
+                    android:elevation="@dimen/_1sdp"
+                    android:outlineProvider="bounds"
+                    android:outlineSpotShadowColor="#26ffffff"
+                    android:outlineAmbientShadowColor="#26ffffff"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintHeight_percent="0.75"
+                    app:layout_constraintHorizontal_bias="0.9304"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent"
+                    app:layout_constraintWidth_percent="0.084"/>
+
+                <ImageView
+                    android:id="@+id/socialTG"
+                    android:layout_width="0dp"
+                    android:layout_height="0dp"
+                    android:src="@drawable/launcher_main_tg_social"
+                    android:layout_marginEnd="@dimen/_8sdp"
+                    android:translationZ="@dimen/_10sdp"
+                    android:elevation="@dimen/_1sdp"
+                    android:outlineProvider="bounds"
+                    android:outlineSpotShadowColor="#26ffffff"
+                    android:outlineAmbientShadowColor="#26ffffff"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintEnd_toStartOf="@+id/socialYT"
+                    app:layout_constraintHeight_percent="0.75"
+                    app:layout_constraintHorizontal_bias="0.8157"
+                    app:layout_constraintTop_toTopOf="parent"
+                    app:layout_constraintWidth_percent="0.084"/>
+
+                <ImageView
+                    android:id="@+id/socialVK"
+                    android:layout_width="0dp"
+                    android:layout_height="0dp"
+                    android:src="@drawable/launcher_main_vk_social"
+                    android:layout_marginEnd="@dimen/_8sdp"
+                    android:translationZ="@dimen/_10sdp"
+                    android:elevation="@dimen/_1sdp"
+                    android:outlineProvider="bounds"
+                    android:outlineSpotShadowColor="#26ffffff"
+                    android:outlineAmbientShadowColor="#26ffffff"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintEnd_toStartOf="@+id/socialTG"
+                    app:layout_constraintHeight_percent="0.75"
+                    app:layout_constraintHorizontal_bias="0.701"
+                    app:layout_constraintTop_toTopOf="parent"
+                    app:layout_constraintWidth_percent="0.084"/>
+
+                <ImageView
+                    android:id="@+id/topUpBtn"
+                    android:layout_width="wrap_content"
+                    android:layout_height="0dp"
+                    android:src="@drawable/launcher_lobby_top_up_button"
+                    android:adjustViewBounds="true"
+                    android:layout_marginEnd="@dimen/_8sdp"
+                    android:translationZ="@dimen/_10sdp"
+                    android:elevation="@dimen/_1sdp"
+                    android:outlineProvider="bounds"
+                    android:outlineSpotShadowColor="#26ffffff"
+                    android:outlineAmbientShadowColor="#26ffffff"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintEnd_toStartOf="@+id/socialVK"
+                    app:layout_constraintHeight_percent="0.75"
+                    app:layout_constraintHorizontal_bias="0.5863"
+                    app:layout_constraintTop_toTopOf="parent"
+                    app:layout_constraintWidth_percent="0.084"/>
+
+                <com.criminal.moscow.core.PercentTextView
+                    android:layout_width="0dp"
+                    android:layout_height="0dp"
+                    app:blurRadius="@dimen/_14sdp"
+                    app:circleColor="#80ff8a00"
+                    app:innerRadius="@dimen/_40sdp"
+                    app:layout_constraintBottom_toBottomOf="@+id/hardCurrencyCount"
+                    app:layout_constraintEnd_toEndOf="@+id/hardCurrencyCount"
+                    app:layout_constraintHeight_percent="0.75"
+                    app:layout_constraintStart_toStartOf="@+id/hardCurrencyCount"
+                    app:layout_constraintTop_toTopOf="@+id/hardCurrencyCount"/>
+
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    android:id="@+id/hardCurrencyCount"
+                    android:layout_width="wrap_content"
+                    android:layout_height="0dp"
+                    android:minWidth="@dimen/_62sdp"
+                    android:background="@drawable/launcher_lobby_hard_currency_background"
+                    android:clipToPadding="false"
+                    android:translationZ="@dimen/_10sdp"
+                    android:elevation="@dimen/_1sdp"
+                    android:outlineProvider="bounds"
+                    android:outlineSpotShadowColor="#40ff8a00"
+                    android:outlineAmbientShadowColor="#40ff8a00"
+                    android:clipToOutline="false"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintEnd_toStartOf="@+id/topUpBtn"
+                    app:layout_constraintHeight_percent="0.75"
+                    app:layout_constraintTop_toTopOf="parent"
+                    app:layout_constraintWidth_percent="0.084">
+
+                    <ImageView
+                        android:layout_width="@dimen/_17sdp"
+                        android:layout_height="0dp"
+                        android:src="@drawable/launcher_coin_icon"
+                        android:layout_marginStart="@dimen/_11sdp"
+                        android:layout_marginEnd="@dimen/_2sdp"
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        app:layout_constraintEnd_toStartOf="@+id/coinCount"
+                        app:layout_constraintHeight_percent="0.5"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toTopOf="parent"/>
+
+                    <com.criminal.moscow.gui.util.ColorizedTextView
+                        android:id="@+id/coinCount"
+                        android:layout_width="wrap_content"
+                        android:layout_height="0dp"
+                        android:text="₽"
+                        android:textSize="@dimen/_14sdp"
+                        android:gravity="center_vertical"
+                        android:textColor="@color/white"
+                        android:fontFamily="@font/halvar_eng_md"
+                        android:layout_marginEnd="@dimen/_11sdp"
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintHeight_percent="0.4833"
+                        app:layout_constraintTop_toTopOf="parent"/>
+                </androidx.constraintlayout.widget.ConstraintLayout>
+
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+            <ImageView
+                android:id="@+id/logotype"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:src="@drawable/logo_volya"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintHeight_percent="0.1125"
+                app:layout_constraintHorizontal_bias="0.0448"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintVertical_bias="0.0486"
+                app:layout_constraintWidth_percent="0.1482"/>
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/currentServer"
+                android:layout_width="187dp"
+                android:layout_height="52dp"
+                android:background="@drawable/launcher_server_background"
+                android:clipChildren="false"
+                android:clipToOutline="false"
+                android:clipToPadding="false"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintHeight_percent="0.1944"
+                app:layout_constraintHorizontal_bias="0.9483"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintVertical_bias="0.679"
+                app:layout_constraintWidth_percent="0.2559">
+
+                <com.criminal.moscow.core.PercentTextView
+                    android:layout_width="0dp"
+                    android:layout_height="0dp"
+                    app:blurRadius="@dimen/_14sdp"
+                    app:circleColor="#ff752d"
+                    app:innerRadius="@dimen/_17sdp"
+                    app:layout_constraintBottom_toBottomOf="@+id/serverNumber"
+                    app:layout_constraintEnd_toEndOf="@+id/serverNumber"
+                    app:layout_constraintHeight_percent="0.4047"
+                    app:layout_constraintStart_toStartOf="@+id/serverNumber"
+                    app:layout_constraintTop_toTopOf="@+id/serverNumber"
+                    app:layout_constraintWidth_percent="0.1485"/>
+
+                <com.criminal.moscow.core.PercentTextView
+                    android:id="@+id/serverNumber"
+                    android:layout_width="38dp"
+                    android:layout_height="39dp"
+                    android:background="@drawable/launcher_server_number_background"
+                    android:elevation="@dimen/_1sdp"
+                    android:fontFamily="@font/halvar_eng_xbd_slanted"
+                    android:gravity="center"
+                    android:text="#1"
+                    android:textColor="@color/white"
+                    android:translationZ="@dimen/_30sdp"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintHeight_percent="0.7142"
+                    app:layout_constraintHorizontal_bias="0.0668"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent"
+                    app:layout_constraintWidth_percent="0.2504"
+                    app:tvPercentBase="width"
+                    app:tvTextSizePercent="10.5%"/>
+
+                <com.criminal.moscow.core.PercentTextView
+                    android:id="@+id/serverTitle"
+                    android:layout_width="0dp"
+                    android:layout_height="0dp"
+                    android:elevation="@dimen/_1sdp"
+                    android:fontFamily="@font/halvar_eng_md"
+                    android:gravity="center_vertical"
+                    android:text="Volya Mobile"
+                    android:textAllCaps="true"
+                    android:textColor="@color/white"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintHeight_percent="0.2861"
+                    app:layout_constraintHorizontal_bias="0.783"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent"
+                    app:layout_constraintVertical_bias="0.197"
+                    app:layout_constraintWidth_percent="0.55"
+                    app:tvPercentBase="width"
+                    app:tvTextSizePercent="7%"/>
+
+                <com.criminal.moscow.core.PercentTextView
+                    android:id="@+id/onlineCountText"
+                    android:layout_width="0dp"
+                    android:layout_height="0dp"
+                    android:elevation="@dimen/_2sdp"
+                    android:fontFamily="@font/halvar_eng_md"
+                    android:gravity="center_vertical"
+                    android:text=""
+                    android:textAllCaps="true"
+                    android:textColor="#fed90e"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintHeight_percent="0.22"
+                    app:layout_constraintStart_toStartOf="@+id/serverTitle"
+                    app:layout_constraintTop_toBottomOf="@+id/serverTitle"
+                    app:layout_constraintVertical_bias="0.5"
+                    app:layout_constraintWidth_percent="0.55"
+                    app:tvPercentBase="width"
+                    app:tvTextSizePercent="6.5%"/>
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:minWidth="@dimen/_14sdp"
+                android:translationX="@dimen/_5sdp"
+                android:clipChildren="false"
+                android:clipToPadding="false"
+                android:clipToOutline="false"
+                app:layout_constraintBottom_toTopOf="@+id/currentServer"
+                app:layout_constraintEnd_toEndOf="@+id/currentServer"
+                app:layout_constraintHeight_percent="0.0462"
+                app:layout_constraintTop_toTopOf="@+id/currentServer"
+                app:layout_constraintWidth_percent="0.047">
+
+                <com.criminal.moscow.core.PercentTextView
+                    android:layout_width="0dp"
+                    android:layout_height="0dp"
+                    app:blurRadius="@dimen/_8sdp"
+                    app:circleColor="#fed90e"
+                    app:innerRadius="@dimen/_17sdp"
+                    app:layout_constraintBottom_toBottomOf="@+id/hasPromotion"
+                    app:layout_constraintEnd_toEndOf="@+id/hasPromotion"
+                    app:layout_constraintStart_toStartOf="@+id/hasPromotion"
+                    app:layout_constraintTop_toTopOf="@+id/hasPromotion"/>
+
+                <com.criminal.moscow.core.PercentTextView
+                    android:id="@+id/hasPromotion"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:background="@drawable/launcher_server_has_promotion_icon"
+                    android:text="x2"
+                    android:textAllCaps="true"
+                    android:textSize="@dimen/_8sdp"
+                    android:textColor="@color/black"
+                    android:gravity="center"
+                    android:fontFamily="@font/halvar_eng_xbd_slanted"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintWidth_percent="0.4545"
+                    app:tvPercentBase="width"
+                    app:tvTextSizePercent="25%"/>
+
+                <ImageView
+                    android:id="@+id/hasCharacter"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:src="@drawable/launcher_server_has_character_icon"
+                    android:layout_marginEnd="@dimen/_2sdp"
+                    app:layout_constraintEnd_toStartOf="@+id/hasPromotion"
+                    app:layout_constraintWidth_percent="0.4545"/>
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+            <com.criminal.moscow.core.PercentTextView
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                app:blurRadius="@dimen/_14sdp"
+                app:circleColor="#80ff6b00"
+                app:innerRadius="@dimen/_160sdp"
+                app:layout_constraintBottom_toBottomOf="@+id/launcherMainPlayBtn"
+                app:layout_constraintEnd_toEndOf="@+id/launcherMainPlayBtn"
+                app:layout_constraintHeight_percent="0.1888"
+                app:layout_constraintStart_toStartOf="@+id/launcherMainPlayBtn"
+                app:layout_constraintTop_toTopOf="@+id/launcherMainPlayBtn"/>
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/launcherMainPlayBtn"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:background="@drawable/launcher_play_button"
+                android:clipChildren="false"
+                android:clipToPadding="false"
+                android:translationZ="@dimen/_10sdp"
+                android:elevation="@dimen/_10sdp"
+                android:outlineProvider="bounds"
+                android:outlineSpotShadowColor="#ff6b00"
+                android:outlineAmbientShadowColor="#ff6b00"
+                android:clipToOutline="false"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintHeight_percent="0.1888"
+                app:layout_constraintHorizontal_bias="0.9483"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintVertical_bias="0.9429"
+                app:layout_constraintWidth_percent="0.2559">
+
+                <ImageView
+                    android:layout_width="0dp"
+                    android:layout_height="0dp"
+                    android:src="@drawable/launcher_play_icon"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintHeight_percent="0.3823"
+                    app:layout_constraintHorizontal_bias="0.247"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent"
+                    app:layout_constraintWidth_percent="0.1101"/>
+
+                <com.criminal.moscow.core.PercentTextView
+                    android:layout_width="0dp"
+                    android:layout_height="0dp"
+                    android:text="играть"
+                    android:textAllCaps="true"
+                    android:textColor="#000000"
+                    android:gravity="center"
+                    android:fontFamily="@font/halvar_eng_bd"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintHeight_percent="0.5098"
+                    app:layout_constraintHorizontal_bias="0.633"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent"
+                    app:layout_constraintWidth_percent="0.3989"
+                    app:tvPercentBase="width"
+                    app:tvTextSizePercent="15%"/>
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/playerInfo"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:minHeight="@dimen/_130sdp"
+                android:background="@drawable/launcher_lobby_player_info_background"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintVertical_bias="0.5007"
+                app:layout_constraintWidth_percent="0.2735">
+
+                <com.criminal.moscow.core.PercentTextView
+                    android:id="@+id/playerLevel"
+                    android:layout_width="25dp"
+                    android:layout_height="25dp"
+                    android:background="@drawable/launcher_lobby_character_number_orange"
+                    android:text="40"
+                    android:visibility="gone"
+                    android:fontFamily="@font/halvar_eng_bd"
+                    android:gravity="center"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintHeight_percent="0.182"
+                    app:layout_constraintStart_toStartOf="@+id/playerInfoVerticalLine"
+                    app:layout_constraintTop_toTopOf="parent"
+                    app:layout_constraintVertical_bias="0.085"
+                    app:tvPercentBase="height"
+                    app:tvTextSizePercent="10%"/>
+
+                <com.criminal.moscow.core.PercentTextView
+                    android:layout_width="0dp"
+                    android:layout_height="0dp"
+                    android:text="Уровень"
+                    android:textAllCaps="true"
+                    android:textColor="#80ffffff"
+                    android:fontFamily="@font/halvar_eng_md"
+                    android:layout_marginStart="@dimen/_8sdp"
+                    app:layout_constraintBottom_toBottomOf="@+id/playerLevel"
+                    app:layout_constraintHeight_percent="0.1303"
+                    app:layout_constraintStart_toEndOf="@+id/playerLevel"
+                    app:layout_constraintWidth_percent="0.2585"
+                    app:tvPercentBase="width"
+                    app:tvTextSizePercent="7%"/>
+
+                <ImageView
+                    android:layout_width="0dp"
+                    android:layout_height="@dimen/_1sdp"
+                    android:src="@drawable/launcher_lobby_player_info_decoration"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintStart_toStartOf="@+id/playerInfoVerticalLine"
+                    app:layout_constraintTop_toTopOf="parent"
+                    app:layout_constraintVertical_bias="0.286"
+                    app:layout_constraintWidth_percent="0.7103"/>
+
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    android:id="@+id/playerNicknameContainer"
+                    android:layout_width="0dp"
+                    android:layout_height="0dp"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:foreground="?android:attr/selectableItemBackgroundBorderless"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintHeight_percent="0.2696"
+                    app:layout_constraintStart_toStartOf="@+id/playerInfoVerticalLine"
+                    app:layout_constraintTop_toTopOf="parent"
+                    app:layout_constraintVertical_bias="0.4892"
+                    app:layout_constraintWidth_percent="0.6">
+
+                    <androidx.constraintlayout.widget.ConstraintLayout
+                        android:id="@+id/accountControlScreen"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="center"
+                        android:paddingStart="8dp"
+                        android:paddingEnd="20dp"
+                        android:paddingTop="8dp"
+                        android:paddingBottom="8dp"
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        app:layout_constraintTop_toTopOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintEnd_toEndOf="parent"/>
+
+                    <TextView
+                        android:id="@+id/mainAccountTitle"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="ВАШ НИК"
+                        android:textSize="@dimen/_8sdp"
+                        android:textColor="#80ffffff"
+                        android:includeFontPadding="false"
+                        android:textAllCaps="true"
+                        android:fontFamily="@font/akrobat_extra_bold"
+                        android:textAlignment="center"
+                        app:layout_constraintBottom_toTopOf="@id/mainAccountName"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintTop_toTopOf="parent"
+                        app:layout_constraintVertical_bias="0.5"/>
+
+                    <com.criminal.moscow.core.PercentTextView
+                        android:id="@+id/mainAccountName"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Dev_August"
+                        android:textColor="@color/white"
+                        android:gravity="center"
+                        android:includeFontPadding="false"
+                        android:textAllCaps="true"
+                        android:fontFamily="@font/halvar_eng_bd"
+                        android:lineHeight="@dimen/_7sdp"
+                        app:tvPercentBase="height"
+                        app:tvTextSizePercent="35.5%"
+                        app:layout_constraintTop_toBottomOf="@id/mainAccountTitle"
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintEnd_toEndOf="parent"/>
+
+                    <androidx.constraintlayout.widget.ConstraintLayout
+                        android:id="@+id/showControlScreenButton"
+                        android:layout_width="15dp"
+                        android:layout_height="5dp"
+                        app:layout_constraintHeight_percent="0.1"
+                        app:layout_constraintRight_toRightOf="parent"
+                        app:layout_constraintTop_toTopOf="parent"
+                        app:layout_constraintWidth_percent="0.35">
+
+                        <ImageView
+                            android:id="@+id/mainAccountShield"
+                            android:layout_width="wrap_content"
+                            android:layout_height="0dp"
+                            android:src="@drawable/launcher_servers_account_shield"
+                            android:adjustViewBounds="true"
+                            app:layout_constraintBottom_toBottomOf="parent"
+                            app:layout_constraintEnd_toEndOf="parent"
+                            app:layout_constraintHeight_percent="0.6"
+                            app:layout_constraintTop_toTopOf="parent"
+                            app:layout_constraintVertical_bias="0.5"/>
+                    </androidx.constraintlayout.widget.ConstraintLayout>
+
+                    <ImageView
+                        android:id="@+id/mainAccounts"
+                        android:layout_width="15dp"
+                        android:layout_height="25dp"
+                        android:src="@drawable/launcher_servers_account_ic"
+                        android:visibility="visible"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintHeight_percent="0.5"
+                        app:layout_constraintStart_toEndOf="@+id/mainAccountName"/>
+                </androidx.constraintlayout.widget.ConstraintLayout>
+
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    android:id="@+id/playerVipStatus"
+                    android:layout_width="0dp"
+                    android:layout_height="0dp"
+                    android:background="@drawable/launcher_lobby_player_vip_background"
+                    android:visibility="gone"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintHeight_percent="0.1932"
+                    app:layout_constraintStart_toStartOf="@+id/playerInfoVerticalLine"
+                    app:layout_constraintTop_toTopOf="parent"
+                    app:layout_constraintVertical_bias="0.86"
+                    app:layout_constraintWidth_percent="0.3511">
+
+                    <ImageView
+                        android:id="@+id/vipIcon"
+                        android:layout_width="0dp"
+                        android:layout_height="0dp"
+                        android:src="@drawable/launcher_lobby_player_vip_icon"
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintHeight_percent="0.5116"
+                        app:layout_constraintHorizontal_bias="0.2521"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toTopOf="parent"
+                        app:layout_constraintWidth_percent="0.2699"/>
+
+                    <com.criminal.moscow.core.PercentTextView
+                        android:id="@+id/vipText"
+                        android:layout_width="0dp"
+                        android:layout_height="0dp"
+                        android:text="VIP"
+                        android:textAllCaps="true"
+                        android:textColor="#0b1013"
+                        android:gravity="center"
+                        android:fontFamily="@font/halvar_eng_md"
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintHeight_percent="0.5348"
+                        app:layout_constraintHorizontal_bias="0.7368"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toTopOf="parent"
+                        app:layout_constraintWidth_percent="0.3006"
+                        app:tvPercentBase="width"
+                        app:tvTextSizePercent="20%"/>
+                </androidx.constraintlayout.widget.ConstraintLayout>
+
+                <com.criminal.moscow.core.PercentTextView
+                    android:id="@+id/adminBadge"
+                    android:layout_width="wrap_content"
+                    android:layout_height="0dp"
+                    android:minWidth="@dimen/_80sdp"
+                    android:background="@drawable/launcher_lobby_player_ban_background"
+                    android:text="Admin"
+                    android:textAllCaps="true"
+                    android:textColor="@color/white"
+                    android:gravity="center"
+                    android:visibility="gone"
+                    android:fontFamily="@font/halvar_eng_md"
+                    android:layout_marginStart="@dimen/_8sdp"
+                    android:layout_marginEnd="@dimen/_8sdp"
+                    app:layout_constraintStart_toEndOf="@+id/playerVipStatus"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintHorizontal_bias="0"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintHeight_percent="0.1932"
+                    app:layout_constraintTop_toTopOf="parent"
+                    app:layout_constraintVertical_bias="0.86"/>
+
+                <androidx.constraintlayout.widget.Guideline
+                    android:id="@+id/playerInfoVerticalLine"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    app:layout_constraintGuide_begin="28dp"/>
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/selectCharacter"
+                android:layout_width="207dp"
+                android:layout_height="54dp"
+                android:background="@drawable/launcher_lobby_player_info_background"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintHeight_percent="0.1574"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@+id/playerInfo"
+                app:layout_constraintWidth_percent="0.3128">
+
+                <com.criminal.moscow.core.PercentTextView
+                    android:layout_width="0dp"
+                    android:layout_height="0dp"
+                    android:layout_margin="0dp"
+                    app:blurRadius="@dimen/_14sdp"
+                    app:circleColor="#80ffffff"
+                    app:innerRadius="@dimen/_8sdp"
+                    app:layout_constraintBottom_toBottomOf="@id/character1"
+                    app:layout_constraintEnd_toEndOf="@id/character1"
+                    app:layout_constraintHeight_percent="0.25"
+                    app:layout_constraintStart_toStartOf="@id/character1"
+                    app:layout_constraintTop_toTopOf="@id/character1"
+                    app:layout_constraintWidth_percent="0.25"/>
+
+                <ImageView
+                    android:id="@+id/character1"
+                    android:layout_width="0dp"
+                    android:layout_height="0dp"
+                    android:src="@drawable/launcher_lobby_exist_character_active_button"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintHeight_percent="0.7058"
+                    app:layout_constraintHorizontal_bias="0.1601"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent"
+                    app:layout_constraintWidth_percent="0.1639"/>
+
+                <com.criminal.moscow.core.PercentTextView
+                    android:id="@+id/characterNumber1"
+                    android:layout_width="0dp"
+                    android:layout_height="0dp"
+                    android:background="@drawable/launcher_lobby_character_number_orange"
+                    android:fontFamily="@font/halvar_eng_bd_slanted"
+                    android:gravity="center"
+                    android:text="1"
+                    app:layout_constraintBottom_toTopOf="@+id/character1"
+                    app:layout_constraintEnd_toEndOf="@+id/character1"
+                    app:layout_constraintHeight_percent="0.3529"
+                    app:layout_constraintStart_toEndOf="@+id/character1"
+                    app:layout_constraintTop_toTopOf="@+id/character1"
+                    app:layout_constraintWidth_percent="0.082"
+                    app:tvPercentBase="width"
+                    app:tvTextSizePercent="4.5%"/>
+
+                <com.criminal.moscow.core.PercentTextView
+                    android:layout_width="0dp"
+                    android:layout_height="0dp"
+                    app:blurRadius="@dimen/_14sdp"
+                    app:circleColor="#80ffffff"
+                    app:innerRadius="@dimen/_8sdp"
+                    app:layout_constraintBottom_toBottomOf="@+id/character2"
+                    app:layout_constraintEnd_toEndOf="@+id/character2"
+                    app:layout_constraintStart_toStartOf="@+id/character2"
+                    app:layout_constraintTop_toTopOf="@+id/character2"/>
+
+                <ImageView
+                    android:id="@+id/character2"
+                    android:layout_width="0dp"
+                    android:layout_height="0dp"
+                    android:src="@drawable/launcher_lobby_exist_character_default_button"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintHeight_percent="0.7058"
+                    app:layout_constraintHorizontal_bias="0.4115"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent"
+                    app:layout_constraintWidth_percent="0.1639"/>
+
+                <com.criminal.moscow.core.PercentTextView
+                    android:id="@+id/characterNumber2"
+                    android:layout_width="0dp"
+                    android:layout_height="0dp"
+                    android:background="@drawable/launcher_lobby_character_number_violette"
+                    android:fontFamily="@font/halvar_eng_bd_slanted"
+                    android:gravity="center"
+                    android:text="2"
+                    app:layout_constraintBottom_toTopOf="@+id/character2"
+                    app:layout_constraintEnd_toEndOf="@+id/character2"
+                    app:layout_constraintHeight_percent="0.3529"
+                    app:layout_constraintStart_toEndOf="@+id/character2"
+                    app:layout_constraintTop_toTopOf="@+id/character2"
+                    app:layout_constraintWidth_percent="0.082"
+                    app:tvPercentBase="width"
+                    app:tvTextSizePercent="4.5%"/>
+
+                <com.criminal.moscow.core.PercentTextView
+                    android:layout_width="0dp"
+                    android:layout_height="0dp"
+                    app:blurRadius="@dimen/_14sdp"
+                    app:circleColor="#80ffffff"
+                    app:innerRadius="@dimen/_8sdp"
+                    app:layout_constraintBottom_toBottomOf="@+id/character3"
+                    app:layout_constraintEnd_toEndOf="@+id/character3"
+                    app:layout_constraintStart_toStartOf="@+id/character3"
+                    app:layout_constraintTop_toTopOf="@+id/character3"/>
+
+                <ImageView
+                    android:id="@+id/character3"
+                    android:layout_width="0dp"
+                    android:layout_height="0dp"
+                    android:src="@drawable/launcher_lobby_add_new_character_default_button"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintHeight_percent="0.7058"
+                    app:layout_constraintHorizontal_bias="0.683"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent"
+                    app:layout_constraintWidth_percent="0.1639"/>
+
+                <com.criminal.moscow.core.PercentTextView
+                    android:id="@+id/characterNumber3"
+                    android:layout_width="0dp"
+                    android:layout_height="0dp"
+                    android:background="@drawable/launcher_lobby_character_number_green"
+                    android:fontFamily="@font/halvar_eng_bd_slanted"
+                    android:gravity="center"
+                    android:text="3"
+                    android:visibility="visible"
+                    app:layout_constraintBottom_toTopOf="@+id/character3"
+                    app:layout_constraintEnd_toEndOf="@+id/character3"
+                    app:layout_constraintHeight_percent="0.3529"
+                    app:layout_constraintStart_toEndOf="@+id/character3"
+                    app:layout_constraintTop_toTopOf="@+id/character3"
+                    app:layout_constraintWidth_percent="0.082"
+                    app:tvPercentBase="width"
+                    app:tvTextSizePercent="4.5%"/>
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/loader"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="#e6000000"
+            android:visibility="gone"
+            android:clickable="true">
+
+            <com.airbnb.lottie.LottieAnimationView
+                android:id="@+id/loaderProgress"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintDimensionRatio="1:1"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintHeight_percent="0.07"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintVertical_bias="0.45"
+                app:lottie_autoPlay="true"
+                app:lottie_loop="true"
+                app:lottie_rawRes="@raw/loader_screen_progress" />
+
+            <TextView
+                android:id="@+id/loaderTitle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/_13sdp"
+                android:text="ОЖИДАНИЕ ЗАГРУЗКИ"
+                android:textSize="@dimen/_13sdp"
+                android:textColor="@color/white"
+                android:textAllCaps="true"
+                android:fontFamily="@font/akrobat_extra_bold"
+                app:layout_constraintEnd_toEndOf="@+id/loaderProgress"
+                app:layout_constraintStart_toStartOf="@+id/loaderProgress"
+                app:layout_constraintTop_toBottomOf="@+id/loaderProgress" />
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+        <include
+            android:id="@+id/accountOverlayRoot"
+            layout="@layout/cross_user_window"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:visibility="gone" />
+
+        <FrameLayout
+            android:id="@+id/tgBindOverlay"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="#B8000000"
+            android:clickable="true"
+            android:focusable="true"
+            android:visibility="gone"
+            android:translationZ="@dimen/_30sdp">
+
+            <androidx.cardview.widget.CardView
+                android:id="@+id/tgBindDialog"
+                android:layout_width="@dimen/_320sdp"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:clickable="true"
+                android:focusable="true"
+                app:cardBackgroundColor="@android:color/transparent"
+                app:cardCornerRadius="@dimen/_16sdp"
+                app:cardElevation="@dimen/_10sdp"
+                app:cardUseCompatPadding="true">
+
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/bg_tg_dialog_card"
+                    android:paddingStart="@dimen/_16sdp"
+                    android:paddingTop="@dimen/_14sdp"
+                    android:paddingEnd="@dimen/_16sdp"
+                    android:paddingBottom="@dimen/_14sdp">
+
+                    <TextView
+                        android:id="@+id/tgBindTitle"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="@font/akrobat_extra_bold"
+                        android:includeFontPadding="false"
+                        android:text="ПРИВЯЗКА TELEGRAM"
+                        android:textAllCaps="true"
+                        android:textColor="#FFFFFF"
+                        android:textSize="@dimen/_14sdp"
+                        android:gravity="center"
+                        app:layout_constraintTop_toTopOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintEnd_toEndOf="parent" />
+
+                    <TextView
+                        android:id="@+id/tgBindNickText"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/_10sdp"
+                        android:fontFamily="@font/halvar_eng_bd"
+                        android:includeFontPadding="false"
+                        android:text="Nick_Name"
+                        android:textColor="#FFD700"
+                        android:textSize="@dimen/_18sdp"
+                        android:gravity="center"
+                        app:layout_constraintTop_toBottomOf="@+id/tgBindTitle"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintEnd_toEndOf="parent" />
+
+                    <TextView
+                        android:id="@+id/tgBindHint"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/_8sdp"
+                        android:fontFamily="@font/akrobat_bold"
+                        android:includeFontPadding="false"
+                        android:text="Нажми «Привязать», мы откроем бота. В боте аккаунт будет закреплён за твоим Telegram и текущим устройством."
+                        android:textColor="#CCFFFFFF"
+                        android:textSize="@dimen/_12sdp"
+                        android:gravity="center"
+                        app:layout_constraintTop_toBottomOf="@+id/tgBindNickText"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintEnd_toEndOf="parent" />
+
+                    <LinearLayout
+                        android:id="@+id/tgBindBtns"
+                        android:layout_width="0dp"
+                        android:layout_height="@dimen/_46sdp"
+                        android:layout_marginTop="@dimen/_14sdp"
+                        android:orientation="horizontal"
+                        app:layout_constraintTop_toBottomOf="@+id/tgBindHint"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintEnd_toEndOf="parent">
+
+                        <TextView
+                            android:id="@+id/tgBindConfirm"
+                            android:layout_width="0dp"
+                            android:layout_height="match_parent"
+                            android:layout_weight="1"
+                            android:background="@drawable/bg_tg_btn_primary"
+                            android:fontFamily="@font/akrobat_extra_bold"
+                            android:gravity="center"
+                            android:includeFontPadding="false"
+                            android:text="ПРИВЯЗАТЬ"
+                            android:textAllCaps="true"
+                            android:textColor="#111111"
+                            android:textSize="@dimen/_13sdp" />
+
+                        <Space
+                            android:layout_width="@dimen/_8sdp"
+                            android:layout_height="match_parent" />
+
+                        <TextView
+                            android:id="@+id/tgBindCancel"
+                            android:layout_width="0dp"
+                            android:layout_height="match_parent"
+                            android:layout_weight="1"
+                            android:background="@drawable/bg_tg_btn_secondary"
+                            android:fontFamily="@font/akrobat_extra_bold"
+                            android:gravity="center"
+                            android:includeFontPadding="false"
+                            android:text="ОТМЕНА"
+                            android:textAllCaps="true"
+                            android:textColor="#FFFFFF"
+                            android:textSize="@dimen/_13sdp" />
+                    </LinearLayout>
+                </androidx.constraintlayout.widget.ConstraintLayout>
+            </androidx.cardview.widget.CardView>
+
+        </FrameLayout>
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <FrameLayout
+        android:id="@+id/tgOverlayRoot"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:visibility="gone"
+        android:clickable="true"
+        android:focusable="true"
+        android:background="#A0000000">
+
+        <androidx.cardview.widget.CardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:layout_margin="24dp"
+            app:cardCornerRadius="18dp"
+            app:cardUseCompatPadding="true"
+            app:cardElevation="8dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="18dp">
+
+                <TextView
+                    android:id="@+id/tgTitle"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Привязка Telegram"
+                    android:textStyle="bold"
+                    android:textSize="18sp"
+                    android:textColor="#111111"/>
+
+                <TextView
+                    android:id="@+id/tgDesc"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:text="Чтобы защитить аккаунт, нужно привязать его к Telegram. После привязки вернись в лаунчер и нажми «Играть»."
+                    android:textSize="14sp"
+                    android:textColor="#444444"/>
+
+                <TextView
+                    android:id="@+id/tgNick"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:text="Ник: —"
+                    android:textStyle="bold"
+                    android:textSize="15sp"
+                    android:textColor="#111111"/>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:id="@+id/tgOpenBotBtn"
+                        android:layout_width="match_parent"
+                        android:layout_height="48dp"
+                        android:gravity="center"
+                        android:text="Открыть бота"
+                        android:textStyle="bold"
+                        android:textSize="15sp"
+                        android:textColor="#FFFFFF"
+                        android:background="@drawable/launcher_button_primary"/>
+
+                    <TextView
+                        android:id="@+id/tgBindBtn"
+                        android:layout_width="match_parent"
+                        android:layout_height="48dp"
+                        android:layout_marginTop="10dp"
+                        android:gravity="center"
+                        android:text="Привязать"
+                        android:textStyle="bold"
+                        android:textSize="15sp"
+                        android:textColor="#FFFFFF"
+                        android:background="@drawable/launcher_button_primary"/>
+
+                    <TextView
+                        android:id="@+id/tgCancelBtn"
+                        android:layout_width="match_parent"
+                        android:layout_height="44dp"
+                        android:layout_marginTop="10dp"
+                        android:gravity="center"
+                        android:text="Отмена"
+                        android:textSize="14sp"
+                        android:textColor="#222222"
+                        android:background="@drawable/launcher_button_secondary"/>
+                </LinearLayout>
+
+            </LinearLayout>
+
+        </androidx.cardview.widget.CardView>
+
+    </FrameLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

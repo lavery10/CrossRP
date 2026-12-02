@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp"
+    android:height="48dp"
+    android:viewportWidth="48"
+    android:viewportHeight="48">
+
+    <!-- Верхняя полоска -->
+    <path
+        android:pathData="M10,14 H38"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeWidth="3"
+        android:strokeLineCap="round"/>
+
+    <!-- Средняя полоска -->
+    <path
+        android:pathData="M10,24 H38"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeWidth="3"
+        android:strokeLineCap="round"/>
+
+    <!-- Нижняя полоска -->
+    <path
+        android:pathData="M10,34 H38"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeWidth="3"
+        android:strokeLineCap="round"/>
+
+    <!-- Лёгкое свечение -->
+    <path
+        android:pathData="M10,14 H38
+                          M10,24 H38
+                          M10,34 H38"
+        android:strokeColor="#55FFFFFF"
+        android:strokeWidth="6"
+        android:strokeLineCap="round"/>
+</vector>

@@ -1,0 +1,189 @@
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="fill_parent"
+    android:layout_height="fill_parent"
+    android:background="@drawable/loading_backround"
+    android:clickable="true">
+
+    <ImageView
+        android:id="@+id/imageView3"
+        android:layout_width="@dimen/_188sdp"
+        android:layout_height="@dimen/_270sdp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:src="@drawable/back_gerb" />
+
+    <ImageView
+        android:id="@+id/back_btn"
+        android:layout_width="@dimen/_30sdp"
+        android:layout_height="@dimen/_30sdp"
+        android:layout_marginStart="@dimen/_20sdp"
+        android:layout_marginTop="@dimen/_20sdp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        android:src="@drawable/back_btn" />
+
+    <EditText
+        android:id="@+id/nicknamefield"
+        android:layout_width="@dimen/_202sdp"
+        android:layout_height="@dimen/_40sdp"
+        android:layout_marginTop="@dimen/_80sdp"
+        android:background="@drawable/back_edit_settings"
+        android:digits="abcdefghijklmnopqrstuvwxyz_ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+        android:drawableEnd="@drawable/edit_icon"
+        android:fontFamily="@font/montserrat_bold"
+        android:gravity="center"
+        android:hint="Введите свой никнейм"
+        android:imeOptions="actionDone|flagNoExtractUi|flagNoFullscreen"
+
+        android:maxLength="20"
+        android:maxLines="1"
+        android:singleLine="true"
+        android:paddingEnd="@dimen/_14sdp"
+        android:textColor="@color/white"
+        android:textColorHint="@color/gray"
+        android:textSize="@dimen/_10sdp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.501"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <ImageView
+        android:id="@+id/debug_btn"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/_6sdp"
+        android:background="@drawable/activity_setting_not_select"
+        app:layout_constraintStart_toStartOf="@+id/nicknamefield"
+        app:layout_constraintTop_toBottomOf="@+id/nicknamefield" />
+
+
+    <ImageView
+        android:id="@+id/grahic_btn"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/_5sdp"
+        android:background="@drawable/activity_setting_not_select"
+        app:layout_constraintBottom_toBottomOf="@id/debug_btn"
+        app:layout_constraintStart_toEndOf="@id/debug_btn"
+        app:layout_constraintTop_toTopOf="@id/debug_btn" />
+
+    <ImageView
+        android:id="@+id/notif_btn"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/_5sdp"
+        android:background="@drawable/activity_setting_not_select"
+        app:layout_constraintBottom_toBottomOf="@+id/grahic_btn"
+        app:layout_constraintEnd_toEndOf="@+id/nicknamefield"
+        app:layout_constraintStart_toEndOf="@+id/grahic_btn"
+        app:layout_constraintTop_toTopOf="@+id/grahic_btn" />
+
+    <ImageView
+        android:id="@+id/reinstallGame"
+        android:layout_width="@dimen/_202sdp"
+        android:layout_height="@dimen/_40sdp"
+        android:layout_marginTop="@dimen/_6sdp"
+        android:background="@drawable/activity_setting_not_select"
+        app:layout_constraintEnd_toEndOf="@+id/notif_btn"
+        app:layout_constraintStart_toStartOf="@+id/debug_btn"
+        app:layout_constraintTop_toBottomOf="@+id/grahic_btn" />
+
+    <ImageView
+        android:id="@+id/imageView65"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/_9sdp"
+        app:layout_constraintBottom_toBottomOf="@+id/debug_btn"
+        app:layout_constraintStart_toStartOf="@+id/debug_btn"
+        app:layout_constraintTop_toTopOf="@+id/debug_btn"
+        android:src="@drawable/fps_icon" />
+
+    <TextView
+        android:id="@+id/textView9"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/_2sdp"
+        android:alpha="0.35"
+        android:text="СЧЕТЧИК FPS"
+        android:textColor="@color/white"
+        android:textSize="@dimen/_5sdp"
+        app:layout_constraintBottom_toBottomOf="@+id/imageView65"
+        app:layout_constraintStart_toEndOf="@+id/imageView65"
+        app:layout_constraintTop_toTopOf="@+id/imageView65"
+        tools:fontFamily="@font/montserrat_regular" />
+
+    <TextView
+        android:id="@+id/textView17"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/_2sdp"
+        android:alpha="0.35"
+        android:text="УЛ. ГРАФИКА"
+        android:textColor="@color/white"
+        android:textSize="@dimen/_5sdp"
+        app:layout_constraintBottom_toBottomOf="@+id/imageView67"
+        app:layout_constraintStart_toEndOf="@+id/imageView67"
+        app:layout_constraintTop_toTopOf="@+id/imageView67"
+        tools:fontFamily="@font/montserrat_regular" />
+
+    <TextView
+        android:id="@+id/textView18"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/_2sdp"
+        android:alpha="0.35"
+        android:text="УВЕДОМЛЕНИЯ"
+        android:textColor="@color/white"
+        android:textSize="@dimen/_5sdp"
+        app:layout_constraintBottom_toBottomOf="@+id/imageView68"
+        app:layout_constraintStart_toEndOf="@+id/imageView68"
+        app:layout_constraintTop_toTopOf="@+id/imageView68"
+        tools:fontFamily="@font/montserrat_regular" />
+
+    <TextView
+        android:id="@+id/textView16"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/_9sdp"
+        android:alpha="0.35"
+        android:text="ПЕРЕУСТАНОВИТЬ ИГРУ"
+        android:textColor="@color/white"
+        android:textSize="@dimen/_9sdp"
+        app:layout_constraintBottom_toBottomOf="@+id/imageView66"
+        app:layout_constraintStart_toEndOf="@+id/imageView66"
+        app:layout_constraintTop_toTopOf="@+id/imageView66"
+        tools:fontFamily="@font/montserrat_regular" />
+
+    <ImageView
+        android:id="@+id/imageView66"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/_22sdp"
+        app:layout_constraintBottom_toBottomOf="@+id/reinstallGame"
+        app:layout_constraintStart_toStartOf="@+id/reinstallGame"
+        app:layout_constraintTop_toTopOf="@+id/reinstallGame"
+        android:src="@drawable/reinstall_icon" />
+
+    <ImageView
+        android:id="@+id/imageView67"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/_9sdp"
+        app:layout_constraintBottom_toBottomOf="@+id/grahic_btn"
+        app:layout_constraintStart_toStartOf="@+id/grahic_btn"
+        app:layout_constraintTop_toTopOf="@+id/grahic_btn"
+        android:src="@drawable/graphic_icon" />
+
+    <ImageView
+        android:id="@+id/imageView68"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/_4sdp"
+        app:layout_constraintBottom_toBottomOf="@+id/notif_btn"
+        app:layout_constraintStart_toStartOf="@+id/notif_btn"
+        app:layout_constraintTop_toTopOf="@+id/notif_btn"
+        android:src="@drawable/notif_icon" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>

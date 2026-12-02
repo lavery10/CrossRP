@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector android:height="1080.0dip" android:width="1920.0dip" android:viewportWidth="1920.0" android:viewportHeight="1080.0"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:aapt="http://schemas.android.com/aapt">
+    <path android:fillColor="#ff000000" android:pathData="M0,0h1920v1080h-1920z" />
+    <path android:fillColor="@drawable/launcher_download_bg__0" android:pathData="M0,0h1920v1080h-1920z" />
+    <path android:fillColor="@drawable/launcher_download_bg__1" android:pathData="M0,0h1920v1080h-1920z" />
+    <path android:fillColor="#ffffffff" android:pathData="M-20.8,0H467L277.8,1080H-210L-20.8,0Z" android:fillAlpha="0.02" />
+</vector>

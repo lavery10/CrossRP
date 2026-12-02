@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:id="@+id/progressshape">
+        <clip>
+            <shape android:shape="rectangle">
+                <corners android:radius="@dimen/_3sdp" />
+                <gradient android:startColor="#ffffe34f" android:endColor="#ffffe34f" android:angle="0.0" />
+                <size android:height="@dimen/_16sdp" android:width="@dimen/_210sdp" />
+            </shape>
+        </clip>
+    </item>
+</layer-list>

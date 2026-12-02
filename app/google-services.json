@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "857458919140",
+    "project_id": "cross-c0cf4",
+    "storage_bucket": "cross-c0cf4.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:857458919140:android:3cb5ee77ddcbe6aa3f0ef1",
+        "android_client_info": {
+          "package_name": "com.criminal.moscow"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCx5t1_1SxNlBj3to7APX3vAiB3uOlkf-s"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

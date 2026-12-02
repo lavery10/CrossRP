@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android" xmlns:aapt="http://schemas.android.com/aapt"
+    android:height="240dp"
+    android:width="240dp"
+    android:viewportWidth="240"
+    android:viewportHeight="240">
+    <group>
+        <clip-path android:pathData="M35,0L205,0A35,35 0,0 1,240 35L240,205A35,35 0,0 1,205 240L35,240A35,35 0,0 1,0 205L0,35A35,35 0,0 1,35 0z"/>
+        <path
+            android:fillColor="@drawable/_tablet_gps_category_jobs_bg__0_res_0x7f0805ff"
+            android:pathData="M35,0L205,0A35,35 0,0 1,240 35L240,205A35,35 0,0 1,205 240L35,240A35,35 0,0 1,0 205L0,35A35,35 0,0 1,35 0z"/>
+        <path
+            android:fillColor="@drawable/_tablet_gps_category_jobs_bg__1_res_0x7f080600"
+            android:pathData="M219.42,74.33L219.42,74.33A129.75,129.75 120,0 1,127.67 233.24L127.67,233.24A129.75,129.75 120,0 1,-31.24 141.5L-31.24,141.5A129.75,129.75 120,0 1,60.51 -17.42L60.51,-17.42A129.75,129.75 120,0 1,219.42 74.33z"/>
+        <path
+            android:fillColor="@drawable/_tablet_gps_category_jobs_bg__2_res_0x7f080601"
+            android:pathData="M190.33,8.58L190.33,8.58A129.75,129.75 120,0 1,349.24 100.33L349.24,100.33A129.75,129.75 120,0 1,257.5 259.24L257.5,259.24A129.75,129.75 120,0 1,98.58 167.49L98.58,167.49A129.75,129.75 120,0 1,190.33 8.58z"/>
+        <path
+            android:fillColor="@drawable/_tablet_gps_category_jobs_bg__3_res_0x7f080602"
+            android:pathData="M206.61,232.37L206.61,232.37A129.75,129.75 105,0 1,159.12 409.61L159.12,409.61A129.75,129.75 105,0 1,-18.12 362.12L-18.12,362.12A129.75,129.75 105,0 1,29.37 184.88L29.37,184.88A129.75,129.75 105,0 1,206.61 232.37z"/>
+        <path
+            android:fillColor="@drawable/_tablet_gps_category_jobs_bg__4_res_0x7f080603"
+            android:pathData="M171.95,134.05L171.95,134.05A80.61,80.61 120,0 1,114.95 232.78L114.95,232.78A80.61,80.61 120,0 1,16.22 175.78L16.22,175.78A80.61,80.61 120,0 1,73.22 77.05L73.22,77.05A80.61,80.61 120,0 1,171.95 134.05z"/>
+        <path
+            android:fillColor="@drawable/_tablet_gps_category_jobs_bg__5_res_0x7f080604"
+            android:pathData="M203.05,56.05L203.05,56.05A80.61,80.61 120,0 1,301.77 113.05L301.77,113.05A80.61,80.61 120,0 1,244.77 211.78L244.77,211.78A80.61,80.61 120,0 1,146.05 154.78L146.05,154.78A80.61,80.61 120,0 1,203.05 56.05z"/>
+        <path
+            android:fillColor="@drawable/_tablet_gps_category_jobs_bg__6_res_0x7f080605"
+            android:pathData="M164.05,256.94L164.05,256.94A80.61,80.61 105,0 1,134.55 367.05L134.55,367.05A80.61,80.61 105,0 1,24.43 337.55L24.43,337.55A80.61,80.61 105,0 1,53.94 227.43L53.94,227.43A80.61,80.61 105,0 1,164.05 256.94z"/>
+    </group>
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M35,2L205,2A33,33 0,0 1,238 35L238,205A33,33 0,0 1,205 238L35,238A33,33 0,0 1,2 205L2,35A33,33 0,0 1,35 2z"
+        android:strokeColor="@drawable/_tablet_gps_category_jobs_bg__7_res_0x7f080606"
+        android:strokeWidth="4"/>
+</vector>

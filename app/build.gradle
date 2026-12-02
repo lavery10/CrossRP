@@ -1,0 +1,168 @@
+plugins{
+    id 'com.android.application'
+    id 'com.google.firebase.crashlytics'
+    id 'com.google.gms.google-services'
+    id 'org.jetbrains.kotlin.android'
+}
+
+android {
+    signingConfigs {
+        debug {
+            storeFile file('/src/desery-temp.jks')
+            storePassword 'desery'
+            keyAlias 'temp'
+            keyPassword 'desery'
+        }
+        release {
+            storeFile file('/src/desery-temp.jks')
+            storePassword 'desery'
+            keyAlias 'temp'
+            keyPassword 'desery'
+        }
+    }
+    compileSdk 35
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+    aaptOptions {
+        noCompress 'mp3'
+    }
+
+    defaultConfig {
+        minSdk 26
+        targetSdk 35
+
+        multiDexEnabled true
+        applicationId "com.criminal.moscow"
+        versionName "48"
+        versionCode 113
+        vectorDrawables.useSupportLibrary = true
+
+        lintOptions {
+            checkReleaseBuilds false
+            abortOnError false
+        }
+
+        ndk {
+            abiFilters 'armeabi-v7a', 'arm64-v8a'
+        }
+        signingConfig signingConfigs.release
+    }
+
+    packagingOptions {
+        jniLibs {
+            pickFirsts += ["**/libbass.so"]
+            excludes += ['META-INF/*']
+        }
+        resources {
+            excludes += ['META-INF/*']
+        }
+    }
+    ndkVersion '25.1.8937393'
+    buildTypes {
+        debug {
+            debuggable true
+        }
+        all {
+            minifyEnabled false
+            shrinkResources false
+            debuggable false
+            jniDebuggable false
+            proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
+            firebaseCrashlytics {
+                nativeSymbolUploadEnabled true
+                strippedNativeLibsDir 'build/intermediates/stripped_native_libs/release/out/lib'
+                unstrippedNativeLibsDir 'build/intermediates/merged_native_libs/release/out/lib'
+            }
+        }
+    }
+    externalNativeBuild {
+        cmake {
+            path "src/main/cpp/CMakeLists.txt"
+        }
+    }
+    buildFeatures {
+        prefab = true
+        viewBinding = true
+    }
+    buildToolsVersion '34.0.0'
+    namespace 'com.criminal.moscow'
+    kotlinOptions {
+        jvmTarget = '17'
+    }
+
+}
+allprojects {
+    repositories
+            {
+                maven {
+                    url 'https://maven.aliyun.com/repository/jcenter'
+                }
+            }
+}
+dependencies {
+
+    implementation fileTree(dir: "libs", include: ["*.jar"])
+    implementation 'androidx.core:core-ktx:1.0'
+    implementation 'androidx.appcompat:appcompat:1.6.1'
+    implementation 'com.google.android.material:material:1.8.0'
+    implementation 'com.tuyenmonkey:mkloader:1.4.0'
+    implementation group: 'org.ini4j', name: 'ini4j', version: '0.5.4'
+
+    implementation 'androidx.constraintlayout:constraintlayout:2.1.4'
+    implementation "com.github.skydoves:progressview:1.1.3"
+
+    implementation 'com.github.Triggertrap:SeekArc:v1.1'
+    implementation 'com.akexorcist:round-corner-progress-bar:2.1.2'
+    implementation 'com.dinuscxj:circleprogressbar:1.3.6'
+    implementation 'com.github.bumptech.glide:glide:4.13.0'
+    implementation 'androidx.core:core-ktx:1.16.0'
+    annotationProcessor 'com.github.bumptech.glide:compiler:4.13.0'
+
+    //firebase
+    implementation 'com.google.firebase:firebase-crashlytics'
+    implementation platform('com.google.firebase:firebase-bom:31.4.0')
+    implementation 'com.google.firebase:firebase-messaging:23.1.2'
+    implementation 'com.google.firebase:firebase-crashlytics-ndk'
+    implementation 'com.google.firebase:firebase-analytics'
+    implementation 'com.google.firebase:firebase-crashlytics-buildtools:2.9.9'
+    implementation 'com.google.firebase:firebase-config'
+
+    implementation 'com.squareup.retrofit2:converter-gson:2.9.0'
+    implementation 'com.github.smarteist:autoimageslider:1.4.0'
+    implementation("com.google.guava:guava:31.1-jre")
+    api("com.google.guava:guava:31.1-jre")
+    implementation("com.google.guava:guava:31.1-android")
+    api("com.google.guava:guava:31.1-android")
+
+    compileOnly 'org.projectlombok:lombok:1.18.24'
+    annotationProcessor 'org.projectlombok:lombok:1.18.24'
+    implementation 'androidx.viewpager2:viewpager2:1.0.0'
+    implementation group: 'org.apache.commons', name: 'commons-lang3', version: '3.0'
+    implementation 'com.fasterxml.jackson.core:jackson-databind:2.3.2'
+    implementation 'org.springframework.android:spring-android-rest-template:1.0.1.RELEASE'
+    implementation 'com.jakewharton.threetenabp:threetenabp:1.2.1'
+
+    implementation 'com.techyourchance:threadposter:1.0.1'
+    apply plugin: 'com.google.gms.google-services'
+    implementation "com.github.skydoves:colorpickerpreference:2.0.4"
+    implementation 'com.github.valkriaine:Bouncy:2.3'
+    implementation 'com.liulishuo.filedownloader:library:1.7.7'
+    implementation 'net.lingala.zip4j:zip4j:2.11.5'
+    implementation 'com.hzy:un7zip:1.7.1'
+    implementation 'com.makeramen:roundedimageview:2.3.0'
+    implementation 'com.bytedance.android:shadowhook:1.1.1'
+    implementation 'androidx.media3:media3-exoplayer:1.6.1'
+    implementation 'com.google.android:flexbox:+'
+    implementation 'com.github.Dimezis:BlurView:version-2.0.6'
+    implementation 'com.airbnb.android:lottie:6.6.6'
+    implementation 'pl.droidsonroids.gif:android-gif-drawable:1.2.28'
+    implementation 'com.mikhaellopez:circularprogressbar:3.1.0'
+    implementation 'com.github.pedromassango:doubleClick:v1.1'
+    implementation 'com.android.volley:volley:1.2.1'
+    implementation "com.squareup.okhttp3:okhttp:4.11.0"
+    implementation "com.squareup.okhttp3:okhttp-dnsoverhttps:4.11.0"
+
+}

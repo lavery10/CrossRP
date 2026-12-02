@@ -1,0 +1,166 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Echo Cross -->
+<!-- Telegram: @tasjJson -->
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/layout_minimap_scan"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:visibility="gone"
+    android:background="#E6000000">
+
+    <!-- Кнопка выхода -->
+    <ImageView
+        android:id="@+id/exitBtn"
+        android:layout_width="wrap_content"
+        android:layout_height="0dp"
+        android:src="@drawable/medicine_exit_btn"
+        android:adjustViewBounds="true"
+        android:layout_marginStart="@dimen/_14sdp"
+        android:layout_marginTop="@dimen/_10sdp"
+        app:layout_constraintHeight_percent="0.1546"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <!-- Кровать -->
+    <ImageView
+        android:id="@+id/medicineBed"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:src="@drawable/medicine_game_bed"
+        android:scaleType="fitCenter"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintWidth_percent="0.4411" />
+
+    <!-- Большой пед -->
+    <ImageView
+        android:id="@+id/medicinePed"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:src="@drawable/medicine_game_men"
+        android:scaleType="fitCenter"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintWidth_percent="0.9177" />
+
+    <!-- Glow под сердцем -->
+    <View
+        android:id="@+id/view_heart_glow"
+        android:layout_width="220dp"
+        android:layout_height="220dp"
+        android:alpha="0.55"
+        android:background="@drawable/bg_minimap_heart_glow"
+        app:layout_constraintTop_toTopOf="@id/medicinePed"
+        app:layout_constraintBottom_toBottomOf="@id/medicinePed"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <!-- Lottie: heart beat pulse -->
+    <com.airbnb.lottie.LottieAnimationView
+        android:id="@+id/lottie_minimap_heart"
+        android:layout_width="190dp"
+        android:layout_height="190dp"
+        android:alpha="0.95"
+        app:lottie_rawRes="@raw/heart_beat_pulse"
+        app:lottie_autoPlay="true"
+        app:lottie_loop="true"
+        app:lottie_speed="1.0"
+        app:layout_constraintTop_toTopOf="@id/medicinePed"
+        app:layout_constraintBottom_toBottomOf="@id/medicinePed"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <!-- Заголовок -->
+    <TextView
+        android:id="@+id/text_minimap_title"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="СКАНИРОВАНИЕ ОРГАНИЗМА"
+        android:textSize="16sp"
+        android:textStyle="bold"
+        android:textColor="#FFFFFFFF"
+        android:letterSpacing="0.08"
+        android:shadowColor="#80000000"
+        android:shadowDx="0"
+        android:shadowDy="2"
+        android:shadowRadius="4"
+        app:layout_constraintTop_toBottomOf="@id/exitBtn"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <!-- Стадия сканирования -->
+    <TextView
+        android:id="@+id/text_minimap_stage"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Анализ жизненных показателей…"
+        android:textSize="13sp"
+        android:textColor="#B0FFFFFF"
+        android:layout_marginTop="4dp"
+        app:layout_constraintTop_toBottomOf="@id/text_minimap_title"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <!-- Процент сканирования -->
+    <TextView
+        android:id="@+id/text_minimap_progress"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="0%"
+        android:textSize="36sp"
+        android:textStyle="bold"
+        android:textColor="#FFFFFFFF"
+        android:shadowColor="#80000000"
+        android:shadowDx="0"
+        android:shadowDy="2"
+        android:shadowRadius="4"
+        android:layout_marginTop="8dp"
+        app:layout_constraintTop_toBottomOf="@id/lottie_minimap_heart"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <!-- Подсказка -->
+    <TextView
+        android:id="@+id/text_minimap_hint"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Сканирование организма…"
+        android:textSize="14sp"
+        android:textColor="#90FFFFFF"
+        android:layout_marginTop="4dp"
+        app:layout_constraintTop_toBottomOf="@id/text_minimap_progress"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <!-- Прогресс-бар -->
+    <View
+        android:id="@+id/view_minimap_progress_track"
+        android:layout_width="0dp"
+        android:layout_height="6dp"
+        android:layout_marginStart="40dp"
+        android:layout_marginEnd="40dp"
+        android:layout_marginBottom="28dp"
+        android:background="@drawable/bg_minimap_progress_track"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <View
+        android:id="@+id/view_minimap_progress_fill"
+        android:layout_width="0dp"
+        android:layout_height="6dp"
+        android:layout_marginStart="40dp"
+        android:layout_marginEnd="40dp"
+        android:layout_marginBottom="28dp"
+        android:background="@drawable/bg_minimap_progress_fill"
+        android:scaleX="0"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>

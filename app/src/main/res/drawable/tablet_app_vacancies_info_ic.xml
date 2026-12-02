@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android" xmlns:aapt="http://schemas.android.com/aapt"
+    android:height="103dp"
+    android:width="42dp"
+    android:viewportWidth="42"
+    android:viewportHeight="103">
+    <path
+        android:fillColor="@drawable/_tablet_app_vacancies_info_ic__0_res_0x7f0805c4"
+        android:pathData="M2.01,37.13V42.11H11.81C14.39,42.11 16.06,44.93 14.9,47.32L3.13,71.58C-3.18,84.6 -0.12,102.47 13.9,102.98C29.03,103.52 42,93.11 42,85.74H37.83C36.59,93.22 20.76,98.2 18.68,90.73C17.01,84.74 33.53,52.5 42,37.13H2.01Z"/>
+    <path
+        android:fillColor="@drawable/_tablet_app_vacancies_info_ic__1_res_0x7f0805c5"
+        android:pathData="M42,15.57C42,24.17 35.29,31.14 27.02,31.14C18.74,31.14 12.03,24.17 12.03,15.57C12.03,6.97 18.74,0 27.02,0C35.29,0 42,6.97 42,15.57Z"/>
+</vector>

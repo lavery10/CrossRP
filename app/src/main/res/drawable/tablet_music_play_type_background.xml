@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android" xmlns:aapt="http://schemas.android.com/aapt"
+    android:height="99dp"
+    android:width="99dp"
+    android:viewportWidth="99"
+    android:viewportHeight="99">
+    <path
+        android:fillColor="@drawable/_tablet_music_play_type_background__0_res_0x7f0807e7"
+        android:pathData="M30,1.5L69,1.5A28.5,28.5 0,0 1,97.5 30L97.5,69A28.5,28.5 0,0 1,69 97.5L30,97.5A28.5,28.5 0,0 1,1.5 69L1.5,30A28.5,28.5 0,0 1,30 1.5z"/>
+    <path
+        android:fillColor="@drawable/_tablet_music_play_type_background__1_res_0x7f0807e8"
+        android:pathData="M30,1.5L69,1.5A28.5,28.5 0,0 1,97.5 30L97.5,69A28.5,28.5 0,0 1,69 97.5L30,97.5A28.5,28.5 0,0 1,1.5 69L1.5,30A28.5,28.5 0,0 1,30 1.5z"/>
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M30,1.5L69,1.5A28.5,28.5 0,0 1,97.5 30L97.5,69A28.5,28.5 0,0 1,69 97.5L30,97.5A28.5,28.5 0,0 1,1.5 69L1.5,30A28.5,28.5 0,0 1,30 1.5z"
+        android:strokeColor="@drawable/_tablet_music_play_type_background__2_res_0x7f0807e9"
+        android:strokeWidth="3"/>
+</vector>

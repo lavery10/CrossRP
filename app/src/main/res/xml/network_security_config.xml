@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<network-security-config>
+    <!-- Разрешаем cleartext (HTTP) только для этих доменов -->
+    <domain-config cleartextTrafficPermitted="true">
+        <domain includeSubdomains="true">maze-tech.ru</domain>
+        <domain includeSubdomains="true">web1.maze-tech.ru</domain>
+        <domain includeSubdomains="true">web2.maze-tech.ru</domain>
+        <domain includeSubdomains="true">wh27191.web1.maze-tech.ru</domain>
+        <domain includeSubdomains="true">wh27264.web2.maze-tech.ru</domain>
+    </domain-config>
+</network-security-config>

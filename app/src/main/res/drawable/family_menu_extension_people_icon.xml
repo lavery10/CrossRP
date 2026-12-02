@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android" xmlns:aapt="http://schemas.android.com/aapt"
+    android:height="47dp"
+    android:width="49dp"
+    android:viewportWidth="49"
+    android:viewportHeight="47">
+    <path
+        android:fillColor="@drawable/_family_menu_extension_people_icon__0_res_0x7f080347"
+        android:pathData="M24,18m-7,0a7,7 0,1 1,14 0a7,7 0,1 1,-14 0"/>
+    <path
+        android:fillColor="@drawable/_family_menu_extension_people_icon__1_res_0x7f080348"
+        android:pathData="M12,33.5a11.5,5.5 0,1 0,23 0a11.5,5.5 0,1 0,-23 0z"/>
+    <path
+        android:fillColor="@drawable/_family_menu_extension_people_icon__2_res_0x7f080349"
+        android:pathData="M8.637,34.945C5.611,33.432 6.288,28.931 9.625,28.374L13.75,27.687C14.072,27.633 14.246,28.051 13.981,28.241L12.675,29.181C10.967,30.41 10.089,32.49 10.399,34.571C10.484,35.142 9.891,35.572 9.375,35.314L8.637,34.945Z"/>
+    <path
+        android:fillColor="@drawable/_family_menu_extension_people_icon__3_res_0x7f08034a"
+        android:pathData="M38.832,34.945C41.858,33.432 41.181,28.931 37.844,28.374L33.718,27.687C33.397,27.633 33.223,28.051 33.488,28.241L34.794,29.181C36.501,30.41 37.38,32.49 37.07,34.571C36.985,35.142 37.578,35.572 38.094,35.314L38.832,34.945Z"/>
+    <path
+        android:fillColor="@drawable/_family_menu_extension_people_icon__4_res_0x7f08034b"
+        android:pathData="M14.828,22.146C10.605,20.488 10.605,14.512 14.828,12.854L16.174,12.325C16.431,12.223 16.667,12.512 16.517,12.745C14.64,15.637 14.64,19.363 16.517,22.255C16.667,22.487 16.431,22.777 16.174,22.675L14.828,22.146Z"/>
+    <path
+        android:fillColor="@drawable/_family_menu_extension_people_icon__5_res_0x7f08034c"
+        android:pathData="M33.124,22.101C37.19,20.381 37.19,14.619 33.124,12.899L31.844,12.357C31.579,12.245 31.324,12.538 31.473,12.785C33.221,15.686 33.221,19.314 31.473,22.215C31.324,22.462 31.579,22.755 31.844,22.643L33.124,22.101Z"/>
+</vector>

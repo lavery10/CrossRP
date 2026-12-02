@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android" xmlns:aapt="http://schemas.android.com/aapt"
+    android:height="210dp"
+    android:width="209dp"
+    android:viewportWidth="209"
+    android:viewportHeight="210">
+    <path
+        android:fillColor="@drawable/_medicine_game_yellow_3__0_res_0x7f080438"
+        android:pathData="M104.5,105m-104.5,0a104.5,104.5 0,1 1,209 0a104.5,104.5 0,1 1,-209 0"/>
+    <path
+        android:fillColor="#765900"
+        android:pathData="M116.6,21.4L84.15,28L75.9,21.4L72.05,39.55L53.9,98.94H87.84L64.55,164.16L113.79,82.31H87.84L116.6,21.4Z"/>
+    <path
+        android:fillColor="#765900"
+        android:pathData="M156.2,57.7L139.69,60.96L135.49,57.7L133.53,66.65L124.3,95.94H141.57L129.71,128.1L154.77,87.74H141.57L156.2,57.7Z"/>
+    <path
+        android:fillColor="#765900"
+        android:pathData="M124.3,118.2L107.79,121.46L103.59,118.2L101.63,127.15L92.4,156.44H109.67L97.82,188.6L122.87,148.24H109.67L124.3,118.2Z"/>
+</vector>

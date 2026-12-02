@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Echo Cross -->
+<!-- Telegram: @tasjJson -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="80dp"
+    android:height="80dp"
+    android:viewportWidth="80"
+    android:viewportHeight="80">
+
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#111820"
+        android:strokeWidth="3"
+        android:strokeAlpha="0.85"
+        android:pathData="M6,6 L74,6 L74,74 L6,74 Z" />
+
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#303846"
+        android:strokeWidth="1.6"
+        android:strokeAlpha="0.85"
+        android:pathData="M10,10 L54,10 L54,54 L10,54 Z" />
+
+    <path
+        android:fillColor="#081018"
+        android:pathData="M14,14 L50,14 L50,50 L14,50 Z" />
+
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#00E5FF"
+        android:strokeWidth="3.4"
+        android:strokeAlpha="0.6"
+        android:pathData="M20,20
+            A14,14 0 1 1 48,20
+            A14,14 0 1 1 20,20 Z" />
+
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="2.2"
+        android:strokeAlpha="0.98"
+        android:pathData="M22,20
+            A12,12 0 1 1 46,20
+            A12,12 0 1 1 22,20 Z" />
+
+    <path
+        android:fillColor="#19FFFFFF"
+        android:fillAlpha="0.55"
+        android:pathData="M22,16 C26,14 32,13 38,14 C42,15 46,18 48,20 C46,22 42,24 38,25 C32,26 26,25 22,23 Z" />
+
+    <path
+        android:fillColor="#13FFFFFF"
+        android:fillAlpha="0.45"
+        android:pathData="M24,28 C28,29 33,29 37,28 C40,27 43,25 45,24 C44,28 41,32 37,34 C33,36 28,36 24,34 C22,32 22,30 24,28 Z" />
+
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#00E5FF"
+        android:strokeWidth="3.2"
+        android:strokeLineCap="round"
+        android:strokeAlpha="0.9"
+        android:pathData="M44,44 L62,62" />
+
+    <path
+        android:fillColor="#1A00E5FF"
+        android:fillAlpha="0.9"
+        android:pathData="M60,60 L70,70 L64,76 L54,66 Z" />
+
+    <path
+        android:fillColor="#FFFFFF"
+        android:fillAlpha="0.45"
+        android:pathData="M26,20 C28,19 30,19 32,19 C34,19 36,19 38,20 C36,21 34,22 32,22 C30,22 28,21 26,20 Z" />
+
+</vector>

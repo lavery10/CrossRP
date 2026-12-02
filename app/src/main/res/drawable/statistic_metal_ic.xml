@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android" xmlns:aapt="http://schemas.android.com/aapt"
+    android:height="49dp"
+    android:width="48dp"
+    android:viewportWidth="48"
+    android:viewportHeight="49">
+    <path
+        android:fillColor="@drawable/_statistic_metal_ic__0_res_0x7f080728"
+        android:pathData="M16.362,35.725V31.035C16.362,30.39 16.89,29.863 17.535,29.863H21.052V26.346H8.155V29.863H11.672C12.317,29.863 12.845,30.39 12.845,31.035V35.725C12.845,36.37 12.317,36.898 11.672,36.898H8.155V40.415H21.052V36.898H17.535C16.89,36.898 16.362,36.37 16.362,35.725Z"/>
+    <path
+        android:fillColor="@drawable/_statistic_metal_ic__1_res_0x7f080729"
+        android:pathData="M39.138,9.931H29.26L9.662,25.173H20.636L39.138,9.931Z"/>
+    <path
+        android:fillColor="@drawable/_statistic_metal_ic__2_res_0x7f08072a"
+        android:pathData="M22.225,25.378V28.896L40.984,13.448V9.931L22.225,25.378Z"/>
+    <path
+        android:fillColor="@drawable/_statistic_metal_ic__3_res_0x7f08072b"
+        android:pathData="M22.225,39.448L40.984,24V20.483L22.225,35.93V39.448Z"/>
+    <path
+        android:fillColor="@drawable/_statistic_metal_ic__4_res_0x7f08072c"
+        android:pathData="M21.474,31.035H17.535V35.725H20.63L39.138,20.483H37.467C36.822,20.483 36.294,19.955 36.294,19.311V18.83L21.474,31.035Z"/>
+</vector>

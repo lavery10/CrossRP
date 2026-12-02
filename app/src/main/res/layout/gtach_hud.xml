@@ -1,0 +1,736 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/hud"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+    <ImageView
+        android:id="@+id/imageView37"
+        android:layout_width="@dimen/_200sdp"
+        android:layout_height="@dimen/_150sdp"
+        android:alpha="0.95"
+        android:background="@drawable/wngamehud_shadow"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <ImageView
+        android:id="@+id/imageView38"
+        android:layout_width="@dimen/_200sdp"
+        android:layout_height="@dimen/_150sdp"
+        android:alpha="0.85"
+        android:background="@drawable/wngamehud_shadow"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <!-- ======== ГАЙДЛАЙНЫ ПОД МИНИКАРТУ ======== -->
+    <androidx.constraintlayout.widget.Guideline
+        android:id="@+id/mini_left_gl"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        app:layout_constraintGuide_percent="0.03"/>
+
+    <androidx.constraintlayout.widget.Guideline
+        android:id="@+id/mini_top_gl"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        app:layout_constraintGuide_percent="0.035"/>
+
+    <!-- ======== МИНИКАРТА + КУЛАК ======== -->
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/minimap_container"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        app:layout_constraintStart_toStartOf="@id/mini_left_gl"
+        app:layout_constraintTop_toTopOf="@id/mini_top_gl"
+        app:layout_constraintWidth_percent="0.12"
+        app:layout_constraintDimensionRatio="1:1">
+
+        <ImageView
+            android:id="@+id/radar_back"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:scaleType="fitXY"
+            android:src="@drawable/gtech_radar"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintBottom_toBottomOf="parent"/>
+
+        <ImageView
+            android:id="@+id/wnhud_fistbg"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:background="@drawable/wnhud_fistbg"
+            app:layout_constraintBottom_toBottomOf="@+id/frameLayout3"
+            app:layout_constraintEnd_toEndOf="@+id/frameLayout3"
+            app:layout_constraintStart_toStartOf="@+id/frameLayout3"
+            app:layout_constraintTop_toTopOf="@+id/frameLayout3"/>
+
+        <FrameLayout
+            android:id="@+id/frameLayout3"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:background="@drawable/back_radar"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintWidth_percent="0.31"
+            app:layout_constraintDimensionRatio="1:1">
+
+            <ImageView
+                android:id="@+id/hud_btn_fist"
+                android:layout_width="@dimen/_15sdp"
+                android:layout_height="@dimen/_15sdp"
+                android:layout_gravity="center"
+                android:src="@drawable/weapon_0"/>
+        </FrameLayout>
+
+        <TextView
+            android:id="@+id/hud_ammo"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/_4sdp"
+            android:layout_marginBottom="@dimen/_2sdp"
+            android:fontFamily="@font/akrobat_extra_bold"
+            android:text="130/190"
+            android:textColor="@color/white"
+            android:textSize="@dimen/_6sdp"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintBottom_toBottomOf="parent"/>
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/header_right"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginEnd="8dp"
+        android:layout_marginTop="8dp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <!-- Никнейм слева от времени, кастомный стиль -->
+        <TextView
+            android:id="@+id/srvname"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="ECHO_CROSS"
+            android:textAllCaps="true"
+            android:letterSpacing="0.06"
+            android:textColor="@color/white"
+            android:textSize="@dimen/_6sdp"
+            android:fontFamily="@font/akrobat_extra_bold"
+            android:shadowColor="#99000000"
+            android:shadowDx="0.8"
+            android:shadowDy="1.2"
+            android:shadowRadius="2"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintBottom_toBottomOf="@+id/hud_timer_container"
+            app:layout_goneMarginEnd="12dp" />
+
+        <!-- Таймер справа, выше и рамка крупнее -->
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/hud_timer_container"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:background="@drawable/data"
+            android:minWidth="@dimen/_40sdp"
+            android:minHeight="@dimen/_12sdp"
+            android:paddingStart="@dimen/_1sdp"
+            android:paddingEnd="@dimen/_6sdp"
+            android:paddingTop="@dimen/_1sdp"
+            android:paddingBottom="@dimen/_1sdp"
+            android:layout_marginStart="8dp"
+        app:layout_constraintStart_toEndOf="@+id/srvname"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <ImageView
+            android:id="@+id/clock_icon"
+            android:layout_width="wrap_content"
+            android:layout_height="@dimen/_7sdp"
+            android:layout_marginStart="@dimen/_3sdp"
+            android:adjustViewBounds="true"
+            android:src="@drawable/clocks"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintBottom_toBottomOf="parent" />
+
+        <TextView
+            android:id="@+id/date_time"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:fontFamily="@font/akrobat_extra_bold"
+            android:paddingStart="@dimen/_2sdp"
+            android:paddingEnd="@dimen/_5sdp"
+            android:text="11:52 14:05.24"
+            android:textColor="@color/white"
+            android:textSize="@dimen/_5sdp"
+            app:layout_constraintStart_toEndOf="@id/clock_icon"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintBottom_toBottomOf="parent"/>
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</androidx.constraintlayout.widget.ConstraintLayout>
+
+
+
+<androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/top_stats_panel"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:layout_marginTop="6dp"
+        android:layout_marginEnd="5dp"
+        android:background="@drawable/hud_top_panel_bg"
+        android:minHeight="42dp"
+        android:paddingStart="8dp"
+        android:paddingTop="6dp"
+        android:paddingEnd="8dp"
+        android:paddingBottom="6dp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/header_right"
+        app:layout_constraintWidth_percent="0.30"
+        app:layout_constraintHeight_percent="0.068">
+
+
+        <!-- ЛЕВО: онлайн + время (компактно) -->
+        <LinearLayout
+            android:id="@+id/top_left_info"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintBottom_toBottomOf="parent">
+
+            <LinearLayout
+                android:id="@+id/online_row"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical">
+
+                <ImageView
+                    android:layout_width="10dp"
+                    android:layout_height="10dp"
+                    android:layout_marginEnd="3dp"
+                    android:src="@drawable/ic_online_people" />
+
+                <LinearLayout
+                    android:id="@+id/online_values"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical">
+
+                    <LinearLayout
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_vertical">
+
+                        <TextView
+                            android:id="@+id/online_current"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:background="@drawable/bg_online_pill"
+                            android:fontFamily="@font/akrobat_extra_bold"
+                            android:paddingStart="4dp"
+                            android:paddingTop="0dp"
+                            android:paddingEnd="4dp"
+                            android:paddingBottom="0dp"
+                            android:text="428"
+                            android:textColor="@color/white"
+                            android:textSize="@dimen/_4sdp"/>
+                    </LinearLayout>
+                </LinearLayout>
+
+                <TextView
+                    android:id="@+id/online_total"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="@font/akrobat_extra_bold"
+                    android:text="/1000"
+                    android:textColor="#80FFFFFF"
+                    android:textSize="@dimen/_3sdp"
+                    android:translationY="-0.5dp"/>
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="1dp"
+                android:gravity="center_vertical">
+
+
+                <TextView
+                    android:id="@+id/top_clock_text"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="15dp"
+                    android:fontFamily="@font/akrobat_extra_bold"
+                    android:text="Онлайн Сервера"
+                    android:textColor="@color/white"
+                    android:textSize="@dimen/_3sdp"/>
+            </LinearLayout>
+        </LinearLayout>
+
+
+        <!-- линия слева от прогресс-баров -->
+        <ImageView
+            android:id="@+id/line_left"
+            android:layout_width="1dp"
+            android:layout_height="0dp"
+            android:layout_marginStart="6dp"
+            android:layout_marginEnd="6dp"
+            android:adjustViewBounds="true"
+            android:src="@drawable/line_vert"
+            app:layout_constraintStart_toEndOf="@id/top_left_info"
+            app:layout_constraintEnd_toStartOf="@id/hp_armor_container"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintBottom_toBottomOf="parent" />
+
+        <!-- ХП и БРОНЯ (уменьшены) -->
+        <LinearLayout
+            android:id="@+id/hp_armor_container"
+            android:layout_width="wrap_content"
+            android:layout_height="0dp"
+            android:orientation="horizontal"
+            android:gravity="center_vertical"
+            app:layout_constraintStart_toEndOf="@id/line_left"
+            app:layout_constraintEnd_toStartOf="@id/line_right"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintBottom_toBottomOf="parent">
+
+            <!-- ХП -->
+            <FrameLayout
+                android:id="@+id/hp_wrap"
+                android:layout_width="18dp"
+                android:layout_height="18dp">
+
+                <com.google.android.material.progressindicator.CircularProgressIndicator
+                    android:id="@+id/hp_progress"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:indeterminate="false"
+                    app:max="100"
+                    app:progress="75"
+                    app:indicatorSize="18dp"
+                    app:trackThickness="2dp"
+                    app:trackColor="#33FFFFFF"
+                    app:indicatorColor="#FF3B30"/>
+
+                <ImageView
+                    android:id="@+id/hp_icon"
+                    android:layout_width="8dp"
+                    android:layout_height="8dp"
+                    android:layout_gravity="center"
+                    android:src="@drawable/hud_health" />
+            </FrameLayout>
+
+            <TextView
+                android:id="@+id/hud_healt_percent"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="4dp"
+                android:fontFamily="@font/akrobat_extra_bold"
+                android:text="75"
+                android:textColor="@color/white"
+                android:textSize="@dimen/_4sdp" />
+
+            <Space
+                android:layout_width="8dp"
+                android:layout_height="1dp" />
+
+            <!-- БРОНЯ -->
+            <FrameLayout
+                android:id="@+id/armor_wrap"
+                android:layout_width="18dp"
+                android:layout_height="18dp">
+
+                <com.google.android.material.progressindicator.CircularProgressIndicator
+                    android:id="@+id/armor_progress"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:indeterminate="false"
+                    app:max="100"
+                    app:progress="50"
+                    app:indicatorSize="18dp"
+                    app:trackThickness="2dp"
+                    app:trackColor="#33FFFFFF"
+                    app:indicatorColor="#007AFF"/>
+
+                <ImageView
+                    android:id="@+id/armor_icon"
+                    android:layout_width="8dp"
+                    android:layout_height="8dp"
+                    android:layout_gravity="center"
+                    android:src="@drawable/gtech_armour" />
+            </FrameLayout>
+
+            <TextView
+                android:id="@+id/hud_armor_percent"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="4dp"
+                android:fontFamily="@font/akrobat_extra_bold"
+                android:text="50"
+                android:textColor="@color/white"
+                android:textSize="@dimen/_4sdp" />
+        </LinearLayout>
+
+        <!-- линия справа от прогресс-баров -->
+        <ImageView
+            android:id="@+id/line_right"
+            android:layout_width="1dp"
+            android:layout_height="0dp"
+            android:layout_marginStart="6dp"
+            android:layout_marginEnd="6dp"
+            android:adjustViewBounds="true"
+            android:src="@drawable/line_vert"
+            app:layout_constraintStart_toEndOf="@id/hp_armor_container"
+            app:layout_constraintEnd_toStartOf="@id/hud_money"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintBottom_toBottomOf="parent" />
+
+        <!-- СВЕЧЕНИЕ ПОД СУММОЙ -->
+        <ImageView
+            android:id="@+id/hud_money_glow"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:adjustViewBounds="true"
+            android:src="@drawable/money_fon"
+            app:layout_constraintTop_toTopOf="@id/hud_money"
+            app:layout_constraintBottom_toBottomOf="@id/hud_money"
+            app:layout_constraintStart_toStartOf="@id/hud_money"
+            app:layout_constraintEnd_toEndOf="@id/hud_money" />
+
+        <!-- СУММА ДЕНЕГ -->
+        <TextView
+            android:id="@+id/hud_money"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:fontFamily="@font/visby_cf_bold"
+            android:text="999.999.999"
+            android:textColor="@color/white"
+            android:textSize="@dimen/_6sdp"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintStart_toEndOf="@id/line_right"
+            app:layout_constraintEnd_toStartOf="@+id/hud_money_wallet" />
+
+        <!-- ИКОНКА ВАЛЮТЫ -->
+        <ImageView
+            android:id="@+id/hud_money_wallet"
+            android:layout_width="10dp"
+            android:layout_height="10dp"
+            android:src="@drawable/hud_ruble"
+            app:layout_constraintBottom_toBottomOf="@id/hud_money"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="@id/hud_money" />
+
+
+</androidx.constraintlayout.widget.ConstraintLayout>
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/chatLayout"
+            android:layout_width="fill_parent"
+            android:layout_height="fill_parent"
+            android:visibility="gone"
+            tools:layout_editor_absoluteX="0dp"
+            tools:layout_editor_absoluteY="0dp">
+
+            <androidx.constraintlayout.widget.Guideline
+                android:id="@+id/chatHorizontalGl"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                app:layout_constraintGuide_percent="0.032" />
+
+            <androidx.constraintlayout.widget.Guideline
+                android:id="@+id/chatVerticalGl"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                app:layout_constraintGuide_percent="0.18" />
+
+            <com.criminal.moscow.gui.util.CustomEditText
+                android:id="@+id/chat_custom"
+                android:layout_width="0.0dip"
+                android:layout_height="0.0dip"
+                android:layout_marginBottom="@dimen/_1sdp"
+                android:background="@color/transparent"
+                android:fontFamily="@font/akrobat_bold"
+                android:imeOptions="actionDone|flagNoExtractUi|flagNoFullscreen"
+                android:inputType="text"
+                android:paddingStart="@dimen/_8sdp"
+                android:textColor="#8cffffff"
+                android:textColorHint="#8cffffff"
+                android:textSize="@dimen/_7sdp"
+                android:visibility="visible"
+                app:layout_constraintBottom_toBottomOf="@+id/chat_messages"
+                app:layout_constraintEnd_toEndOf="@+id/chat_messages"
+                app:layout_constraintStart_toStartOf="@+id/chat_messages"
+                app:layout_constraintTop_toTopOf="@+id/chat_messages" />
+
+            <com.criminal.moscow.gui.util.CustomRecyclerView
+                android:id="@+id/chat_types"
+                android:layout_width="0.0dip"
+                android:layout_height="0.0dip"
+                android:layout_marginTop="@dimen/_4sdp"
+                android:background="@drawable/hud_chat_type_bg"
+                android:orientation="horizontal"
+                android:visibility="gone"
+                app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+                app:layout_constraintEnd_toEndOf="@+id/input_container"
+                app:layout_constraintHeight_percent="0.0472"
+                app:layout_constraintStart_toStartOf="@+id/input_container"
+                app:layout_constraintTop_toBottomOf="@+id/input_container" />
+
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/chat_messages"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:layout_marginTop="@dimen/_4sdp"
+                android:layout_marginBottom="@dimen/_4sdp"
+                android:fadeScrollbars="true"
+                android:fadingEdge="vertical"
+                android:fadingEdgeLength="@dimen/_5sdp"
+                android:orientation="vertical"
+                android:requiresFadingEdge="vertical"
+                android:scrollbarFadeDuration="20"
+                android:scrollbarStyle="insideInset"
+                android:scrollbarThumbVertical="@drawable/hud_chat_message_thumb"
+                android:scrollbarTrackVertical="@drawable/hud_chat_message_scroll_track"
+                android:scrollbars="vertical"
+                android:verticalScrollbarPosition="right"
+                app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+                app:layout_constraintHeight_percent="0.32"
+                app:layout_constraintStart_toStartOf="@+id/chat_left_gl"
+                app:layout_constraintTop_toTopOf="@+id/chat_top_gl"
+                app:layout_constraintWidth_percent="0.54" />
+
+
+            <androidx.constraintlayout.widget.Guideline
+                android:id="@+id/chat_left_gl"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                app:layout_constraintGuide_percent="0.17" />
+
+            <androidx.constraintlayout.widget.Guideline
+                android:id="@+id/chat_top_gl"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                app:layout_constraintGuide_percent="0.01" />
+
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/input_container"
+                android:layout_width="0.0dip"
+                android:layout_height="0.0dip"
+                android:layout_marginTop="@dimen/_4sdp"
+                android:visibility="gone"
+                app:layout_constraintEnd_toEndOf="@+id/chat_messages"
+                app:layout_constraintHeight_percent="0.0618"
+                app:layout_constraintStart_toStartOf="@+id/chat_messages"
+                app:layout_constraintTop_toBottomOf="@+id/chat_messages">
+
+                <Button
+                    android:id="@+id/chat_type_btn"
+                    android:layout_width="0.0dip"
+                    android:layout_height="0.0dip"
+                    android:layout_marginEnd="@dimen/_4sdp"
+                    android:background="@drawable/hud_chat_type"
+                    android:fontFamily="@font/bebas_neue_pro_semi_exp_bold"
+                    android:text="@string/hud_chat_type_family_title"
+                    android:textColor="@color/white"
+                    android:textSize="@dimen/_6sdp"
+                    android:visibility="gone"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintEnd_toStartOf="@+id/chat_input"
+                    app:layout_constraintHeight_percent="1.0"
+                    app:layout_constraintHorizontal_weight="1.0"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent" />
+
+                <EditText
+                    android:id="@+id/chat_input"
+                    android:layout_width="0.0dip"
+                    android:layout_height="0.0dip"
+                    android:layout_marginEnd="@dimen/_4sdp"
+                    android:background="@drawable/hud_input_bg"
+                    android:fontFamily="@font/bebas_neue_pro_semi_exp_bold"
+                    android:hint="@string/hud_enter_message_hint_title"
+                    android:imeOptions="actionDone|flagNoExtractUi|flagNoFullscreen"
+                    android:maxLines="1"
+                    android:paddingStart="@dimen/_6sdp"
+                    android:singleLine="true"
+                    android:textColor="@color/white"
+                    android:textColorHint="#ffc9c9c9"
+                    android:textSize="@dimen/_6sdp"
+                    android:visibility="gone"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintEnd_toStartOf="@+id/history_next"
+                    app:layout_constraintHeight_percent="1.0"
+                    app:layout_constraintHorizontal_weight="3.0"
+                    app:layout_constraintStart_toEndOf="@+id/chat_type_btn"
+                    app:layout_constraintTop_toTopOf="parent" />
+
+                <ImageButton
+                    android:id="@+id/history_next"
+                    android:layout_width="0.0dip"
+                    android:layout_height="0.0dip"
+                    android:layout_marginEnd="@dimen/_2sdp"
+                    android:adjustViewBounds="true"
+                    android:background="@drawable/hud_chat_arrow_bg"
+                    android:src="@drawable/hud_chat_arrow"
+                    android:visibility="gone"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintEnd_toStartOf="@+id/history_previous"
+                    app:layout_constraintHeight_percent="1.0"
+                    app:layout_constraintHorizontal_weight="1.0"
+                    app:layout_constraintStart_toEndOf="@+id/chat_input"
+                    app:layout_constraintTop_toTopOf="parent"
+                    app:layout_constraintWidth_percent="0.075" />
+
+                <ImageButton
+                    android:id="@+id/history_previous"
+                    android:layout_width="0.0dip"
+                    android:layout_height="0.0dip"
+                    android:layout_marginEnd="@dimen/_4sdp"
+                    android:adjustViewBounds="true"
+                    android:background="@drawable/hud_chat_arrow_bg"
+                    android:rotation="180.0"
+                    android:src="@drawable/hud_chat_arrow"
+                    android:visibility="gone"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintEnd_toStartOf="@+id/send_message_button"
+                    app:layout_constraintHeight_percent="1.0"
+                    app:layout_constraintHorizontal_weight="1.0"
+                    app:layout_constraintStart_toEndOf="@+id/history_next"
+                    app:layout_constraintTop_toTopOf="parent"
+                    app:layout_constraintWidth_percent="0.075" />
+
+                <ImageButton
+                    android:id="@+id/send_message_button"
+                    android:layout_width="0.0dip"
+                    android:layout_height="0.0dip"
+                    android:adjustViewBounds="true"
+                    android:background="@drawable/hud_chat_send_message_bg"
+                    android:src="@drawable/hud_chat_send_icon"
+                    android:visibility="gone"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintHeight_percent="1.0"
+                    app:layout_constraintHorizontal_weight="1.0"
+                    app:layout_constraintStart_toEndOf="@+id/history_previous"
+                    app:layout_constraintTop_toTopOf="parent"
+                    app:layout_constraintWidth_percent="0.075" />
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+
+            <LinearLayout
+                android:id="@+id/brand_row"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                tools:layout_editor_absoluteX="21dp"
+                tools:layout_editor_absoluteY="378dp">
+
+                <ImageView
+                    android:id="@+id/brand_icon"
+                    android:layout_width="35dp"
+                    android:layout_height="35dp"
+                    android:src="@drawable/logo_live" />
+
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="6dp"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:id="@+id/brand_title"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="@font/akrobat_extra_bold"
+                        android:letterSpacing="0.06"
+                        android:shadowColor="#66000000"
+                        android:shadowDx="0.5"
+                        android:shadowDy="1"
+                        android:shadowRadius="1.5"
+                        android:text="LIVE ONLINE"
+                        android:textAllCaps="true"
+                        android:textColor="@color/white"
+                        android:textSize="@dimen/_6sdp" />
+
+                    <TextView
+                        android:id="@+id/brand_sub"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="@font/akrobat_extra_bold"
+                        android:text="Server #1"
+                        android:textAllCaps="false"
+                        android:textColor="#80FFFFFF"
+                        android:textSize="@dimen/_3sdp" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <ImageView
+                android:id="@+id/hud_btn_menu"
+                android:layout_width="@dimen/_45sdp"
+                android:layout_height="@dimen/_30sdp"
+                android:src="@drawable/ic_menu"
+                tools:layout_editor_absoluteX="668dp"
+                tools:layout_editor_absoluteY="65dp" />
+
+            <ImageView
+                android:id="@+id/tablet"
+                android:layout_width="@dimen/_35sdp"
+                android:layout_height="@dimen/_30sdp"
+                android:src="@drawable/hud_tablet_icon"
+                app:layout_constraintBottom_toBottomOf="@+id/hud_btn_menu"
+                app:layout_constraintTop_toTopOf="@+id/hud_btn_menu"
+                tools:layout_editor_absoluteX="588dp" />
+
+            <ImageView
+                android:id="@+id/camera_mode_butt"
+                android:layout_width="@dimen/_25sdp"
+                android:layout_height="@dimen/_25sdp"
+                android:clickable="true"
+                android:foreground="?android:attr/selectableItemBackgroundBorderless"
+                android:src="@drawable/wnhud_camera"
+                app:layout_constraintBottom_toBottomOf="@+id/tablet"
+                app:layout_constraintEnd_toStartOf="@+id/tablet"
+                app:layout_constraintStart_toEndOf="@+id/hide_chat"
+                app:layout_constraintTop_toTopOf="@+id/tablet" />
+
+            <ImageView
+                android:id="@+id/hide_chat"
+                android:layout_width="@dimen/_10sdp"
+                android:layout_height="@dimen/_10sdp"
+                android:layout_marginTop="12dp"
+                android:layout_marginEnd="216dp"
+                android:background="@drawable/hud_chat_arrow_bg"
+                android:clickable="true"
+                android:foreground="?android:attr/selectableItemBackgroundBorderless"
+                android:padding="3dp"
+                android:rotation="180.0"
+                android:scaleType="centerInside"
+                android:src="@drawable/hud_chat_arrow"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                tools:ignore="TouchTargetSizeCheck" />
+        </androidx.constraintlayout.widget.ConstraintLayout>
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</androidx.constraintlayout.widget.ConstraintLayout>

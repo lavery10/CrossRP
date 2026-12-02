@@ -1,0 +1,258 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/gtech_ffons">
+
+    <!-- Верхняя панель -->
+    <ImageView
+        android:id="@+id/top_bar"
+        android:layout_width="0dp"
+        android:layout_height="64dp"
+        android:scaleType="fitXY"
+        android:src="@drawable/menu_top_bar"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+    <!-- Кнопка "Закрыть" -->
+    <ImageView
+        android:id="@+id/btn_close"
+        android:layout_width="100dp"
+        android:layout_height="75dp"
+        android:layout_marginStart="16dp"
+        android:src="@drawable/btn_close"
+        app:layout_constraintBottom_toBottomOf="@id/top_bar"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="@id/top_bar" />
+
+    <!-- Логотип -->
+    <ImageView
+        android:id="@+id/logo"
+        android:layout_width="130dp"
+        android:layout_height="60dp"
+        android:layout_marginStart="12dp"
+        android:src="@drawable/logo_imgg"
+        app:layout_constraintBottom_toBottomOf="@id/top_bar"
+        app:layout_constraintStart_toEndOf="@id/btn_close"
+        app:layout_constraintTop_toTopOf="@id/top_bar" />
+
+    <!-- Заголовок -->
+
+    <!-- Центральная сетка кнопок (по центру экрана, сдвинута чуть вправо) -->
+
+    <ImageView
+        android:id="@+id/title_game_menu"
+        android:layout_width="155dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="32dp"
+        android:adjustViewBounds="true"
+        android:scaleType="fitCenter"
+        android:src="@drawable/title_game_menu"
+        app:layout_constraintBottom_toBottomOf="@id/logo"
+        app:layout_constraintStart_toEndOf="@id/logo"
+        app:layout_constraintTop_toTopOf="@id/logo"
+        app:layout_constraintVertical_bias="0.72" />
+
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/buttons_container"
+        android:layout_width="896dp"
+        android:layout_height="199dp"
+        android:layout_marginStart="60dp"
+        app:layout_constraintBottom_toTopOf="@id/btn_quests"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/top_bar"
+        app:layout_constraintVertical_bias="0.5">
+
+
+        <!-- Первый ряд -->
+        <ImageView
+            android:id="@+id/btn_person"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:src="@drawable/btn_person"
+            app:layout_constraintDimensionRatio="2.6:1"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintWidth_percent="0.18" />
+
+        <ImageView
+            android:id="@+id/btn_tablet"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:layout_marginStart="6dp"
+            android:src="@drawable/btn_tablet"
+            app:layout_constraintDimensionRatio="2.6:1"
+            app:layout_constraintStart_toEndOf="@id/btn_person"
+            app:layout_constraintTop_toTopOf="@id/btn_person"
+            app:layout_constraintWidth_percent="0.18" />
+
+        <ImageView
+            android:id="@+id/btn_inventory"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:layout_marginStart="6dp"
+            android:src="@drawable/btn_inventory"
+            app:layout_constraintDimensionRatio="2.6:1"
+            app:layout_constraintStart_toEndOf="@id/btn_tablet"
+            app:layout_constraintTop_toTopOf="@id/btn_tablet"
+            app:layout_constraintWidth_percent="0.18" />
+
+        <ImageView
+            android:id="@+id/btn_org"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:layout_marginStart="6dp"
+            android:src="@drawable/btn_org"
+            app:layout_constraintDimensionRatio="2.6:1"
+            app:layout_constraintStart_toEndOf="@id/btn_inventory"
+            app:layout_constraintTop_toTopOf="@id/btn_inventory"
+            app:layout_constraintWidth_percent="0.18" />
+
+        <!-- Второй ряд -->
+        <ImageView
+            android:id="@+id/btn_family"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:layout_marginTop="8dp"
+            android:src="@drawable/btn_family"
+            app:layout_constraintDimensionRatio="2.6:1"
+            app:layout_constraintStart_toStartOf="@id/btn_person"
+            app:layout_constraintTop_toBottomOf="@id/btn_person"
+            app:layout_constraintWidth_percent="0.18" />
+
+        <ImageView
+            android:id="@+id/btn_vehicle"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:layout_marginStart="6dp"
+            android:layout_marginTop="8dp"
+            android:src="@drawable/btn_vehicle"
+            app:layout_constraintDimensionRatio="2.6:1"
+            app:layout_constraintStart_toEndOf="@id/btn_family"
+            app:layout_constraintTop_toBottomOf="@id/btn_tablet"
+            app:layout_constraintWidth_percent="0.18" />
+
+        <ImageView
+            android:id="@+id/btn_report"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:layout_marginStart="6dp"
+            android:layout_marginTop="8dp"
+            android:src="@drawable/btn_report"
+            app:layout_constraintDimensionRatio="2.6:1"
+            app:layout_constraintStart_toEndOf="@id/btn_vehicle"
+            app:layout_constraintTop_toBottomOf="@id/btn_inventory"
+            app:layout_constraintWidth_percent="0.18" />
+
+        <ImageView
+            android:id="@+id/btn_shop"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:layout_marginStart="6dp"
+            android:layout_marginTop="8dp"
+            android:src="@drawable/btn_shop"
+            app:layout_constraintDimensionRatio="2.6:1"
+            app:layout_constraintStart_toEndOf="@id/btn_report"
+            app:layout_constraintTop_toBottomOf="@id/btn_org"
+            app:layout_constraintWidth_percent="0.18" />
+
+        <!-- Третий ряд -->
+        <ImageView
+            android:id="@+id/btn_animations"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:layout_marginTop="8dp"
+            android:src="@drawable/btn_animations"
+            app:layout_constraintDimensionRatio="2.6:1"
+            app:layout_constraintStart_toStartOf="@id/btn_family"
+            app:layout_constraintTop_toBottomOf="@id/btn_family"
+            app:layout_constraintWidth_percent="0.18" />
+
+        <ImageView
+            android:id="@+id/btn_players"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:layout_marginStart="6dp"
+            android:layout_marginTop="8dp"
+            android:src="@drawable/btn_players"
+            app:layout_constraintDimensionRatio="2.6:1"
+            app:layout_constraintStart_toEndOf="@id/btn_animations"
+            app:layout_constraintTop_toBottomOf="@id/btn_vehicle"
+            app:layout_constraintWidth_percent="0.18" />
+
+        <ImageView
+            android:id="@+id/btn_settings"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:layout_marginStart="6dp"
+            android:layout_marginTop="8dp"
+            android:src="@drawable/btn_settings"
+            app:layout_constraintDimensionRatio="2.6:1"
+            app:layout_constraintStart_toEndOf="@id/btn_players"
+            app:layout_constraintTop_toBottomOf="@id/btn_report"
+            app:layout_constraintWidth_percent="0.18" />
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <!-- Нижние кнопки -->
+    <LinearLayout
+        android:id="@+id/btn_quests"
+        android:layout_width="70dp"
+        android:layout_height="70dp"
+        android:layout_marginStart="24dp"
+        android:layout_marginBottom="14dp"
+        android:orientation="vertical"
+        android:gravity="center"
+        android:background="@drawable/btn_quests"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent">
+
+        <ImageView
+            android:layout_width="28dp"
+            android:layout_height="28dp"
+            android:src="@drawable/icon_quest"
+            android:layout_marginBottom="4dp"
+            android:contentDescription="@string/empty" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="КВЕСТЫ"
+            android:textColor="#2A2A2A"
+            android:textStyle="bold"
+            android:textSize="12sp" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/btn_promocode"
+        android:layout_width="125dp"
+        android:layout_height="70dp"
+        android:layout_marginStart="6dp"
+        android:layout_marginBottom="14dp"
+        android:orientation="horizontal"
+        android:gravity="center"
+        android:background="@drawable/btn_promocode"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toEndOf="@id/btn_quests">
+
+        <ImageView
+            android:layout_width="28dp"
+            android:layout_height="28dp"
+            android:layout_marginEnd="6dp"
+            android:src="@drawable/icon_promocode"
+            android:contentDescription="@string/empty" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="ПРОМОКОД"
+            android:textColor="#2A2A2A"
+            android:textStyle="bold"
+            android:textSize="13sp" />
+    </LinearLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

@@ -1,0 +1,64 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="254dp"
+    android:height="110dp"
+    android:viewportWidth="254"
+    android:viewportHeight="110">
+  <path
+      android:pathData="M253,20L253,90C253,100.49 244.49,109 234,109L20,109C9.51,109 1,100.49 1,90L1,20C1,9.51 9.51,1 20,1L234,1C244.49,1 253,9.51 253,20Z"
+      android:strokeWidth="2">
+    <aapt:attr name="android:fillColor">
+      <gradient 
+          android:centerX="100"
+          android:centerY="55"
+          android:gradientRadius="326"
+          android:type="radial">
+        <item android:offset="0" android:color="#38FFFFFF"/>
+        <item android:offset="1" android:color="#00FFFFFF"/>
+      </gradient>
+    </aapt:attr>
+    <aapt:attr name="android:strokeColor">
+      <gradient 
+          android:startX="126.14"
+          android:startY="-4.21"
+          android:endX="126.14"
+          android:endY="22.64"
+          android:type="linear">
+        <item android:offset="0" android:color="#FFFFFFFF"/>
+        <item android:offset="0" android:color="#4CFFFFFF"/>
+        <item android:offset="1" android:color="#00FFFFFF"/>
+      </gradient>
+    </aapt:attr>
+  </path>
+  <path
+      android:pathData="M58.81,54.71C65.21,54.71 70.4,49.6 70.4,43.28C70.4,36.97 65.21,31.85 58.81,31.85C52.41,31.85 47.22,36.97 47.22,43.28C47.22,49.6 52.41,54.71 58.81,54.71Z">
+    <aapt:attr name="android:fillColor">
+      <gradient 
+          android:startX="47.22"
+          android:startY="31.85"
+          android:endX="75.9"
+          android:endY="65.62"
+          android:type="linear">
+        <item android:offset="0" android:color="#E5FFFFFF"/>
+        <item android:offset="1" android:color="#0CFFFFFF"/>
+      </gradient>
+    </aapt:attr>
+  </path>
+  <path
+      android:pathData="M58.81,60.43C47.2,60.43 37.74,68.11 37.74,77.57C37.74,78.22 38.25,78.72 38.9,78.72L78.71,78.72C79.36,78.72 79.87,78.22 79.87,77.57C79.87,68.11 70.42,60.43 58.81,60.43Z">
+    <aapt:attr name="android:fillColor">
+      <gradient 
+          android:startX="37.74"
+          android:startY="60.43"
+          android:endX="52.99"
+          android:endY="101.22"
+          android:type="linear">
+        <item android:offset="0" android:color="#E5FFFFFF"/>
+        <item android:offset="1" android:color="#0CFFFFFF"/>
+      </gradient>
+    </aapt:attr>
+  </path>
+  <path
+      android:pathData="M128.03,67.98V65.61H127.61C123.5,65.61 120.35,62.82 120.35,57.84V53.34C120.35,48.3 123.5,45.39 127.61,45.39H128.03V43.17H131.69V45.39H132.11C136.22,45.39 139.37,48.3 139.37,53.34V57.84C139.37,62.82 136.22,65.61 132.11,65.61H131.69V67.98H128.03ZM127.43,62.07H128.03V48.93H127.43C125.48,48.93 124.04,50.19 124.04,53.34V57.84C124.04,60.87 125.48,62.07 127.43,62.07ZM131.69,62.07H132.26C134.24,62.07 135.68,60.87 135.68,57.84V53.34C135.68,50.19 134.24,48.93 132.26,48.93H131.69V62.07ZM148.21,66.36C144.04,66.36 141.58,63.69 141.58,59.25V51.75C141.58,47.31 144.04,44.64 148.21,44.64C152.35,44.64 154.81,47.31 154.81,51.75V59.25C154.81,63.69 152.35,66.36 148.21,66.36ZM148.21,62.79C150.07,62.79 151,61.53 151,59.25V51.75C151,49.47 150.07,48.21 148.21,48.21C146.35,48.21 145.39,49.47 145.39,51.75V59.25C145.39,61.53 146.35,62.79 148.21,62.79ZM164.15,45C168.38,45 170.87,47.58 170.87,51.99C170.87,56.4 168.38,58.95 164.15,58.95H162.02V66H158.33V45H164.15ZM164.12,55.47C166.1,55.47 167.09,54.3 167.09,51.99C167.09,49.68 166.1,48.51 164.12,48.51H162.02V55.47H164.12ZM181.13,45H185L180.02,61.2C178.73,65.34 177.17,66.33 173.66,66.33H172.88V63.03H173.78C175.4,63.03 176.06,62.43 176.75,60.09L171.5,45H175.4L178.4,54.39L181.13,45ZM200.64,45H204.39V66H200.76V59.43C200.85,56.97 200.94,54.57 201.06,52.2L200.91,52.14C200.31,53.88 199.62,55.77 198.96,57.66L197.55,61.38H193.89L192.48,57.66C191.82,55.77 191.16,53.88 190.53,52.14L190.38,52.2C190.5,54.57 190.59,56.97 190.68,59.43V66H187.08V45H190.8L194.22,53.22C194.67,54.33 195.39,56.25 195.66,57.12H195.78C196.05,56.25 196.8,54.33 197.25,53.22L200.64,45Z"
+      android:fillColor="#E1E1E1"/>
+</vector>

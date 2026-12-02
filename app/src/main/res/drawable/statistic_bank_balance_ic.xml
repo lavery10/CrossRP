@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android" xmlns:aapt="http://schemas.android.com/aapt"
+    android:height="49dp"
+    android:width="48dp"
+    android:viewportWidth="48"
+    android:viewportHeight="49">
+    <path
+        android:fillColor="@drawable/_statistic_bank_balance_ic__0_res_0x7f080702"
+        android:pathData="M23.566,8.286L9.496,16.2V18.178H37.635V16.2L23.566,8.286ZM13.516,20.157L13.114,34.007H18.139L17.536,20.157H13.516ZM21.556,20.157L21.154,34.007H26.179L25.576,20.157H21.556ZM29.596,20.157L29.194,34.007H34.218L33.616,20.157H29.596ZM9.496,39.942H37.635V35.985H9.496V39.942Z"/>
+</vector>

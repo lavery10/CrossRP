@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android" xmlns:aapt="http://schemas.android.com/aapt"
+    android:height="1080dp"
+    android:width="2340dp"
+    android:viewportWidth="2340"
+    android:viewportHeight="1080">
+    <group>
+        <clip-path android:pathData="M0,0h2340v1080h-2340z"/>
+        <path
+            android:fillColor="@drawable/_launcher_lobby_background__0_res_0x7f0804e0"
+            android:pathData="M0,0h2340v1080h-2340z"/>
+        <path
+            android:fillColor="@drawable/_launcher_lobby_background__1_res_0x7f0804e1"
+            android:pathData="M1343.3,1079.4C1893,1077.4 2338.1,632.1 2339.8,82.4L2340,0V1080H0H1168L1343.3,1079.4Z"/>
+    </group>
+</vector>

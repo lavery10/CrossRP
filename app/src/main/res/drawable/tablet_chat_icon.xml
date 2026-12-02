@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android" xmlns:aapt="http://schemas.android.com/aapt"
+    android:height="130dp"
+    android:width="130dp"
+    android:viewportWidth="130"
+    android:viewportHeight="130">
+    <path
+        android:fillColor="@drawable/_tablet_chat_icon__0_res_0x7f0805c8"
+        android:pathData="M40,0L90,0A40,40 0,0 1,130 40L130,90A40,40 0,0 1,90 130L40,130A40,40 0,0 1,0 90L0,40A40,40 0,0 1,40 0z"/>
+    <path
+        android:fillColor="#ffffff"
+        android:pathData="M64.5,98C87.97,98 107,83 107,64.5C107,46 87.97,31 64.5,31C41.03,31 22,46 22,64.5C22,74.86 27.97,84.12 37.34,90.27C35.79,93.31 33.86,96.17 31.6,98.76L31.13,99.3C34.9,98.5 40.67,96.83 45.47,94.46C51.2,96.73 57.66,98 64.5,98Z"
+        android:fillType="evenOdd"/>
+</vector>

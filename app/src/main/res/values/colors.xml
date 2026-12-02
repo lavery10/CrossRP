@@ -1,0 +1,149 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="common_signin_btn_dark_text_default">@android:color/white</color>
+    <color name="common_signin_btn_dark_text_pressed">@android:color/white</color>
+    <color name="common_signin_btn_dark_text_disabled">#ffaaaaaa</color>
+    <color name="common_signin_btn_dark_text_focused">@android:color/white</color>
+    <color name="common_signin_btn_light_text_default">#ff737373</color>
+    <color name="common_signin_btn_light_text_pressed">@android:color/white</color>
+    <color name="common_signin_btn_light_text_disabled">#ffaaaaaa</color>
+    <color name="common_signin_btn_light_text_focused">#ff737373</color>
+    <color name="common_signin_btn_default_background">#ffdd4b39</color>
+    <color name="common_action_bar_splitter">#ffd2d2d2</color>
+    <color name="wallet_bright_foreground_holo_dark">#fff3f3f3</color>
+    <color name="wallet_dim_foreground_holo_dark">#ffbebebe</color>
+    <color name="wallet_dim_foreground_disabled_holo_dark">#80bebebe</color>
+    <color name="wallet_dim_foreground_inverse_holo_dark">#ff323232</color>
+    <color name="wallet_dim_foreground_inverse_disabled_holo_dark">#80323232</color>
+    <color name="wallet_bright_foreground_disabled_holo_light">#ffb2b2b2</color>
+    <color name="wallet_bright_foreground_holo_light">#ff000000</color>
+    <color name="wallet_hint_foreground_holo_light">#ff808080</color>
+    <color name="wallet_hint_foreground_holo_dark">#ff808080</color>
+    <color name="wallet_highlighted_text_holo_light">#6633b5e5</color>
+    <color name="speed">#ffffc53d</color>
+    <color name="car_hp_line">#ff2626</color>
+    <color name="fuel_line">#ff7a00</color>
+    <color name="wallet_highlighted_text_holo_dark">#6633b5e5</color>
+    <color name="wallet_holo_blue_light">#ff33b5e5</color>
+    <color name="wallet_link_text_light">#ffF6D20F</color>
+    <color name="black">#ff000000</color>
+    <color name="white">#ffffffff</color>
+    <color name="blue_">#165A7A</color>
+    <color name="transparent">#00000000</color>
+    <color name="shadow_black">#4d000000</color>
+    <color name="shadow_white">#2bffffff</color>
+    <color name="progress_gray">#FFD8D8D8</color>
+    <color name="progress_gray_dark">#FF383838</color>
+    <color name="default_blue_light">#ff33b5e5</color>
+    <color name="purple_200">#FFBB86FC</color>
+    <color name="purple_500">#FF6200EE</color>
+    <color name="purple_700">#FF3700B3</color>
+    <color name="teal_200">#FF03DAC5</color>
+    <color name="teal_700">#FF018786</color>
+    <color name="gradient1">#ffFEF102</color>
+    <color name="yellow">#fbc02d</color>
+    <color name="darkblue">#002f6c</color>
+    <color name="gradient2">#ffEB6820</color>
+    <color name="white6">#14ffffff</color>
+    <color name="black20">#33000000</color>
+    <color name="color_0F0F0F">#ff0f0f0f</color>
+    <color name="color_056AA3">#ff056AA3</color>
+    <color name="menuTextDisable">#ffffffff</color>
+    <color name="menuTextEnable">#ffFCF90C</color>
+    <color name="white25">#40ffffff</color>
+    <color name="blue">#ff3ea2ff</color>
+    <color name="gray">#ff666666</color>
+    <color name="colorAccent">#ffed4319</color>
+    <color name="colorPrimary">#ff000000</color>
+    <color name="colorPrimaryDark">#ff000000</color>
+    <color name="item_change_nik_color_bg">#11141E</color>
+    <color name="idcard_surface">#222222</color>
+    <color name="idcard_background">#C6B6B0</color>
+    <color name="idcard_panel_fill">#E6DFDC</color>
+    <color name="idcard_panel_border">#6A3C3C</color>
+    <color name="idcard_primary_text">#1A1A1A</color>
+
+    <!-- Прозрачность белого -->
+    <color name="white_90">#E6FFFFFF</color>
+    <color name="white_80">#CCFFFFFF</color>
+    <color name="white_60">#99FFFFFF</color>
+    <color name="white_50">#80FFFFFF</color>
+    <color name="white_40">#66FFFFFF</color>
+    <color name="white_30">#4DFFFFFF</color>
+    <color name="white_20">#33FFFFFF</color>
+    <color name="white_15">#26FFFFFF</color>
+    <color name="white_10">#1AFFFFFF</color>
+    <color name="white_5">#0DFFFFFF</color>
+
+    <!-- Темные фоны -->
+    <color name="slate_900">#0F172A</color>
+    <color name="slate_800">#1E293B</color>
+    <color name="overlay_dark">#CC000000</color>
+
+
+
+    <!-- Прозрачные цвета для иконок -->
+    <color name="red_500_30">#4DEF4444</color>
+    <color name="red_500_50">#80EF4444</color>
+    <color name="blue_500_30">#4D3B82F6</color>
+    <color name="blue_500_50">#803B82F6</color>
+    <color name="green_500_30">#4D10B981</color>
+    <color name="green_500_50">#8010B981</color>
+    <color name="yellow_500_30">#4DEAB308</color>
+    <color name="yellow_500_50">#80EAB308</color>
+    <color name="purple_500_30">#4DA855F7</color>
+
+    <!-- Primary Colors -->
+    <color name="primary_gold">#FFC107</color>
+    <color name="primary_gold_dark">#FF6F00</color>
+    <color name="primary_amber">#FFB300</color>
+
+    <!-- Background Colors -->
+    <color name="background_dark">#1A1A2E</color>
+    <color name="background_overlay">#B3000000</color>
+    <color name="background_card">#66000000</color>
+
+    <!-- Badge Colors -->
+    <color name="vip_start">#FFC107</color>
+    <color name="vip_end">#FF6F00</color>
+    <color name="admin_start">#F44336</color>
+    <color name="admin_end">#C62828</color>
+    <color name="level_start">#FF9800</color>
+    <color name="level_end">#E65100</color>
+
+    <!-- Status Colors -->
+    <color name="online_green">#4CAF50</color>
+    <color name="online_green_light">#66BB6A</color>
+    <color name="offline_gray">#757575</color>
+
+    <!-- Text Colors -->
+    <color name="text_white">#FFFFFF</color>
+    <color name="text_white_60">#99FFFFFF</color>
+    <color name="text_white_40">#66FFFFFF</color>
+    <color name="text_white_20">#33FFFFFF</color>
+    <color name="text_black">#000000</color>
+
+    <!-- Border Colors -->
+    <color name="border_white_20">#33FFFFFF</color>
+    <color name="border_white_30">#4DFFFFFF</color>
+    <color name="border_gold_30">#4DFFC107</color>
+    <color name="border_gold_40">#66FFC107</color>
+
+    <!-- Social Media Colors -->
+    <color name="vk_blue">#0077FF</color>
+    <color name="telegram_blue">#0088CC</color>
+    <color name="web_purple">#9C27B0</color>
+
+    <!-- Server Colors -->
+    <color name="server_dark_start">#37474F</color>
+    <color name="server_dark_end">#263238</color>
+
+    <!-- Transparent Overlays -->
+    <color name="overlay_10">#1AFFFFFF</color>
+    <color name="overlay_20">#33FFFFFF</color>
+    <color name="overlay_40">#66000000</color>
+    <color name="overlay_gold_20">#33FFC107</color>
+    <color name="overlay_gold_30">#4DFFC107</color>
+    <color name="idcard_secondary_text">#4D4D4D</color>
+    <color name="idcard_accent">#9A2E2E</color>
+</resources>

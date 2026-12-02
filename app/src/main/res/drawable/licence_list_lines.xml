@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android" xmlns:aapt="http://schemas.android.com/aapt"
+    android:height="23dp"
+    android:width="59dp"
+    android:viewportWidth="59"
+    android:viewportHeight="23">
+    <path
+        android:fillColor="@drawable/_licence_list_lines__0_res_0x7f0803fd"
+        android:pathData="M56.5,12.08C57.052,12.08 57.5,11.632 57.5,11.08C57.5,10.528 57.052,10.08 56.5,10.08V12.08ZM0,11.08V12.08H56.5V11.08V10.08H0V11.08Z"/>
+    <path
+        android:fillColor="@drawable/_licence_list_lines__1_res_0x7f0803fe"
+        android:pathData="M57.5,22.08C58.052,22.08 58.5,21.632 58.5,21.08C58.5,20.528 58.052,20.08 57.5,20.08L57.5,22.08ZM29.5,21.08L29.5,22.08L57.5,22.08L57.5,21.08L57.5,20.08L29.5,20.08L29.5,21.08Z"/>
+    <path
+        android:fillColor="@drawable/_licence_list_lines__2_res_0x7f0803ff"
+        android:pathData="M57.5,2.08C58.052,2.08 58.5,1.632 58.5,1.08C58.5,0.528 58.052,0.08 57.5,0.08L57.5,2.08ZM29.5,1.08L29.5,2.08L57.5,2.08L57.5,1.08L57.5,0.08L29.5,0.08L29.5,1.08Z"/>
+</vector>

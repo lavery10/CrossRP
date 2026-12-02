@@ -1,0 +1,424 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/passport"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+
+    <!-- Контейнер паспорта -->
+    <View
+        android:id="@+id/bottom_blur"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:background="@drawable/admin_panel_bg"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHeight_percent="0.5074"
+        app:layout_constraintHorizontal_bias="1.0"
+        app:layout_constraintStart_toStartOf="parent" />
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/passport_container"
+        android:layout_width="@dimen/_200sdp"
+        android:layout_height="0dp"
+        app:layout_constraintWidth_percent="0.363"
+        app:layout_constraintHeight_percent="0.3675"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintLeft_toLeftOf="parent"
+        app:layout_constraintRight_toRightOf="parent">
+
+        <androidx.cardview.widget.CardView
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            app:cardBackgroundColor="#fff3f3"
+            app:cardCornerRadius="@dimen/_5sdp">
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent">
+
+                <!-- Логотип слева -->
+                <ImageView
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:scaleType="fitXY"
+                    android:src="@drawable/passport_logo"
+                    android:visibility="gone"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintLeft_toLeftOf="parent"
+                    app:layout_constraintTop_toTopOf="parent"
+                    app:layout_constraintWidth_percent="0.5" />
+
+                <!-- Фоновые линии -->
+                <ImageView
+                    android:id="@+id/imageView"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:elevation="@dimen/_3sdp"
+                    android:scaleType="fitXY"
+                    android:src="@drawable/passport_lines_bg" />
+
+                <!-- Цветной фон -->
+                <ImageView
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:elevation="@dimen/_7sdp"
+                    android:scaleType="fitXY"
+                    android:src="@drawable/passport_color_bg" />
+
+                <!-- Серия и номер -->
+                <TextView
+                    android:id="@+id/serial_number"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="@dimen/_7sdp"
+                    android:elevation="@dimen/_10sdp"
+                    android:fontFamily="@font/akrobat_extra_bold"
+                    android:text="00 00 000000"
+                    android:textColor="#4d6f96"
+                    android:textSize="@dimen/_10sdp"
+                    app:layout_constraintBottom_toTopOf="@+id/skin_container"
+                    app:layout_constraintLeft_toLeftOf="@+id/skin_container"
+                    app:layout_constraintRight_toRightOf="@+id/skin_container" />
+
+                <!-- Фото -->
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    android:id="@+id/skin_container"
+                    android:layout_width="0dp"
+                    android:layout_height="0dp"
+                    android:layout_marginTop="@dimen/_3sdp"
+                    android:background="@color/white"
+                    android:elevation="@dimen/_3sdp"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintHeight_percent="0.5566"
+                    app:layout_constraintLeft_toLeftOf="@+id/left_line"
+                    app:layout_constraintTop_toTopOf="parent"
+                    app:layout_constraintWidth_percent="0.2783">
+
+                    <ImageView
+                        android:id="@+id/skin_image"
+                        android:layout_width="72dp"
+                        android:layout_height="95dp"
+                        android:adjustViewBounds="false"
+                        android:scaleType="matrix"
+                        tools:layout_editor_absoluteY="-11dp" />
+
+                </androidx.constraintlayout.widget.ConstraintLayout>
+
+                <!-- Заголовок -->
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="@dimen/_3sdp"
+                    android:elevation="@dimen/_10sdp"
+                    android:fontFamily="@font/akrobat_extra_bold"
+                    android:text="УДОСТОВЕРЕНИЕ ЛИЧНОСТИ ГРАЖДАНИНА"
+                    android:textAllCaps="true"
+                    android:textColor="#213e6b"
+                    android:textSize="@dimen/_5sdp"
+                    app:layout_constraintBottom_toTopOf="@+id/underline"
+                    app:layout_constraintLeft_toLeftOf="@+id/underline"
+                    app:layout_constraintRight_toRightOf="@+id/underline" />
+
+                <!-- Подчёркивание -->
+                <androidx.cardview.widget.CardView
+                    android:id="@+id/underline"
+                    android:layout_width="0dp"
+                    android:layout_height="0.5dp"
+                    android:layout_marginBottom="@dimen/_3sdp"
+                    android:alpha="0.6"
+                    android:elevation="@dimen/_10sdp"
+                    app:cardBackgroundColor="#213e6b"
+                    app:cardCornerRadius="@dimen/_1sdp"
+                    app:layout_constraintBottom_toBottomOf="@+id/serial_number"
+                    app:layout_constraintLeft_toLeftOf="@+id/surname_title"
+                    app:layout_constraintWidth_percent="0.5624" />
+
+                <!-- Фамилия -->
+                <TextView
+                    android:id="@+id/surname_title"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginLeft="@dimen/_6sdp"
+                    android:elevation="@dimen/_10sdp"
+                    android:fontFamily="@font/akrobat_bold"
+                    android:text="Фамилия"
+                    android:textColor="#213e6b"
+                    android:textSize="@dimen/_6sdp"
+                    app:layout_constraintLeft_toRightOf="@+id/skin_container"
+                    app:layout_constraintTop_toTopOf="@+id/skin_container" />
+
+                <TextView
+                    android:id="@+id/surname"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:elevation="@dimen/_10sdp"
+                    android:fontFamily="@font/akrobat_bold"
+                    android:text="Echo"
+                    android:textAllCaps="true"
+                    android:textColor="#222222"
+                    android:textSize="@dimen/_7sdp"
+                    app:layout_constraintStart_toStartOf="@+id/surname_title"
+                    app:layout_constraintTop_toBottomOf="@+id/surname_title" />
+
+                <!-- Имя -->
+                <TextView
+                    android:id="@+id/name_title"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:elevation="@dimen/_10sdp"
+                    android:fontFamily="@font/akrobat_bold"
+                    android:text="Имя"
+                    android:textColor="#213e6b"
+                    android:textSize="@dimen/_6sdp"
+                    app:layout_constraintLeft_toLeftOf="@+id/surname_title"
+                    app:layout_constraintTop_toBottomOf="@+id/surname" />
+
+                <TextView
+                    android:id="@+id/name"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:elevation="@dimen/_10sdp"
+                    android:fontFamily="@font/akrobat_bold"
+                    android:text="Cross"
+                    android:textAllCaps="true"
+                    android:textColor="#222222"
+                    android:textSize="@dimen/_7sdp"
+                    app:layout_constraintStart_toStartOf="@+id/name_title"
+                    app:layout_constraintTop_toBottomOf="@+id/name_title" />
+
+                <!-- Лет в области -->
+                <TextView
+                    android:id="@+id/years_title"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:elevation="@dimen/_10sdp"
+                    android:fontFamily="@font/akrobat_bold"
+                    android:text="Лет в области:"
+                    android:textColor="#213e6b"
+                    android:textSize="@dimen/_6sdp"
+                    app:layout_constraintRight_toRightOf="@+id/issue_date_title"
+                    app:layout_constraintTop_toTopOf="@+id/surname_title" />
+
+                <TextView
+                    android:id="@+id/years_count"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:elevation="@dimen/_10sdp"
+                    android:fontFamily="@font/akrobat_bold"
+                    android:text="12"
+                    android:textAllCaps="true"
+                    android:textColor="#222222"
+                    android:textSize="@dimen/_7sdp"
+                    app:layout_constraintEnd_toEndOf="@+id/years_title"
+                    app:layout_constraintTop_toBottomOf="@+id/years_title" />
+
+                <!-- Пол -->
+                <TextView
+                    android:id="@+id/sex_title"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:elevation="@dimen/_10sdp"
+                    android:fontFamily="@font/akrobat_bold"
+                    android:text="Пол"
+                    android:textColor="#213e6b"
+                    android:textSize="@dimen/_6sdp"
+                    app:layout_constraintRight_toRightOf="@+id/issue_date_title"
+                    app:layout_constraintTop_toTopOf="@+id/family_status_title" />
+
+                <TextView
+                    android:id="@+id/sex"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:elevation="@dimen/_10sdp"
+                    android:fontFamily="@font/akrobat_bold"
+                    android:text="муж"
+                    android:textAllCaps="true"
+                    android:textColor="#222222"
+                    android:textSize="@dimen/_7sdp"
+                    app:layout_constraintEnd_toEndOf="@+id/sex_title"
+                    app:layout_constraintTop_toBottomOf="@+id/sex_title" />
+
+                <!-- Семейное положение (если не надо — можно скрыть в коде) -->
+                <TextView
+                    android:id="@+id/family_status_title"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:elevation="@dimen/_10sdp"
+                    android:fontFamily="@font/akrobat_bold"
+                    android:text="Семейное положение"
+                    android:textColor="#213e6b"
+                    android:textSize="@dimen/_6sdp"
+                    app:layout_constraintLeft_toLeftOf="@+id/name_title"
+                    app:layout_constraintTop_toBottomOf="@+id/name"
+                    android:visibility="gone"/>
+
+                <TextView
+                    android:id="@+id/family_status"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:elevation="@dimen/_10sdp"
+                    android:fontFamily="@font/akrobat_bold"
+                    android:text="холост"
+                    android:textAllCaps="true"
+                    android:textColor="#222222"
+                    android:textSize="@dimen/_7sdp"
+                    android:visibility="gone"
+                    app:layout_constraintStart_toStartOf="@+id/family_status_title"
+                    app:layout_constraintTop_toBottomOf="@+id/family_status_title" />
+
+                <!-- Военный билет -->
+                <TextView
+                    android:id="@+id/military_id_title"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:elevation="@dimen/_10sdp"
+                    android:fontFamily="@font/akrobat_bold"
+                    android:text="Военный билет"
+                    android:textColor="#213e6b"
+                    android:textSize="@dimen/_6sdp"
+                    app:layout_constraintLeft_toLeftOf="@+id/name_title"
+                    app:layout_constraintTop_toBottomOf="@+id/family_status" />
+
+                <TextView
+                    android:id="@+id/military_id"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:elevation="@dimen/_10sdp"
+                    android:fontFamily="@font/akrobat_bold"
+                    android:text="нет"
+                    android:textAllCaps="true"
+                    android:textColor="#222222"
+                    android:textSize="@dimen/_7sdp"
+                    app:layout_constraintStart_toStartOf="@+id/military_id_title"
+                    app:layout_constraintTop_toBottomOf="@+id/military_id_title" />
+
+                <!-- Дата выдачи -->
+
+                <TextView
+                    android:id="@+id/issue_date_title"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="32dp"
+                    android:elevation="@dimen/_10sdp"
+                    android:fontFamily="@font/akrobat_bold"
+                    android:text="Дата выдачи"
+                    android:textColor="#213e6b"
+                    android:textSize="@dimen/_6sdp"
+                    app:layout_constraintRight_toRightOf="@+id/underline"
+                    app:layout_constraintTop_toTopOf="@+id/military_id_title" />
+
+                <TextView
+                    android:id="@+id/issue_date"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:elevation="@dimen/_10sdp"
+                    android:fontFamily="@font/akrobat_bold"
+                    android:text="03.12.2030"
+                    android:textAllCaps="true"
+                    android:textColor="#222222"
+                    android:textSize="@dimen/_7sdp"
+                    app:layout_constraintEnd_toEndOf="@+id/issue_date_title"
+                    app:layout_constraintTop_toBottomOf="@+id/issue_date_title" />
+
+                <!-- ДОБАВЛЕНО: Фракция -->
+
+                <TextView
+                    android:id="@+id/fraction_title"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:elevation="@dimen/_10sdp"
+                    android:fontFamily="@font/akrobat_bold"
+                    android:text="Фракция"
+                    android:textColor="#213e6b"
+                    android:textSize="@dimen/_6sdp"
+                    app:layout_constraintLeft_toLeftOf="@+id/skin_container"
+                    app:layout_constraintTop_toBottomOf="@+id/skin_container" />
+
+                <TextView
+                    android:id="@+id/fraction_value"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:elevation="@dimen/_10sdp"
+                    android:fontFamily="@font/akrobat_bold"
+                    android:text="Гражданин"
+                    android:textAllCaps="true"
+                    android:textColor="#222222"
+                    android:textSize="@dimen/_7sdp"
+                    app:layout_constraintStart_toStartOf="@+id/fraction_title"
+                    app:layout_constraintTop_toBottomOf="@+id/fraction_title" />
+
+                <!-- ДОБАВЛЕНО: Законопослушность -->
+
+                <TextView
+                    android:id="@+id/law_title"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:elevation="@dimen/_10sdp"
+                    android:fontFamily="@font/akrobat_bold"
+                    android:text="Законопослушность"
+                    android:textColor="#213e6b"
+                    android:textSize="@dimen/_6sdp"
+                    app:layout_constraintBottom_toBottomOf="@+id/imageView"
+                    app:layout_constraintStart_toStartOf="@+id/military_id_title"
+                    app:layout_constraintTop_toBottomOf="@+id/military_id_title"
+                    app:layout_constraintVertical_bias="0.23" />
+
+                <TextView
+                    android:id="@+id/law_value"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:elevation="@dimen/_10sdp"
+                    android:fontFamily="@font/akrobat_bold"
+                    android:text="72"
+                    android:textAllCaps="true"
+                    android:textColor="#222222"
+                    android:textSize="@dimen/_7sdp"
+                    app:layout_constraintStart_toStartOf="@+id/law_title"
+                    app:layout_constraintTop_toBottomOf="@+id/law_title" />
+
+                <!-- Вертикальный guideline -->
+                <androidx.constraintlayout.widget.Guideline
+                    android:id="@+id/left_line"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    app:layout_constraintGuide_percent="0.0588" />
+
+            </androidx.constraintlayout.widget.ConstraintLayout>
+        </androidx.cardview.widget.CardView>
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <!-- Кнопка "скрыть" — можешь не использовать -->
+    <androidx.cardview.widget.CardView
+        android:id="@+id/close_passport"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:layout_marginTop="@dimen/_6sdp"
+        android:elevation="@dimen/_100sdp"
+        app:cardBackgroundColor="#ebe6ef"
+        android:clickable="true"
+        android:focusable="true"
+        android:foreground="?attr/selectableItemBackgroundBorderless"
+        app:layout_constraintWidth_percent="0.1161"
+        app:layout_constraintHeight_percent="0.0879"
+        app:layout_constraintTop_toBottomOf="@+id/passport_container"
+        app:layout_constraintLeft_toLeftOf="@+id/passport_container"
+        app:layout_constraintRight_toRightOf="@+id/passport_container">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:text="скрыть"
+            android:textAllCaps="true"
+            android:textColor="#4e4c58"
+            android:textSize="@dimen/_9sdp"
+            android:fontFamily="@font/akrobat_extra_bold" />
+    </androidx.cardview.widget.CardView>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android" xmlns:aapt="http://schemas.android.com/aapt"
+    android:height="350dp"
+    android:width="350dp"
+    android:viewportWidth="350"
+    android:viewportHeight="350">
+    <path
+        android:fillColor="@drawable/_medicine_game_count_bg__0_res_0x7f080432"
+        android:pathData="M0 175C0 78.35 78.35 0 175 0s175 78.35 175 175-78.35 175-175 175S0 271.65 0 175Z"/>
+</vector>

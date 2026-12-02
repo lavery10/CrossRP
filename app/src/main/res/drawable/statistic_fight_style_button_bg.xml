@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android" xmlns:aapt="http://schemas.android.com/aapt"
+    android:height="190dp"
+    android:width="190dp"
+    android:viewportWidth="190"
+    android:viewportHeight="190">
+    <path
+        android:fillColor="@drawable/_statistic_fight_style_button_bg__0_res_0x7f080718"
+        android:pathData="M0,20C0,8.95 8.95,0 20,0L170,0C181.05,0 190,8.95 190,20L190,170C190,181.05 181.05,190 170,190L20,190C8.95,190 0,181.05 0,170L0,20Z"/>
+    <path
+        android:fillColor="@drawable/_statistic_fight_style_button_bg__1_res_0x7f080719"
+        android:pathData="M0,171L-0,1.26C-0,0.56 0.56,0 1.26,0C1.95,0 2.51,0.56 2.51,1.26L2.01,168.99C2.01,180.39 9.38,188.05 21.01,188.05L189.02,188.05C189.56,188.05 190,188.49 190,189.02C190,189.56 189.56,190 189.02,190L19,190C8.51,190 0,181.49 0,171Z"/>
+    <path
+        android:fillColor="@drawable/_statistic_fight_style_button_bg__2_res_0x7f08071a"
+        android:pathData="M190,171L190,1.26C190,0.56 189.44,0 188.74,0C188.05,0 187.49,0.56 187.49,1.26L187.99,168.99C187.99,180.39 180.62,188.05 168.99,188.05L0.98,188.05C0.44,188.05 0,188.49 0,189.02C-0,189.56 0.44,190 0.98,190L171,190C181.49,190 190,181.49 190,171Z"/>
+</vector>

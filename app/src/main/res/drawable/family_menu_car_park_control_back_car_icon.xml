@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android" xmlns:aapt="http://schemas.android.com/aapt"
+    android:height="151dp"
+    android:width="145dp"
+    android:viewportWidth="145"
+    android:viewportHeight="151">
+    <path
+        android:fillColor="@drawable/_family_menu_car_park_control_back_car_icon__0_res_0x7f080339"
+        android:pathData="M50.62,56.12C42.57,64.15 36,71.35 36,72.09C36,72.83 42.57,80.12 50.71,88.16C62.92,100.34 65.69,102.65 67.36,102.1C69.11,101.54 69.3,100.9 69.3,92.77V83.91L75.59,84.56C90.57,86.13 99.46,92.22 102.69,103.2C104.73,110.22 110,109.3 110,102C110,91.11 105.19,79.39 97.7,72.37C91.22,66.18 82.9,62.12 71.89,59.72C69.39,59.17 69.39,59.08 69.11,50.58C68.75,38.3 68.38,38.4 50.62,56.12Z"/>
+</vector>

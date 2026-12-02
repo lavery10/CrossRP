@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector android:height="53.0dip" android:width="77.0dip" android:viewportWidth="77.0" android:viewportHeight="53.0"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:aapt="http://schemas.android.com/aapt">
+    <path android:fillColor="@drawable/gas_station_bank_card_ic__0" android:pathData="M6.277,1.656C2.092,3.644 0,7.039 0,11.511V14.906H77V11.511C77,6.956 74.824,3.644 70.723,1.656C67.459,0.083 65.45,0 38.416,0C11.299,0 9.458,0.083 6.277,1.656Z" />
+    <path android:fillColor="@drawable/gas_station_bank_card_ic__1" android:pathData="M0,32.794C0,46.706 0.67,48.694 6.277,51.344C9.541,52.917 11.55,53 38.5,53C65.45,53 67.459,52.917 70.723,51.344C76.33,48.694 77,46.706 77,32.794V20.703H0V32.794ZM63.358,36.52C63.86,37.017 64.111,38.011 63.86,38.591C63.525,39.419 61.684,39.75 56.913,39.75C50.301,39.75 48.795,39.088 49.715,36.852C50.301,35.361 61.935,35.112 63.358,36.52Z" />
+</vector>

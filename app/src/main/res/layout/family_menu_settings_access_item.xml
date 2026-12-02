@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/family_menu_settings_access_item"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="@dimen/_8sdp"
+    android:layout_marginEnd="@dimen/_8sdp">
+    <TextView
+        android:textSize="@dimen/_13sdp"
+        android:textColor="@color/white"
+        android:id="@+id/access_item_title"
+        android:paddingTop="@dimen/_13sdp"
+        android:paddingBottom="@dimen/_13sdp"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Добавлять в склад предметы"
+        android:fontFamily="@font/akrobat_bold"
+        android:textAlignment="center"
+        android:paddingEnd="@dimen/_23sdp"
+        android:layout_marginStart="@dimen/_8sdp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"/>
+    <TextView
+        android:textSize="@dimen/_13sdp"
+        android:textColor="#d8d8d8"
+        android:id="@+id/access_item_rank"
+        android:paddingTop="@dimen/_13sdp"
+        android:paddingBottom="@dimen/_13sdp"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:text="5 РАНГ"
+        android:textAllCaps="true"
+        android:fontFamily="@font/akrobat_extra_bold"
+        android:textAlignment="center"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toStartOf="@+id/access_plus"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintWidth_percent="0.2422"/>
+    <ImageButton
+        android:id="@+id/access_plus"
+        android:background="@drawable/family_menu_exit_small_bnt_bg"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:src="@drawable/family_menu_settings_plus_icon"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHeight_percent="1"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintWidth_percent="0.1061"/>
+    <ImageButton
+        android:id="@+id/access_minus"
+        android:background="@drawable/family_menu_exit_small_bnt_bg"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:src="@drawable/family_menu_settings_minus_icon"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toStartOf="@+id/access_item_rank"
+        app:layout_constraintHeight_percent="1"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintWidth_percent="0.1061"/>
+</androidx.constraintlayout.widget.ConstraintLayout>

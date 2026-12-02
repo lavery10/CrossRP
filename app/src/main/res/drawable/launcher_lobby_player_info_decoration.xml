@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android" xmlns:aapt="http://schemas.android.com/aapt"
+    android:height="2dp"
+    android:width="461dp"
+    android:viewportWidth="461"
+    android:viewportHeight="2">
+    <path
+        android:fillColor="@drawable/_launcher_lobby_player_info_decoration__0_res_0x7f0804eb"
+        android:pathData="M1,0L460,0A1,1 0,0 1,461 1L461,1A1,1 0,0 1,460 2L1,2A1,1 0,0 1,0 1L0,1A1,1 0,0 1,1 0z"
+        android:fillAlpha="0.2"/>
+</vector>

@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/tuning_item"
+    android:layout_width="fill_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="@dimen/_3sdp">
+
+    <ImageView
+        android:id="@+id/installed_ic"
+        android:layout_width="@dimen/_8sdp"
+        android:layout_height="@dimen/_8sdp"
+        android:elevation="@dimen/_2sdp"
+        android:src="@drawable/tire_shop_installed_ic"
+        android:translationX="-4.0dip"
+        android:translationY="3.0dip"
+        app:layout_constraintBottom_toTopOf="@id/main_container"
+        app:layout_constraintLeft_toRightOf="@id/main_container"
+        app:layout_constraintRight_toRightOf="@id/main_container"
+        app:layout_constraintTop_toTopOf="@id/main_container" />
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/main_container"
+        android:layout_width="fill_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/_3sdp"
+        android:layout_marginRight="@dimen/_4sdp"
+        android:background="@drawable/tuning_neon_type_item_not_pressed_bg"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <TextView
+            android:id="@+id/name"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginLeft="@dimen/_3sdp"
+            android:layout_marginRight="@dimen/_3sdp"
+            android:fontFamily="@font/akrobat_extra_bold"
+            android:gravity="center"
+            android:letterSpacing="0.005"
+            android:paddingTop="@dimen/_6sdp"
+            android:paddingBottom="@dimen/_6sdp"
+            android:text="мигающий одним цветом"
+            android:textAllCaps="true"
+            android:textColor="@color/white"
+            android:textSize="@dimen/_6sdp"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintLeft_toLeftOf="parent"
+            app:layout_constraintRight_toRightOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</androidx.constraintlayout.widget.ConstraintLayout>

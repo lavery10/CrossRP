@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android" xmlns:aapt="http://schemas.android.com/aapt"
+    android:height="240dp"
+    android:width="240dp"
+    android:viewportWidth="240"
+    android:viewportHeight="240">
+    <group>
+        <clip-path android:pathData="M35,0L205,0A35,35 0,0 1,240 35L240,205A35,35 0,0 1,205 240L35,240A35,35 0,0 1,0 205L0,35A35,35 0,0 1,35 0z"/>
+        <path
+            android:fillColor="@drawable/_tablet_gps_category_important_bg__0_res_0x7f0805f9"
+            android:pathData="M35,0L205,0A35,35 0,0 1,240 35L240,205A35,35 0,0 1,205 240L35,240A35,35 0,0 1,0 205L0,35A35,35 0,0 1,35 0z"/>
+        <path
+            android:fillColor="@drawable/_tablet_gps_category_important_bg__1_res_0x7f0805fa"
+            android:pathData="M92,-21L147,-21A123,123 0,0 1,270 102L270,157A123,123 0,0 1,147 280L92,280A123,123 0,0 1,-31 157L-31,102A123,123 0,0 1,92 -21z"/>
+        <path
+            android:fillColor="@drawable/_tablet_gps_category_important_bg__2_res_0x7f0805fb"
+            android:pathData="M119.5,36L119.5,36A93.5,93.5 0,0 1,213 129.5L213,129.5A93.5,93.5 0,0 1,119.5 223L119.5,223A93.5,93.5 0,0 1,26 129.5L26,129.5A93.5,93.5 0,0 1,119.5 36z"/>
+        <path
+            android:fillColor="@drawable/_tablet_gps_category_important_bg__3_res_0x7f0805fc"
+            android:pathData="M144.81,294.31L144.81,294.31A114.72,114.72 60,0 1,63.69 153.81L63.69,153.81A114.72,114.72 60,0 1,204.19 72.69L204.19,72.69A114.72,114.72 60,0 1,285.31 213.19L285.31,213.19A114.72,114.72 60,0 1,144.81 294.31z"/>
+        <path
+            android:fillColor="@drawable/_tablet_gps_category_important_bg__4_res_0x7f0805fd"
+            android:pathData="M155.96,252.69L155.96,252.69A71.63,71.63 60,0 1,105.31 164.96L105.31,164.96A71.63,71.63 60,0 1,193.04 114.31L193.04,114.31A71.63,71.63 60,0 1,243.69 202.04L243.69,202.04A71.63,71.63 60,0 1,155.96 252.69z"/>
+    </group>
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M35,2L205,2A33,33 0,0 1,238 35L238,205A33,33 0,0 1,205 238L35,238A33,33 0,0 1,2 205L2,35A33,33 0,0 1,35 2z"
+        android:strokeColor="@drawable/_tablet_gps_category_important_bg__5_res_0x7f0805fe"
+        android:strokeWidth="4"/>
+</vector>

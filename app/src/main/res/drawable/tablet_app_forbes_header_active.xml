@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android" xmlns:aapt="http://schemas.android.com/aapt"
+    android:height="74dp"
+    android:width="439dp"
+    android:viewportWidth="439"
+    android:viewportHeight="74">
+    <path
+        android:fillColor="@drawable/_tablet_app_forbes_header_active__0_res_0x7f0805c0"
+        android:pathData="M0.89,0.49h437.64v72.94h-437.64z"/>
+    <path
+        android:fillColor="#ffc839"
+        android:pathData="M0.89,69.86h437.64v3.58h-437.64z"/>
+</vector>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector android:height="48.0dip" android:width="63.0dip" android:viewportWidth="63.0" android:viewportHeight="48.0"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:aapt="http://schemas.android.com/aapt">
+    <path android:fillColor="#ffffffff" android:pathData="M0.53 24c0-12.96 10.51-23.47 23.47-23.47h15c12.96 0 23.47 10.51 23.47 23.47v0c0 12.96-10.51 23.47-23.47 23.47h-15c-12.96 0-23.47-10.51-23.47-23.47z" />
+    <path android:fillColor="@drawable/promo_code_hud_sub_bg__0" android:pathData="M0.53 24c0-12.96 10.51-23.47 23.47-23.47h15c12.96 0 23.47 10.51 23.47 23.47v0c0 12.96-10.51 23.47-23.47 23.47h-15c-12.96 0-23.47-10.51-23.47-23.47z" />
+    <path android:pathData="M0.53 24c0-12.96 10.51-23.47 23.47-23.47h15c12.96 0 23.47 10.51 23.47 23.47v0c0 12.96-10.51 23.47-23.47 23.47h-15c-12.96 0-23.47-10.51-23.47-23.47z" android:strokeColor="@drawable/promo_code_hud_sub_bg__1" android:strokeWidth="1.06" />
+</vector>

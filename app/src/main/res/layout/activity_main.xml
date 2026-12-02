@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+	xmlns:app="http://schemas.android.com/apk/res-auto"
+	xmlns:tools="http://schemas.android.com/tools"
+	android:id="@id/root"
+	android:layout_width="fill_parent"
+	android:layout_height="fill_parent"
+	android:background="@drawable/background_main"
+	android:orientation="vertical" >
+
+	<ImageView
+		android:id="@+id/imageView6"
+		android:layout_width="0dp"
+		android:layout_height="0dp"
+		app:layout_constraintBottom_toBottomOf="parent"
+		app:layout_constraintEnd_toEndOf="parent"
+		app:layout_constraintHorizontal_bias="1.0"
+		app:layout_constraintStart_toStartOf="parent"
+		app:layout_constraintTop_toTopOf="parent"
+		app:layout_constraintVertical_bias="1.0"
+		android:src="@drawable/back_gerb_2" />
+
+	<ImageView
+		android:id="@+id/news_btn"
+		android:layout_width="@dimen/_170sdp"
+		android:layout_height="@dimen/_50sdp"
+		android:layout_marginStart="@dimen/_20sdp"
+		android:layout_marginTop="@dimen/_20sdp"
+		app:layout_constraintStart_toStartOf="parent"
+		app:layout_constraintTop_toTopOf="parent"
+		android:src="@drawable/back_actual_news" />
+
+	<TextView
+		android:id="@+id/textView7"
+		android:layout_width="wrap_content"
+		android:layout_height="wrap_content"
+		android:layout_marginTop="@dimen/_20sdp"
+		android:fontFamily="@font/montserrat_regular"
+		android:text="НАШИ СЕРВЕРА"
+		android:textAllCaps="true"
+		android:textColor="@color/white"
+		android:textSize="@dimen/_13sdp"
+		app:layout_constraintStart_toStartOf="@+id/news_btn"
+		app:layout_constraintTop_toBottomOf="@+id/news_btn" />
+
+	<TextView
+		android:id="@+id/textView8"
+		android:layout_width="wrap_content"
+		android:layout_height="wrap_content"
+		android:layout_marginEnd="@dimen/_15sdp"
+		android:layout_marginBottom="@dimen/_20sdp"
+		android:fontFamily="@font/montserrat_medium"
+		android:text="Играть\nСейчас"
+		android:textAllCaps="true"
+		android:textColor="@color/white"
+		android:textSize="@dimen/_13sdp"
+		app:layout_constraintBottom_toBottomOf="parent"
+		app:layout_constraintEnd_toEndOf="parent" />
+
+	<androidx.recyclerview.widget.RecyclerView
+		android:id="@+id/servers_rv"
+		android:layout_width="wrap_content"
+		android:layout_height="0dp"
+		app:layout_constraintBottom_toBottomOf="parent"
+		app:layout_constraintEnd_toEndOf="parent"
+		app:layout_constraintHorizontal_bias="0.0"
+		app:layout_constraintStart_toStartOf="@+id/textView7"
+		app:layout_constraintTop_toBottomOf="@+id/textView7" />
+
+	<LinearLayout
+		android:id="@+id/linearLayout4"
+		android:layout_width="wrap_content"
+		android:layout_height="wrap_content"
+		android:orientation="vertical"
+		android:padding="@dimen/_10sdp"
+		app:layout_constraintEnd_toEndOf="parent"
+		app:layout_constraintTop_toTopOf="parent">
+
+		<ImageView
+			android:id="@+id/settings_btn"
+			android:layout_width="@dimen/_40sdp"
+			android:layout_height="@dimen/_40sdp"
+			android:src="@drawable/settings_btn" />
+
+		<ImageView
+			android:id="@+id/telegram_btn"
+			android:layout_width="@dimen/_40sdp"
+			android:layout_height="@dimen/_40sdp"
+			android:layout_marginTop="@dimen/_10sdp"
+			android:src="@drawable/telegramm_btn" />
+
+		<ImageView
+			android:id="@+id/vk_btn"
+			android:layout_width="@dimen/_40sdp"
+			android:layout_height="@dimen/_40sdp"
+			android:layout_marginTop="@dimen/_10sdp"
+			android:src="@drawable/vk_btn" />
+	</LinearLayout>
+
+	<ImageView
+		android:id="@+id/btn_play"
+		android:layout_width="@dimen/_40sdp"
+		android:layout_height="@dimen/_40sdp"
+		android:layout_marginEnd="@dimen/_6sdp"
+		app:layout_constraintBottom_toBottomOf="@+id/textView8"
+		app:layout_constraintEnd_toStartOf="@+id/textView8"
+		app:layout_constraintTop_toTopOf="@+id/textView8"
+		android:src="@drawable/play_btn" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>
