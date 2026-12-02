@@ -9,10 +9,12 @@
 #include "../CSimpleTransform.h"
 #include "../Core/MatrixLink.h"
 
+#if VER_x32
 #pragma pack(1)
+#endif
 struct CPlaceableGta
 {
-    uint32_t vtable;
+    uintptr_t vtable;
     CSimpleTransform m_transform;
     CMatrixLink *mat;
 

@@ -8,7 +8,9 @@
 #include "CPlaceableGta.h"
 #include "game/Enums/eEntityType.h"
 
+#if VER_x32
 #pragma pack(1)
+#endif
 struct CEntityGta : CPlaceableGta
 {
     union {

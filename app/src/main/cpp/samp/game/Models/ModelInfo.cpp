@@ -1,3 +1,6 @@
+#ifndef VTOFF
+#define VTOFF(x) ((x) * sizeof(void*) / 4)
+#endif
 //
 // Created by plaka on 21.02.2023.
 //
@@ -34,7 +37,7 @@ CVehicleModelInfo* CModelInfo::AddVehicleModel(int index)
 
     pInfo.vtable = g_libGTASA + 0x006676A8;
 
-    ((void(*)(CVehicleModelInfo*))(*(uintptr_t*)(pInfo.vtable + 0x1C)))(&pInfo);
+    ((void(*)(CVehicleModelInfo*))(*(uintptr_t*)(pInfo.vtable + VTOFF(0x1C))))(&pInfo);
 
     CModelInfo::SetModelInfo(index, &pInfo);
     return &pInfo;
@@ -48,7 +51,7 @@ CPedModelInfo* CModelInfo::AddPedModel(int index)
 
     pInfo.vtable = g_libGTASA + 0x00667658;
 
-    ((void(*)(CPedModelInfo*))(*(uintptr_t*)(pInfo.vtable + 0x1C)))(&pInfo);
+    ((void(*)(CPedModelInfo*))(*(uintptr_t*)(pInfo.vtable + VTOFF(0x1C))))(&pInfo);
 
     CModelInfo::SetModelInfo(index, &pInfo);
     return &pInfo;
@@ -62,7 +65,7 @@ CAtomicModelInfo* CModelInfo::AddAtomicModel(int index)
 
     pInfo.vtable = g_libGTASA + 0x00667444;
 
-    ((void(*)(CAtomicModelInfo*))(*(uintptr_t*)(pInfo.vtable + 0x1C)))(&pInfo);
+    ((void(*)(CAtomicModelInfo*))(*(uintptr_t*)(pInfo.vtable + VTOFF(0x1C))))(&pInfo);
 
     CModelInfo::SetModelInfo(index, &pInfo);
     return &pInfo;

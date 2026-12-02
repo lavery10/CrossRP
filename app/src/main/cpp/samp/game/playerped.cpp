@@ -1,3 +1,6 @@
+#ifndef VTOFF
+#define VTOFF(x) ((x) * sizeof(void*) / 4)
+#endif
 #include "../main.h"
 #include "game.h"
 #include "../net/netgame.h"
@@ -115,7 +118,7 @@ CPlayerPed::~CPlayerPed()
 		*(uint32_t*)(*(uintptr_t*)(dwPedPtr + 1088) + 76) = 0;
 		// CPlayerPed::Destructor
 
-		(( void (*)(CPedGta*))(*(void**)(m_pPed->vtable+0x4)))(m_pPed);
+		(( void (*)(CPedGta*))(*(void**)(m_pPed->vtable + VTOFF(0x4))))(m_pPed);
 		//((void (*)(uintptr_t))(g_libGTASA + 0x004CE6A0 + 1))((uintptr_t)m_pEntity);
 		//ScriptCommand(&DELETE_CHAR, m_dwGTAId);
 

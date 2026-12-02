@@ -58,7 +58,7 @@ public:
     };
     uint8_t  m_nImgId;        // Index into CStreaming::ms_files
     uint32_t m_nCdPosn;       // Position in directory (in sectors)
-    size_t m_nCdSize;       // Size of resource (in sectors); m_nCdSize * STREAMING_BLOCK_SIZE = actual size in bytes
+    uint32_t m_nCdSize;       // Size of resource (in sectors); m_nCdSize * STREAMING_BLOCK_SIZE = actual size in bytes
     eStreamingLoadState m_nLoadState;
 
     static inline CStreamingInfo* ms_pArrayBase;

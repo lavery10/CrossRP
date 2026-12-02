@@ -1,3 +1,6 @@
+#ifndef VTOFF
+#define VTOFF(x) ((x) * sizeof(void*) / 4)
+#endif
 #include "../main.h"
 #include "game.h"
 #include "../net/netgame.h"
@@ -74,8 +77,8 @@ void CActorPed::Destroy()
 
     if (IsValidGamePed(m_pPed))
     {
-        // CPed::entity.vtable + 0x4 destructor
-        ((void (*)(CPedGta*))(*(void**)(m_pPed->vtable + 0x4)))(m_pPed);
+        // CPed::entity.vtable + VTOFF(0x4) destructor
+        ((void (*)(CPedGta*))(*(void**)(m_pPed->vtable + VTOFF(0x4))))(m_pPed);
     }
 
     m_pPed = nullptr;

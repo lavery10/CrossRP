@@ -100,3 +100,4 @@ bool CStreaming::TryLoadModel(int modelId) {
 //////////////////////////////////////
 /// Created by Cross on 12.09.2025////
 //////////////////////////////////////
+static_assert(sizeof(CStreamingInfo) == 20, "CStreamingInfo size");

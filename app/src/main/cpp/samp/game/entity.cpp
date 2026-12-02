@@ -1,3 +1,6 @@
+#ifndef VTOFF
+#define VTOFF(x) ((x) * sizeof(void*) / 4)
+#endif
 #include "../main.h"
 #include "game.h"
 #include "../net/netgame.h"
@@ -87,12 +90,12 @@ void CEntity::UpdateRwMatrixAndFrame()
 
 void CEntity::RemovePhysical()
 {
-	((void (*)(CEntityGta*))(*(void**)(m_pEntity->vtable + 16)))(m_pEntity); // CPhysical::Remove
+	((void (*)(CEntityGta*))(*(void**)(m_pEntity->vtable + VTOFF(16))))(m_pEntity); // CPhysical::Remove
 }
 
 void CEntity::AddPhysical()
 {
-	((void (*)(CEntityGta*))(*(void**)(m_pEntity->vtable + 8)))(m_pEntity); // CPhysical::Add
+	((void (*)(CEntityGta*))(*(void**)(m_pEntity->vtable + VTOFF(8))))(m_pEntity); // CPhysical::Add
 }
 
 void CEntity::UpdateMatrix(RwMatrix mat)
@@ -102,13 +105,13 @@ void CEntity::UpdateMatrix(RwMatrix mat)
 		if (m_pEntity->mat)
 		{
 			// CPhysical::Remove
-			((void (*)(CEntityGta*))(*(uintptr_t*)(m_pEntity->vtable + 0x10)))(m_pEntity);
+			((void (*)(CEntityGta*))(*(uintptr_t*)(m_pEntity->vtable + VTOFF(0x10))))(m_pEntity);
 
 			SetMatrix(mat);
 			UpdateRwMatrixAndFrame();
 
 			// CPhysical::Add
-			((void (*)(CEntityGta*))(*(uintptr_t*)(m_pEntity->vtable + 0x8)))(m_pEntity);
+			((void (*)(CEntityGta*))(*(uintptr_t*)(m_pEntity->vtable + VTOFF(0x8))))(m_pEntity);
 		}
 	}
 }
@@ -141,7 +144,7 @@ void CEntity::Render()
 	}
 
 	// CEntity::PreRender
-	(( void (*)(CEntityGta*))(*(void**)(m_pEntity->vtable+0x48)))(m_pEntity);
+	(( void (*)(CEntityGta*))(*(void**)(m_pEntity->vtable + VTOFF(0x48))))(m_pEntity);
 
 	// CRenderer::RenderOneNonRoad
 	(( void (*)(CEntityGta*))(g_libGTASA + (VER_x32 ? 0x0041030C + 1 : 0x4F56E0)))(m_pEntity);
@@ -249,12 +252,12 @@ bool CEntity::SetModelIndex(unsigned int uiModel)
 	}
 
 	// CEntity::DeleteRWObject()
-	(( void (*)(CEntityGta*))(*(void**)(m_pEntity->vtable+0x24)))(m_pEntity);
+	(( void (*)(CEntityGta*))(*(void**)(m_pEntity->vtable + VTOFF(0x24))))(m_pEntity);
 
 	m_pEntity->nModelIndex = uiModel;
 
 	// CEntity::SetModelIndex()
-	(( void (*)(CEntityGta*, unsigned int))(*(void**)(m_pEntity->vtable+0x18)))(m_pEntity, uiModel);
+	(( void (*)(CEntityGta*, unsigned int))(*(void**)(m_pEntity->vtable + VTOFF(0x18))))(m_pEntity, uiModel);
 
 	return true;
 }
@@ -268,7 +271,7 @@ void CEntity::TeleportTo(float fX, float fY, float fZ)
 		if(	modelIndex != TRAIN_PASSENGER_LOCO &&
 			modelIndex != TRAIN_FREIGHT_LOCO &&
 			modelIndex != TRAIN_TRAM)
-			(( void (*)(CEntityGta*, float, float, float, bool))(*(void**)(m_pEntity->vtable+0x3C)))(m_pEntity, fX, fY, fZ, 0);
+			(( void (*)(CEntityGta*, float, float, float, bool))(*(void**)(m_pEntity->vtable + VTOFF(0x3C))))(m_pEntity, fX, fY, fZ, 0);
 		else
 			ScriptCommand(&put_train_at, m_dwGTAId, fX, fY, fZ);
 	}
