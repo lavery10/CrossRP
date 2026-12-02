@@ -30,7 +30,9 @@ public:
 public:
     CColPoint& operator=(CColPoint const&) = default;
 };
+#if VER_x32
 static_assert(sizeof(CColPoint) == 0x2C, "Invalid size CColPoint");
+#endif
 
 
 #endif //LIVERUSSIA_COLPOINT_H

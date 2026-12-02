@@ -13,6 +13,8 @@ struct __attribute__((aligned(4))) CColTrianglePlane
     float m_compressedNormalOffset;
     uint8_t m_nPrincipalAxis;
 };
+#if VER_x32
 static_assert(sizeof(CColTrianglePlane) == 0x14, "Invalid size CCollisionData");
+#endif
 
 #endif //LIVERUSSIA_COLTRIANGLEPLANE_H

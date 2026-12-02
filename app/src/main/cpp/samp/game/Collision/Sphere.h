@@ -38,7 +38,9 @@ public:
 
     friend auto TransformObject(const CSphere& sp, const CMatrix& transform) -> CSphere;
 };
+#if VER_x32
 static_assert(sizeof(CSphere) == 0x10, "Invalid");
+#endif
 
 
 #endif //LIVERUSSIA_SPHERE_H

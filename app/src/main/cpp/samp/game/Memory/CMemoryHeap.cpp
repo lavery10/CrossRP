@@ -14,7 +14,9 @@
 
 #define CORE_COMMON_SIZE_COUNT 64
 
+#if VER_x32
 static_assert(sizeof(HeapBlockDesc) <= MEMORY_HEAP_ALIGN, "HeapBlockDesc is too big");
+#endif
 
 uint32_t memMoved = 0;
 

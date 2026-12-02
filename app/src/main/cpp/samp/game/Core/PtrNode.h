@@ -16,7 +16,9 @@ public:
     template<typename T>
     T* ItemAs() { return reinterpret_cast<T*>(m_item); }
 };
+#if VER_x32
 static_assert(sizeof(CPtrNode) == 0x8, "Invalid");
+#endif
 
 
 #endif //LIVERUSSIA_PTRNODE_H

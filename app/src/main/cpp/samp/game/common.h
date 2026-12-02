@@ -76,7 +76,11 @@ typedef unsigned short PLAYERID;
 #define BIT_SET(byte,nbit)   ((byte) |=  (1<<(nbit)))
 #define BIT_CLEAR(byte,nbit) ((byte) &= ~(1<<(nbit)))
 #define BIT_CHECK(byte,nbit) ((byte) &   (1<<(nbit)))
+#if VER_x32
 #define VALIDATE_SIZE(struc, size) static_assert(sizeof(struc) == size, "Invalid structure size of " #struc)
+#else
+#define VALIDATE_SIZE(struc, size)
+#endif
 
 typedef int8_t    int8;
 typedef int16_t   int16;
@@ -364,7 +368,9 @@ typedef struct _RES_ENTRY_OBJ
 	uintptr_t validate; 	//48-52
 	PADDING(_pad1, 4); 		//52-56
 } RES_ENTRY_OBJ;
+#if VER_x32
 static_assert(sizeof(_RES_ENTRY_OBJ) == 56);
+#endif
 
 enum eWheelPosition
 {

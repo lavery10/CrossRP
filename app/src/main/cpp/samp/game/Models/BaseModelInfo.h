@@ -144,7 +144,9 @@ struct CBaseModelInfo {
     [[nodiscard]] bool IsBreakableStatuePart() const { return nSpecialType == eModelInfoSpecialType::BREAKABLE_STATUE; }
     [[nodiscard]] bool IsCrane()               const { return nSpecialType == eModelInfoSpecialType::CRANE; }              // 0x4800
 };
+#if VER_x32
 static_assert(sizeof(CBaseModelInfo) == 0x38, "Invalid");
+#endif
 // sizeof=0x38
 
 

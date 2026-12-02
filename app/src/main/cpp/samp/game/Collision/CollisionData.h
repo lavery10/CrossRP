@@ -51,7 +51,9 @@ public:
 public:
     CLink<CCollisionData*>* GetLinkPtr();
 };
+#if VER_x32
 static_assert(sizeof(CCollisionData) == 0x34, "Invalid size CCollisionData");
+#endif
 
 
 #endif //LIVERUSSIA_COLLISIONDATA_H

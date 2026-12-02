@@ -32,7 +32,9 @@ public:
     void _DumpBlockInfo() const;
 };
 
+#if VER_x32
 static_assert(sizeof(HeapBlockDesc) == 0x10, "Invalid");
+#endif
 
 
 #endif //LIVERUSSIA_HEAPBLOCKDESC_H

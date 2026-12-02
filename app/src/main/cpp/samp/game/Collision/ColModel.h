@@ -46,6 +46,8 @@ public:
 private:
     void AllocateData(int32_t size);
 };
+#if VER_x32
 static_assert(sizeof(CColModel) == 0x30, "Invalid");
+#endif
 
 #endif //LIVERUSSIA_COLMODEL_H

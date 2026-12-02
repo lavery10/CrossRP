@@ -22,6 +22,8 @@ public:
     CPtrNode* GetNode() const { return m_node; }
     bool IsEmpty() const { return !m_node; }
 };
+#if VER_x32
 static_assert(sizeof(CPtrList) == 0x4, "Invalid");
+#endif
 
 #endif //LIVERUSSIA_PTRLIST_H

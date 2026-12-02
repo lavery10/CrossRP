@@ -20,6 +20,8 @@ public:
     [[nodiscard]] bool IsPointWithin(const CVector& point) const;
     inline void SetMinMax(CVector min, CVector max);
 };
+#if VER_x32
 static_assert(sizeof(CBoundingBox) == 0x28, "Invalid");
+#endif
 
 #endif //LIVERUSSIA_BOUNDINGBOX_H

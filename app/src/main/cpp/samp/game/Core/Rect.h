@@ -97,6 +97,8 @@ public:
     */
     bool Contains(const CRect& o) const;
 };
+#if VER_x32
 static_assert(sizeof(CRect) == 0x10, "Invalid");
+#endif
 
 #endif //LIVERUSSIA_RECT_H

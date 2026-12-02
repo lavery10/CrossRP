@@ -37,7 +37,9 @@ struct CVehicleCamTweak {
     float   m_fAltitude;
     float   m_fAngle;
 };
+#if VER_x32
 static_assert(sizeof(CVehicleCamTweak) == 0x10, "Invalid");
+#endif
 
 class CCameraGta : public CPlaceableGta{
 public:

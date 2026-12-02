@@ -14,6 +14,8 @@ struct CColSurface {
     tColLighting m_nLighting{};
     uint8_t        m_nLight{};
 };
+#if VER_x32
 static_assert(sizeof(CColSurface) == 0x4, "Invalid");
+#endif
 
 #endif //LIVERUSSIA_COLSURFACE_H

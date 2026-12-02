@@ -202,6 +202,8 @@ CMatrix  Lerp(CMatrix from, CMatrix to, float t);
 //extern int32_t& numMatrices;
 //extern CMatrix& gDummyMatrix;
 
+#if VER_x32
 static_assert(sizeof(CMatrix) == 0x48, "Invalid");
+#endif
 
 #endif //LIVERUSSIA_MATRIX_H

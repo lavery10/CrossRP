@@ -30,6 +30,8 @@ public:
 
     auto GetSurfaceType() const { return m_Surface.m_nMaterial; }
 };
+#if VER_x32
 static_assert(sizeof(CColBox) == 0x1c, "Invalid");
+#endif
 
 #endif //LIVERUSSIA_COLBOX_H

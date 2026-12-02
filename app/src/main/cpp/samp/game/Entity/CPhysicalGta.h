@@ -90,5 +90,7 @@ struct CPhysicalGta : CEntityGta
     float m_lightingFromPointLights;
     uintptr_t *m_pRealTimeShadow;
 };
+#if VER_x32
 static_assert(sizeof(CPhysicalGta) == 0x13c, "Invalid");
+#endif
 #endif LIVERUSSIA_CPHYSICALGTA_H

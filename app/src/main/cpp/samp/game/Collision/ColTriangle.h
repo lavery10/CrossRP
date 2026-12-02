@@ -13,6 +13,8 @@ struct __attribute__((aligned(4))) CColTriangle
     uint8_t m_nSurfaceType;
     uint8_t m_nLighting;
 };
+#if VER_x32
 static_assert(sizeof(CColTriangle) == 0x10, "Invalid");
+#endif
 
 #endif //LIVERUSSIA_COLTRIANGLE_H

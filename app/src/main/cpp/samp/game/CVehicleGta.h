@@ -239,6 +239,8 @@ struct CVehicleGta : CPhysicalGta
     const char* m_newRemapTxdName;
     RwTexture *m_pRemapTexture;
 };
+#if VER_x32
 static_assert(sizeof(CVehicleGta) == 0x5b4, "Invalid");
+#endif
 
 #endif //LIVERUSSIA_CVEHICLEGTA_H

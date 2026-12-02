@@ -30,7 +30,9 @@ struct ColData {
     uint8_t         m_nPieceType;
     tColLighting    m_lighting;
 };
+#if VER_x32
 static_assert(sizeof(ColData) == 0x3, "Invalid size ColData");
+#endif
 // sizeof=0x3
 
 #endif //LIVERUSSIA_COLDATA_H

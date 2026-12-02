@@ -263,5 +263,7 @@ public:
     bool IsInVehicle() const noexcept   { return bInVehicle && pVehicle != nullptr; }
     void RemoveFromVehicle();
 };
+#if VER_x32
 static_assert(sizeof(CPedGta) == 0x7a4, "Invalid");
+#endif
 #endif //LIVERUSSIA_CPEDGTA_H

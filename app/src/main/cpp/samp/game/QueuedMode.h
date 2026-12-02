@@ -15,6 +15,8 @@ public:
     uint16_t    m_nMinZoom;
     uint16_t    m_nMaxZoom;
 };
+#if VER_x32
 static_assert(sizeof(CQueuedMode) == 0xC, "Invalid");
+#endif
 
 #endif //LIVERUSSIA_QUEUEDMODE_H

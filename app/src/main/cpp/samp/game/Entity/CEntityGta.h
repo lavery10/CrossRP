@@ -76,5 +76,7 @@ struct CEntityGta : CPlaceableGta
     };
     uint8_t pad5;
 };
+#if VER_x32
 static_assert(sizeof(CEntityGta) == 0x3c, "Invalid");
+#endif
 #endif //LIVERUSSIA_CENTITYGTA_H

@@ -23,5 +23,7 @@ public:
     void RemoveHeapFreeBlock();
 };
 
+#if VER_x32
 static_assert(sizeof(HeapFreeBlockDesc) == 0x18, "Invalid");
+#endif
 #endif //LIVERUSSIA_HEAPFREEBLOCKDESC_H

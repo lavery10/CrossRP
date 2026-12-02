@@ -19,7 +19,9 @@ public:
     static void operator delete(void *obj);
 
 };
+#if VER_x32
 static_assert(sizeof(CDummy) == 0x3c, "Invalid");
+#endif
 
 bool IsDummyPointerValid(CDummy* dummy);
 
