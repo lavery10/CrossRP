@@ -13,10 +13,10 @@ CQuadTreeNode* CColStore::ms_pQuadTree = nullptr;
 bool CColStore::ms_bCollisionNeeded = false;
 CVector CColStore::ms_vecCollisionNeeded = CVector {};
 void CColStore::InjectHooks() {
-    CHook::Write(g_libGTASA + 0x00679658, &CColStore::ms_pColPool);
-    CHook::Write(g_libGTASA + 0x00679F48, &CColStore::ms_pQuadTree);
+    if (VER_x32) CHook::Write(g_libGTASA + 0x00679658, &CColStore::ms_pColPool);
+    if (VER_x32) CHook::Write(g_libGTASA + 0x00679F48, &CColStore::ms_pQuadTree);
 
-    CHook::Write(g_libGTASA + 0x000533EC, &CColStore::ms_bCollisionNeeded);
+    if (VER_x32) CHook::Write(g_libGTASA + 0x000533EC, &CColStore::ms_bCollisionNeeded);
 
     //CHook::Redirect(g_libGTASA, 0x002E20B0, &CColStore::Initialise);
     CHook::HookRedirect("_ZN9CColStore10InitialiseEv", CColStore::Initialise);

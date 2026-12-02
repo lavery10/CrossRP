@@ -13,7 +13,7 @@
 CTxdPool* CTxdStore::ms_pTxdPool = nullptr;
 
 void CTxdStore::InjectHooks() {
-    CHook::Write(g_libGTASA + 0x00679A64, &CTxdStore::ms_pTxdPool);
+    if (VER_x32) CHook::Write(g_libGTASA + 0x00679A64, &CTxdStore::ms_pTxdPool);
 }
 
 

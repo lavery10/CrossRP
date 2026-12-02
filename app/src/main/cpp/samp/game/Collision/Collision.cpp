@@ -8,8 +8,8 @@
 
 void CCollision::InjectHooks()
 {
-    CHook::Write(g_libGTASA + 0x00677A88, &CCollision::ms_colModelCache);
-    CHook::Write(g_libGTASA + 0x006773BC, &CCollision::ms_collisionInMemory);
-    CHook::Write(g_libGTASA + 0x006783D0, &CCollision::ms_iProcessLineNumCrossings);
+    if (VER_x32) CHook::Write(g_libGTASA + 0x00677A88, &CCollision::ms_colModelCache);
+    if (VER_x32) CHook::Write(g_libGTASA + 0x006773BC, &CCollision::ms_collisionInMemory);
+    if (VER_x32) CHook::Write(g_libGTASA + 0x006783D0, &CCollision::ms_iProcessLineNumCrossings);
 }
 

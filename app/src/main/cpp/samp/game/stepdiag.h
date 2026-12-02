@@ -30,3 +30,24 @@ static int convHook(char* buf, int id, int ch)
     Log("CONV end id=%d", id);
     return r;
 }
+static void (*reqOrig)(int, int);
+static void reqHook(int id, int fl)
+{
+    Log("REQ id=%d fl=%d", id, fl);
+    reqOrig(id, fl);
+}
+static void (*lrmOrig)();
+static void lrmHook()
+{
+    Log("STEP LoadRequestedModels begin");
+    lrmOrig();
+    Log("STEP LoadRequestedModels end");
+}
+static int (*rmsOrig)(int);
+static int rmsHook(int ch)
+{
+    Log("STEP RequestModelStream ch=%d", ch);
+    int r = rmsOrig(ch);
+    Log("STEP RequestModelStream end ch=%d", ch);
+    return r;
+}

@@ -9,7 +9,7 @@
 CQuadTreeNodePool* CQuadTreeNode::ms_pQuadTreeNodePool = nullptr;
 
 void CQuadTreeNode::InjectHooks() {
-    CHook::Write(g_libGTASA + 0x00679568, &CQuadTreeNode::ms_pQuadTreeNodePool);
+    if (VER_x32) CHook::Write(g_libGTASA + 0x00679568, &CQuadTreeNode::ms_pQuadTreeNodePool);
 }
 
 void* CQuadTreeNode::operator new(size_t size)

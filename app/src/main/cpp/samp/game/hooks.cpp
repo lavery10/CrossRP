@@ -679,6 +679,7 @@ void CPools_Initialise_hook(void)
     // 15104 / 64 = 236
     static auto ms_pPedAttractorPool = PoolAllocator::Allocate(200, 236);	// 64
 
+    if (VER_x32) {
     *(PoolAllocator::Pool**)(g_libGTASA + 0x0095AC38) = ms_pPtrNodeSingleLinkPool;
     *(PoolAllocator::Pool**)(g_libGTASA + 0x0095AC3C) = ms_pPtrNodeDoubleLinkPool;
     *(PoolAllocator::Pool**)(g_libGTASA + 0x0095AC40) = ms_pEntryInfoNodePool;
@@ -696,6 +697,7 @@ void CPools_Initialise_hook(void)
     *(PoolAllocator::Pool**)(g_libGTASA + 0x0095AC70) = ms_pTaskAllocatorPool;
     *(PoolAllocator::Pool**)(g_libGTASA + 0x0095AC74) = ms_pPedIntelligencePool;
     *(PoolAllocator::Pool**)(g_libGTASA + 0x0095AC78) = ms_pPedAttractorPool;
+    }
 }
 
 void (*CPlaceable_InitMatrixArray)();
@@ -1090,6 +1092,9 @@ void InstallSpecialHooks()
     CHook::HookFunc(g_libGTASA + 0x000000000055f544, init2Hook, &init2Orig);
     CHook::HookFunc(g_libGTASA + 0x396B28, loadAllHook, &loadAllOrig);
     CHook::HookFunc(g_libGTASA + 0x395114, convHook, &convOrig);
+    CHook::HookFunc(g_libGTASA + 0x3949E0, reqHook, &reqOrig);
+    CHook::HookFunc(g_libGTASA + 0x394008, lrmHook, &lrmOrig);
+    CHook::HookFunc(g_libGTASA + 0x3963D0, rmsHook, &rmsOrig);
 
     CHook::HookFunc(OBFUSCATE("_ZN13FxEmitterBP_c6RenderEP8RwCamerajfh"), FxEmitterBP_c__Render_hook, &FxEmitterBP_c__Render);
 
