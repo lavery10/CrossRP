@@ -45,7 +45,7 @@ extern bool g_bIsTestMode;
 
 bool isEncrypted(const char* szArch)
 {
-    //  return false;
+    return false;
     for (int64 i = 0; i < MAX_ENCRYPTED_TXD; i++)
     {
         if (!strcmp(encrArch[i].decrypt(), szArch))
