@@ -131,7 +131,7 @@ public:
             WriteMemory2(sym, (uintptr_t)"\x1E\xFF\x2F\xE1", 4);
         }
 #else
-        WriteMemory2(addr, (uintptr_t)"\xC0\x03\x5F\xD6", 4);
+        WriteMemory2(sym, (uintptr_t)"\xC0\x03\x5F\xD6", 4);
 #endif
     }
     template <typename Src>
