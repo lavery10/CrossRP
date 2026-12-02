@@ -6,7 +6,7 @@
 */
 #pragma once
 
-#include "/Ped/CPedGta.h"
+#include "Ped/CPedGta.h"
 
 enum eCopType : uint32_t { // TODO: Fix naming
     COP_TYPE_CITYCOP,

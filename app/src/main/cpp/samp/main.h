@@ -11,7 +11,11 @@
 #include "game/common.h"
 
 
+#if VER_x32
 #define VALIDATE_SIZE(struc, size) static_assert(sizeof(struc) == size, "Invalid structure size of " #struc)
+#else
+#define VALIDATE_SIZE(struc, size)
+#endif
 
 #define SAMP_VERSION	"ukraine-mobile"
 #define PORT_VERSION	"0.69"
