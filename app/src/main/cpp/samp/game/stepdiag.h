@@ -15,3 +15,10 @@ static int init2Hook(const char* s)
     Log("STEP Init2 end");
     return r;
 }
+static void (*loadAllOrig)(bool);
+static void loadAllHook(bool b)
+{
+    Log("STEP LoadAllRequestedModels begin");
+    loadAllOrig(b);
+    Log("STEP LoadAllRequestedModels end");
+}
