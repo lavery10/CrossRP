@@ -75,6 +75,7 @@ uintptr_t lastOpenedFile;
 #include "casefix.h"
 #include "rxdiag.h"
 #include "peddiag.h"
+#include "stepdiag.h"
 
 extern CNetGame *pNetGame;
 extern CGUI *pGUI;
@@ -1085,6 +1086,8 @@ void InstallSpecialHooks()
     CHook::HookFunc(OBFUSCATE("_Z32_rxOpenGLDefaultAllInOneRenderCBP10RwResEntryPvhj"), rxOpenGLDefaultAllInOneRenderCB_hook, &rxOpenGLDefaultAllInOneRenderCB);
     CHook::HookFunc(OBFUSCATE("_Z29_rxOpenGLAllInOnePipelineInitP14RxPipelineNode"), rxInitHook, &rxInitOrig);
     CHook::HookFunc(g_libGTASA + 0x5553E4, loadPedHook, &loadPedOrig);
+    CHook::HookFunc(g_libGTASA + 0x0000000000397368, scHook, &scOrig);
+    CHook::HookFunc(g_libGTASA + 0x000000000055f544, init2Hook, &init2Orig);
 
     CHook::HookFunc(OBFUSCATE("_ZN13FxEmitterBP_c6RenderEP8RwCamerajfh"), FxEmitterBP_c__Render_hook, &FxEmitterBP_c__Render);
 
