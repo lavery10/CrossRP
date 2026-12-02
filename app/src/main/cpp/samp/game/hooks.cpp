@@ -594,6 +594,9 @@ void CPools_Initialise_hook(void)
 {
     struct PoolAllocator {
 
+        #if !VER_x32
+#pragma pack(push, 8)
+#endif
         struct Pool {
             void* objects;
             uint8_t* flags;
@@ -601,6 +604,9 @@ void CPools_Initialise_hook(void)
             uint32_t top;
             uint32_t bInitialized;
         };
+        #if !VER_x32
+#pragma pack(pop)
+#endif
         static_assert(sizeof(Pool) == (VER_x32 ? 0x14 : 0x20));
 
         static Pool* Allocate(size_t count, size_t size) {
