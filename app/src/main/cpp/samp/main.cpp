@@ -1,3 +1,5 @@
+#include <fcntl.h>
+#include <unistd.h>
 
 #include <jni.h>
 #include <android/log.h>
@@ -546,29 +548,27 @@ void Log(const char *fmt, ...) {
 }
 
 void CrashLog(const char *fmt, ...) {
-    char buffer[512];
-    memset(buffer, 0, sizeof(buffer));
-
+    char msg[512];
+    memset(msg, 0, sizeof(msg));
     va_list arg;
     va_start(arg, fmt);
-    vsnprintf(buffer, sizeof(buffer), fmt, arg);
+    vsnprintf(msg, sizeof(msg), fmt, arg);
     va_end(arg);
 
-    firebase::crashlytics::Log(buffer);
-    __android_log_write(ANDROID_LOG_FATAL, "AXL", buffer);
+    __android_log_write(ANDROID_LOG_FATAL, "AXL", msg);
 
-    static FILE *flLog = nullptr;
-
-    if (flLog == nullptr && g_pszStorage != nullptr) {
-        sprintf(buffer, "%scrash_log.log", g_pszStorage);
-        flLog = fopen(buffer, "a");
+    static int fd = -1;
+    if (fd < 0) {
+        char path[512];
+        const char* base = g_pszStorage ? g_pszStorage : "/storage/emulated/0/Android/data/com.criminal.moscow/files/";
+        snprintf(path, sizeof(path), "%scrash_log.log", base);
+        fd = open(path, O_WRONLY | O_CREAT | O_APPEND, 0644);
     }
-
-    if (flLog == nullptr) return;
-    fprintf(flLog, "%s\n", buffer);
-    fflush(flLog);
-
-    return;
+    if (fd >= 0) {
+        write(fd, msg, strlen(msg));
+        write(fd, "\n", 1);
+        fsync(fd);
+    }
 }
 uint32_t GetTickCount() {
     struct timeval tv;
