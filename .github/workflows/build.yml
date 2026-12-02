@@ -7,11 +7,15 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-java@v4
         with: { distribution: temurin, java-version: 17 }
-      - uses: android-actions/setup-android@v3
-      - run: sdkmanager "ndk;25.1.8937393" "build-tools;34.0.0" "cmake;3.22.1"
-      - run: |
+      - name: Install NDK and build tools
+        run: |
+          SDKM=$(ls -d $ANDROID_HOME/cmdline-tools/*/bin/sdkmanager | head -1)
+          yes | $SDKM --licenses > /dev/null || true
+          $SDKM "ndk;25.1.8937393" "build-tools;34.0.0" "cmake;3.22.1" "platforms;android-35"
+      - name: Make keystore
+        run: |
           sudo mkdir -p /src
           sudo keytool -genkey -v -keystore /src/desery-temp.jks -storepass desery -keypass desery -alias temp -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=CrossRP"
-      - run: chmod +x gradlew && ./gradlew assembleRelease --no-daemon
+      - run: chmod +x gradlew && ./gradlew assembleRelease --no-daemon --stacktrace
       - uses: actions/upload-artifact@v4
         with: { name: CrossRP-apk, path: app/build/outputs/apk/release/*.apk }
