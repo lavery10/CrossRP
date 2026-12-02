@@ -73,6 +73,7 @@ void InitCTX(AES_ctx& ctx, const uint8_t* pKey)
 
 uintptr_t lastOpenedFile;
 #include "casefix.h"
+#include "rxdiag.h"
 
 extern CNetGame *pNetGame;
 extern CGUI *pGUI;
@@ -1081,6 +1082,7 @@ void InstallSpecialHooks()
     //new fix
 
     CHook::HookFunc(OBFUSCATE("_Z32_rxOpenGLDefaultAllInOneRenderCBP10RwResEntryPvhj"), rxOpenGLDefaultAllInOneRenderCB_hook, &rxOpenGLDefaultAllInOneRenderCB);
+    CHook::HookFunc(OBFUSCATE("_Z29_rxOpenGLAllInOnePipelineInitP14RxPipelineNode"), rxInitHook, &rxInitOrig);
 
     CHook::HookFunc(OBFUSCATE("_ZN13FxEmitterBP_c6RenderEP8RwCamerajfh"), FxEmitterBP_c__Render_hook, &FxEmitterBP_c__Render);
 
