@@ -321,18 +321,21 @@ void handler(int signum, siginfo_t *info, void* contextPtr)
 {
     ucontext* context = (ucontext_t*)contextPtr;
 
-    if (act_old.sa_sigaction)
-    {
-        act_old.sa_sigaction(signum, info, contextPtr);
-    }
-
     if(info->si_signo == SIGSEGV)
     {
-        CrashLog("SIGSEGV | Fault address: 0x%x", info->si_addr);
+        CrashLog("SIGSEGV | Fault address: %p", info->si_addr);
 
+        #if defined(__aarch64__)
+        CrashLog("PC rel libGTASA: 0x%llx  LR rel: 0x%llx", (unsigned long long)(context->uc_mcontext.pc - g_libGTASA), (unsigned long long)(context->uc_mcontext.regs[30] - g_libGTASA));
+#endif
         PRINT_CRASH_STATES(context);
 
         CStackTrace::printBacktrace();
+    }
+
+    if (act_old.sa_sigaction)
+    {
+        act_old.sa_sigaction(signum, info, contextPtr);
     }
 
     return;
@@ -342,18 +345,21 @@ void handler1(int signum, siginfo_t *info, void* contextPtr)
 {
     ucontext* context = (ucontext_t*)contextPtr;
 
-    if (act1_old.sa_sigaction)
-    {
-        act1_old.sa_sigaction(signum, info, contextPtr);
-    }
-
     if(info->si_signo == SIGABRT)
     {
-        CrashLog("SIGABRT | Fault address: 0x%x", info->si_addr);
+        CrashLog("SIGABRT | Fault address: %p", info->si_addr);
 
+        #if defined(__aarch64__)
+        CrashLog("PC rel libGTASA: 0x%llx  LR rel: 0x%llx", (unsigned long long)(context->uc_mcontext.pc - g_libGTASA), (unsigned long long)(context->uc_mcontext.regs[30] - g_libGTASA));
+#endif
         PRINT_CRASH_STATES(context);
 
         CStackTrace::printBacktrace();
+    }
+
+    if (act1_old.sa_sigaction)
+    {
+        act1_old.sa_sigaction(signum, info, contextPtr);
     }
 
     return;
@@ -363,18 +369,21 @@ void handler2(int signum, siginfo_t *info, void* contextPtr)
 {
     ucontext* context = (ucontext_t*)contextPtr;
 
-    if (act2_old.sa_sigaction)
-    {
-        act2_old.sa_sigaction(signum, info, contextPtr);
-    }
-
     if(info->si_signo == SIGFPE)
     {
-        CrashLog("SIGFPE | Fault address: 0x%x", info->si_addr);
+        CrashLog("SIGFPE | Fault address: %p", info->si_addr);
 
+        #if defined(__aarch64__)
+        CrashLog("PC rel libGTASA: 0x%llx  LR rel: 0x%llx", (unsigned long long)(context->uc_mcontext.pc - g_libGTASA), (unsigned long long)(context->uc_mcontext.regs[30] - g_libGTASA));
+#endif
         PRINT_CRASH_STATES(context);
 
         CStackTrace::printBacktrace();
+    }
+
+    if (act2_old.sa_sigaction)
+    {
+        act2_old.sa_sigaction(signum, info, contextPtr);
     }
 
     return;
@@ -384,18 +393,21 @@ void handler3(int signum, siginfo_t *info, void* contextPtr)
 {
     ucontext* context = (ucontext_t*)contextPtr;
 
-    if (act3_old.sa_sigaction)
-    {
-        act3_old.sa_sigaction(signum, info, contextPtr);
-    }
-
     if(info->si_signo == SIGBUS)
     {
-        CrashLog("SIGBUS | Fault address: 0x%x", info->si_addr);
+        CrashLog("SIGBUS | Fault address: %p", info->si_addr);
 
+        #if defined(__aarch64__)
+        CrashLog("PC rel libGTASA: 0x%llx  LR rel: 0x%llx", (unsigned long long)(context->uc_mcontext.pc - g_libGTASA), (unsigned long long)(context->uc_mcontext.regs[30] - g_libGTASA));
+#endif
         PRINT_CRASH_STATES(context);
 
         CStackTrace::printBacktrace();
+    }
+
+    if (act3_old.sa_sigaction)
+    {
+        act3_old.sa_sigaction(signum, info, contextPtr);
     }
 
     return;
@@ -405,18 +417,21 @@ void handler4(int signum, siginfo_t *info, void* contextPtr)
 {
     ucontext* context = (ucontext_t*)contextPtr;
 
-    if (act4_old.sa_sigaction)
-    {
-        act4_old.sa_sigaction(signum, info, contextPtr);
-    }
-
     if(info->si_signo == SIGILL)
     {
-        CrashLog("SIGBUS | Fault address: 0x%x", info->si_addr);
+        CrashLog("SIGILL | Fault address: %p", info->si_addr);
 
+        #if defined(__aarch64__)
+        CrashLog("PC rel libGTASA: 0x%llx  LR rel: 0x%llx", (unsigned long long)(context->uc_mcontext.pc - g_libGTASA), (unsigned long long)(context->uc_mcontext.regs[30] - g_libGTASA));
+#endif
         PRINT_CRASH_STATES(context);
 
         CStackTrace::printBacktrace();
+    }
+
+    if (act4_old.sa_sigaction)
+    {
+        act4_old.sa_sigaction(signum, info, contextPtr);
     }
 
     return;
