@@ -151,7 +151,7 @@ stFile* NvFOpen(const char* r0, const char* r1, int r2, int r3)
         Log("Loading gta.dat..");
     }
 
-    auto *st = (stFile*)malloc(8);
+    auto *st = (stFile*)calloc(1, 32);
     st->isFileExist = false;
 
     Log("%s", path);
