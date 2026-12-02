@@ -42,6 +42,7 @@ Index of this file:
 */
 
 #pragma once
+#pragma pack(push, 8)
 #ifndef IMGUI_DISABLE
 
 //-----------------------------------------------------------------------------
@@ -3258,3 +3259,5 @@ extern const char*  ImGuiTestEngine_FindItemDebugLabel(ImGuiContext* ctx, ImGuiI
 #endif
 
 #endif // #ifndef IMGUI_DISABLE
+
+#pragma pack(pop)

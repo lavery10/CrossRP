@@ -47,6 +47,7 @@ Index of this file:
 */
 
 #pragma once
+#pragma pack(push, 8)
 
 // Configuration file with compile-time options
 // (edit imconfig.h or '#define IMGUI_USER_CONFIG "myfilename.h" from your build system')
@@ -3084,3 +3085,5 @@ enum ImGuiModFlags_ { ImGuiModFlags_None = 0, ImGuiModFlags_Ctrl = ImGuiMod_Ctrl
 #endif
 
 #endif // #ifndef IMGUI_DISABLE
+
+#pragma pack(pop)
