@@ -500,22 +500,27 @@ static int CdStreamRead_hook(int ch, void* buf, unsigned int off, unsigned int c
     uintptr_t* tbl = (uintptr_t*)(g_libGTASA + 0x8EAA40);
     unsigned int idx = off >> 24;
     static int n = 0;
-    if (idx >= 32 || tbl[idx] == 0) {
+    if (idx >= 32 || tbl[idx] == 0 || cnt > 0x2000) {
         if (n++ < 20) {
             unsigned int mask = 0;
             for (int i = 0; i < 32; i++) if (tbl[i]) mask |= (1u << i);
-            CrashLog("CdStreamRead NULL archive idx=%u off=0x%x cnt=%u ch=%d openmask=0x%08x", idx, off & 0xFFFFFF, cnt, ch, mask);
+            CrashLog("CdStreamRead BAD archive idx=%u off=0x%x cnt=%u ch=%d openmask=0x%08x lr=0x%llx", idx, off & 0xFFFFFF, cnt, ch, mask, (unsigned long long)((uintptr_t)__builtin_return_address(0) - g_libGTASA));
         }
         return 0;
     }
     return CdStreamRead_orig(ch, buf, off, cnt);
 }
 
+static FILE* OpenLogFile() {
+    static int n = 0;
+    if (n++ > 300000) return nullptr;
+    return fopen("/storage/emulated/0/Android/data/com.criminal.moscow/files/open_log.txt", "a");
+}
 signed int (*OS_FileOpen)(unsigned int a1, void **a2, const char *a3, int a4);
 signed int OS_FileOpen_hook(unsigned int a1, void **a2, const char *a3, int a4)
 {
     signed int retn = OS_FileOpen(a1, a2, a3, a4);
-    if (FILE* lf = fopen("/storage/emulated/0/Android/data/com.criminal.moscow/files/open_log.txt", "a")) {
+    if (FILE* lf = OpenLogFile()) {
         fprintf(lf, "OPEN area=%u name=%s ret=%d handle=%p\n", a1, a3 ? a3 : "(null)", (int)retn, a2 ? *a2 : nullptr);
         fclose(lf);
     }
@@ -536,8 +541,8 @@ size_t OS_FileRead_hook(void *file, void *buffer, int numBytes)
 
     GET_LR(calledFrom);
     dwRLEDecompressSourceSize = numBytes;
-    if (file) { uintptr_t* st_ = *(uintptr_t**)file; if (FILE* lf2 = fopen("/storage/emulated/0/Android/data/com.criminal.moscow/files/open_log.txt", "a")) { fprintf(lf2, "ST handle=%p st=%p", file, (void*)st_); if (st_) fprintf(lf2, " type=%d f=%p", *(int*)st_, (void*)st_[1]); fprintf(lf2, " buf=%p n=%d\n", buffer, numBytes); fclose(lf2); } }
-    if (FILE* lf = fopen("/storage/emulated/0/Android/data/com.criminal.moscow/files/open_log.txt", "a")) {
+    if (file) { uintptr_t* st_ = *(uintptr_t**)file; if (FILE* lf2 = OpenLogFile()) { fprintf(lf2, "ST handle=%p st=%p", file, (void*)st_); if (st_) fprintf(lf2, " type=%d f=%p", *(int*)st_, (void*)st_[1]); fprintf(lf2, " buf=%p n=%d\n", buffer, numBytes); fclose(lf2); } }
+    if (FILE* lf = OpenLogFile()) {
         fprintf(lf, "READ file=%p n=%lld from=%p\n", (void*)file, (long long)numBytes, (void*)calledFrom);
         fclose(lf);
     }
