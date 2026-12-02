@@ -74,6 +74,7 @@ void InitCTX(AES_ctx& ctx, const uint8_t* pKey)
 uintptr_t lastOpenedFile;
 #include "casefix.h"
 #include "rxdiag.h"
+#include "peddiag.h"
 
 extern CNetGame *pNetGame;
 extern CGUI *pGUI;
