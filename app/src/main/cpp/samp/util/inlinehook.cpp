@@ -1,3 +1,4 @@
+#if VER_x32
 /*
 thumb16 thumb32 arm32 inlineHook
 author: ele7enxxh
@@ -425,3 +426,5 @@ void inlineHookAll()
 
 	unFreeze(pid);
 }
+
+#endif
