@@ -12,6 +12,12 @@ jobs:
           SDKM=$(ls -d $ANDROID_HOME/cmdline-tools/*/bin/sdkmanager | head -1)
           yes | $SDKM --licenses > /dev/null || true
           $SDKM "ndk;25.1.8937393" "build-tools;34.0.0" "cmake;3.22.1" "platforms;android-35"
+      - name: Ninja keep-going
+        run: |
+          N=$ANDROID_HOME/cmake/3.22.1/bin/ninja
+          sudo mv $N $N.real
+          printf '#!/bin/sh\nexec %s.real -k 0 "$@"\n' "$N" | sudo tee $N >/dev/null
+          sudo chmod +x $N
       - name: Make keystore
         run: |
           sudo mkdir -p /src

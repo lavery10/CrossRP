@@ -14,8 +14,7 @@ CAMERA_AIM* GameGetInternalAim()
     //return (CAMERA_AIM*)(VER_x32 ? g_libGTASA + 0x00951FA8 + 528 * *((unsigned char*)(g_libGTASA + 0x951FFF)) + 728 : 0xBBABB0);
 
 
-    CCameraGta& origCam = *reinterpret_cast<CCameraGta*>(g_libGTASA + (VER_x32 ? 0x00951FA8 : 0xBBA8D0));
-   return reinterpret_cast<CAMERA_AIM *>(&origCam.m_aCams[0].Front);
+    return reinterpret_cast<CAMERA_AIM *>(g_libGTASA + 0xBBABB0); // TODO verify for 64-bit libGTASA
 }
 #endif
 CAMERA_AIM caLocalPlayerAim;
