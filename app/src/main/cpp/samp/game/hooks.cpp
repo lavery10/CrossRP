@@ -95,6 +95,9 @@ extern "C" uintptr_t get_lib()
 struct stFile
 {
     int isFileExist;
+#if !VER_x32
+    int _pad;
+#endif
     FILE *f;
 };
 
