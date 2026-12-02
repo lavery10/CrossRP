@@ -9,7 +9,7 @@
 #include "net/netgame.h"
 
 #include "Pickup.h"
-#include "Camera.h"
+#include "camera.h"
 #include "Timer.h"
 #include "CWorld.h"
 

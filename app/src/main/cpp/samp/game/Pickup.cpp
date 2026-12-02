@@ -4,7 +4,7 @@
 
 #include "Pickup.h"
 
-#include "Camera.h"
+#include "camera.h"
 #include "main.h"
 #include "../game/game.h"
 #include "net/netgame.h"
