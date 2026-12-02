@@ -9,7 +9,7 @@ void CPtrNodeSingleLink::AddToList(CPtrListSingleLink* list) {
    // list->m_node = reinterpret_cast<CPtrNode*>(this);
 }
 
-void* CPtrNodeSingleLink::operator new(unsigned size) {
+void* CPtrNodeSingleLink::operator new(size_t size) {
   //  return GetPtrNodeSingleLinkPool()->New();
 }
 

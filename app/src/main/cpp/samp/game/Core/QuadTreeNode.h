@@ -47,7 +47,7 @@ public:
     CQuadTreeNode(const CRect& size, int32_t startLevel);
     ~CQuadTreeNode();
 
-    static void* operator new(unsigned size);
+    static void* operator new(size_t size);
     static void operator delete(void* data);
 
 public:

@@ -28,7 +28,7 @@ void CColStore::InjectHooks() {
 
 }
 
-void* ColDef::operator new(unsigned size)
+void* ColDef::operator new(size_t size)
 {
     return CColStore::ms_pColPool->New();
 }
