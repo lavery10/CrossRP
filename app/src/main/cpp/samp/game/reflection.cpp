@@ -1,3 +1,4 @@
+#if VER_x32
 //
 // Created by Error on 26.05.2025.
 //
@@ -431,3 +432,5 @@ void SetupReflection() {
     CHook::HookRedirect("_ZN8CMirrors17RenderReflectionsEv", CMirrors__RenderReflections_hook);
 }
 
+
+#endif

@@ -1880,7 +1880,7 @@ void CVehicle::UpdateDamageStatus(uint32_t dwPanelDamage, uint32_t dwDoorDamage,
     }
 }
 #if !VER_x32
-uint64_t CVehicle::GetVehicleSubtype()
+unsigned int CVehicle::GetVehicleSubtype()
 {
     auto* pVehicles = (CVehicleGta*)m_pVehicle;
     uintptr_t this_vtable = *(uintptr_t*)pVehicles;
@@ -2090,7 +2090,7 @@ void CVehicle::DoRearLightReflectionTwin(uint8 intensity){
 #else
     CVector pos;
     CMatrix* mat;
-    mat = v2->m_matrix;
+    mat = v2->mat;
     if ( mat )
         pos = mat->pos;
     else

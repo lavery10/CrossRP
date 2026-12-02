@@ -222,7 +222,7 @@ void Render2dStuff()
         if(!CKeyBoard::m_bEnable && pNetGame)
             ( ( void(*)(bool) )(g_libGTASA + 0x002B0BD8 + 1) )(false); // render widgets
 #else
-    if(!CPause::bShow)
+    if(true) // TODO CPause::bShow for 64-bit
         if(CHUD::bIsShow)
             if(!CKeyBoard::m_bEnable && pNetGame)
 		        ( ( void(*)(bool) )(g_libGTASA + 0x0036FB00) )(false); // render widgets
@@ -601,7 +601,7 @@ void CPools_Initialise_hook(void)
             uint32_t top;
             uint32_t bInitialized;
         };
-        static_assert(sizeof(Pool) == 0x14);
+        static_assert(sizeof(Pool) == (VER_x32 ? 0x14 : 0x20));
 
         static Pool* Allocate(size_t count, size_t size) {
 

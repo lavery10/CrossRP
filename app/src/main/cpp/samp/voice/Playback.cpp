@@ -61,10 +61,11 @@ void Playback::Tick() noexcept
 #else
     CCamera *pCamera = pGame->GetCamera();
     CCameraGta& TheCamera = *reinterpret_cast<CCameraGta*>(pCamera->TheCamera);
+    if (!TheCamera.mat) return;
     BASS_Set3DPosition(
-            reinterpret_cast<const BASS_3DVECTOR*>(&TheCamera.GetMatrix().pos), nullptr,
-            reinterpret_cast<const BASS_3DVECTOR*>(&TheCamera.GetMatrix().at),
-            reinterpret_cast<const BASS_3DVECTOR*>(&TheCamera.GetMatrix().up)
+            reinterpret_cast<const BASS_3DVECTOR*>(&TheCamera.mat->pos), nullptr,
+            reinterpret_cast<const BASS_3DVECTOR*>(&TheCamera.mat->at),
+            reinterpret_cast<const BASS_3DVECTOR*>(&TheCamera.mat->up)
     );
 #endif
     BASS_Apply3D();

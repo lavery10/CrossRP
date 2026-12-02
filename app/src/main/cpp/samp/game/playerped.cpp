@@ -479,8 +479,11 @@ void CPlayerPed::SetCurrentWeapon(eWeaponType weaponType)
 
 void CPlayerPed::ApplyCommandTask(char* a2, int a4, int a5, int a6, CVector* a7, char a8, float a9, int a10, int a11, char a12)
 {
-	uint32_t dwPed = (uint32_t)m_pPed;
+	uintptr_t dwPed = (uintptr_t)m_pPed;
 	if (!dwPed) return;
+#if !VER_x32
+	return; // TODO 64-bit offsets
+#endif
 	// 00958484 - g_ikChainManager
 	// 00463188 addr
 	((int(*)(uintptr_t a1, char* a2, uint32_t a3, int a4, int a5, int a6, CVector* a7, char a8, float a9, int a10, int a11, char a12))(g_libGTASA + 0x004D36E2 + 1))
