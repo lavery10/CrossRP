@@ -174,7 +174,7 @@ void CPlayerPed::ApplyCrouch()
 		{
 			if (m_pPed->pPedIntelligence)
 			{
-				((void (*)(CPedIntelligence*, uint16_t))(g_libGTASA + 0x004C07B0 + 1))(m_pPed->pPedIntelligence, 0);
+				((void (*)(CPedIntelligence*, uint16_t))(g_libGTASA + (VER_x32 ? 0x004C07B0 + 1 : 0x5BCE70)))(m_pPed->pPedIntelligence, 0);
 			}
 		}
 	}
@@ -194,7 +194,7 @@ void CPlayerPed::ResetCrouch()
 	m_pPed->bIsDucking = 0;
 	if (m_pPed->pPedIntelligence)
 	{
-		((int (*)(CPedIntelligence *))(g_libGTASA + 0x004C08A8 + 1))(m_pPed->pPedIntelligence);
+		((int (*)(CPedIntelligence *))(g_libGTASA + (VER_x32 ? 0x004C08A8 + 1 : 0x5BCFF8)))(m_pPed->pPedIntelligence);
 	}
 	//bKeepTasksAfterCleanUp
 }
@@ -447,12 +447,12 @@ void CPlayerPed::GiveWeapon(int iWeaponID, int iAmmo)
 
 void CPlayerPed::GiveWeapon(eWeaponType weaponType, uint32_t ammoQuantity, bool GenerateOldWeaponPickup)
 {
-	((int(*)(CPedGta*, eWeaponType, uint32_t, bool))(g_libGTASA + 0x0049F588 + 1))(m_pPed, weaponType, ammoQuantity, GenerateOldWeaponPickup);
+	((int(*)(CPedGta*, eWeaponType, uint32_t, bool))(g_libGTASA + (VER_x32 ? 0x0049F588 + 1 : 0x59525C)))(m_pPed, weaponType, ammoQuantity, GenerateOldWeaponPickup);
 }
 
 void CPlayerPed::SetCurrentWeapon(eWeaponType weaponType)
 {
-	((int(*)(uintptr_t, eWeaponType))(g_libGTASA + 0x004A521C + 1))((uintptr_t)m_pPed, weaponType);
+	((int(*)(uintptr_t, eWeaponType))(g_libGTASA + (VER_x32 ? 0x004A521C + 1 : 0x59B86C)))((uintptr_t)m_pPed, weaponType);
 }
 //
 //void CPlayerPed::SetPlayerAimState()
@@ -486,7 +486,7 @@ void CPlayerPed::ApplyCommandTask(char* a2, int a4, int a5, int a6, CVector* a7,
 #endif
 	// 00958484 - g_ikChainManager
 	// 00463188 addr
-	((int(*)(uintptr_t a1, char* a2, uint32_t a3, int a4, int a5, int a6, CVector* a7, char a8, float a9, int a10, int a11, char a12))(g_libGTASA + 0x004D36E2 + 1))
+	((int(*)(uintptr_t a1, char* a2, uint32_t a3, int a4, int a5, int a6, CVector* a7, char a8, float a9, int a10, int a11, char a12))(g_libGTASA + (VER_x32 ? 0x004D36E2 + 1 : 0x5D3884)))
 		(g_libGTASA + 0x009F9D4C, a2, dwPed, a4, a5, a6, a7, a8, a9, a10, a11, a12);
 
 }
@@ -508,7 +508,7 @@ void CPlayerPed::ClearPlayerAimState()
 	CWorld::PlayerInFocus = m_bytePlayerNumber;
 
 	*(uint32_t *)(ped + 1432) = 0;	// unk
-	((uint32_t(*)(uintptr_t, int, int, int))(g_libGTASA + 0x004C58E4 + 1))(ped, 0, 0, 0);	// CPlayerPed::ClearWeaponTarget
+	((uint32_t(*)(uintptr_t, int, int, int))(g_libGTASA + (VER_x32 ? 0x004C58E4 + 1 : 0x5C3228)))(ped, 0, 0, 0);	// CPlayerPed::ClearWeaponTarget
 	*(uint8_t *)(*(uint32_t *)(ped + 1088) + 52) = *(uint8_t *)(*(uint32_t *)(ped + 1088) + 52) & 0xF7 | 8 * (0 & 1);	// magic...
 
 	CWorld::PlayerInFocus = old;
@@ -566,7 +566,7 @@ void CPlayerPed::RemoveFromVehicleAndPutAt(float fX, float fY, float fZ)
 // 0.3.7
 void CPlayerPed::SetInitialState()
 {
-	((void (*)(CPedGta*, bool bReplay))(g_libGTASA + 0x004C37B4 + 1))(m_pPed, false);
+	((void (*)(CPedGta*, bool bReplay))(g_libGTASA + (VER_x32 ? 0x004C37B4 + 1 : 0x5C0D50)))(m_pPed, false);
 }
 
 // 0.3.7
@@ -852,14 +852,14 @@ void CPlayerPed::DestroyFollowPedTask()
 
 int Weapon_FireSniper(CWeaponGta* pWeaponSlot, CPedGta* pPed)
 {
-	return ((int (*)(CWeaponGta*, CPedGta*))(g_libGTASA + 0x005DD740 + 1))(pWeaponSlot, pPed);
+	return ((int (*)(CWeaponGta*, CPedGta*))(g_libGTASA + (VER_x32 ? 0x005DD740 + 1 : 0x702B20)))(pWeaponSlot, pPed);
 }
 
 void CPlayerPed::ClearAllWeapons()
 {
     Log("ClearAllWeapons %x", m_pPed);
 
-    ((void (*)(uintptr_t))(g_libGTASA + 0x0049F836 + 1))((uintptr_t)m_pPed);
+    ((void (*)(uintptr_t))(g_libGTASA + (VER_x32 ? 0x0049F836 + 1 : 0x595604)))((uintptr_t)m_pPed);
    // CHook::CallFunction<void>(g_libGTASA + 0x0049F836, m_pPed);
 }
 
@@ -903,12 +903,12 @@ void CPlayerPed::GetWeaponInfoForFire(int bLeft, CVector* vecBone, CVector* vecO
 		}
 
 		// CPed::GetBonePosition
-		((void (*)(CPedGta*, CVector*, int, bool))(g_libGTASA + 0x004A4B0C + 1))(m_pPed, vecBone, bone_id, false);
+		((void (*)(CPedGta*, CVector*, int, bool))(g_libGTASA + (VER_x32 ? 0x004A4B0C + 1 : 0x59AEE4)))(m_pPed, vecBone, bone_id, false);
 
 		vecBone->z += pFireOffset->z + 0.15f;
 
 		// CPed::GetTransformedBonePosition
-		((void (*)(CPedGta*, CVector*, int, bool))(g_libGTASA + 0x004A24A8 + 1))(m_pPed, vecOut, bone_id, false);
+		((void (*)(CPedGta*, CVector*, int, bool))(g_libGTASA + (VER_x32 ? 0x004A24A8 + 1 : 0x598670)))(m_pPed, vecOut, bone_id, false);
 	}
 }
 
@@ -1089,7 +1089,7 @@ RwMatrix* RwMatrixMultiplyByVector(CVector* out, RwMatrix* a2, CVector* in)
 
 void RwMatrixRotate(RwMatrix* pMat, CVector* axis, float angle)
 {
-	((int(*)(RwMatrix*, CVector*, float, int))(g_libGTASA + 0x001E38F4 + 1))(pMat, axis, angle, 1);
+	((int(*)(RwMatrix*, CVector*, float, int))(g_libGTASA + (VER_x32 ? 0x001E38F4 + 1 : 0x27E710)))(pMat, axis, angle, 1);
 }
 
 void CPlayerPed::ProcessAttach()
@@ -1100,7 +1100,7 @@ void CPlayerPed::ProcessAttach()
 		return;
 	}
 
-	((int(*)(CPedGta*))(g_libGTASA + 0x003EC046 + 1))(m_pPed); // UpdateRPHAnim
+	((int(*)(CPedGta*))(g_libGTASA + (VER_x32 ? 0x003EC046 + 1 : 0x4CBB00)))(m_pPed); // UpdateRPHAnim
 
 	if (IsAdded())
 	{
@@ -1112,12 +1112,12 @@ void CPlayerPed::ProcessAttach()
 		CObject* pObject = m_aAttachedObjects[i].pObject;
 		if (IsAdded())
 		{
-			RpHAnimHierarchy* hierarchy = ((RpHAnimHierarchy * (*)(uintptr_t*))(g_libGTASA + 0x005D1070 + 1))((uintptr_t*)m_pPed->m_pRwObject); // GetAnimHierarchyFromSkinClump
+			RpHAnimHierarchy* hierarchy = ((RpHAnimHierarchy * (*)(uintptr_t*))(g_libGTASA + (VER_x32 ? 0x005D1070 + 1 : 0x6F54CC)))((uintptr_t*)m_pPed->m_pRwObject); // GetAnimHierarchyFromSkinClump
 			int iID;
 			uint32_t bone = m_aAttachedObjects[i].dwBone;
 			if (hierarchy)
 			{
-				iID = ((int(*)(RpHAnimHierarchy*, int))(g_libGTASA + 0x001C2C10 + 1))(hierarchy, bone); // RpHAnimIDGetIndex
+				iID = ((int(*)(RpHAnimHierarchy*, int))(g_libGTASA + (VER_x32 ? 0x001C2C10 + 1 : 0x255BE8)))(hierarchy, bone); // RpHAnimIDGetIndex
 			}
 			else
 			{
@@ -1181,12 +1181,12 @@ void CPlayerPed::ProcessAttach()
 
 void CPlayerPed::ProcessHeadMatrix()
 {
-	RpHAnimHierarchy* hierarchy = ((RpHAnimHierarchy * (*)(uintptr_t*))(g_libGTASA + 0x005D1070 + 1))((uintptr_t*)m_pPed->m_pRwObject); // GetAnimHierarchyFromSkinClump
+	RpHAnimHierarchy* hierarchy = ((RpHAnimHierarchy * (*)(uintptr_t*))(g_libGTASA + (VER_x32 ? 0x005D1070 + 1 : 0x6F54CC)))((uintptr_t*)m_pPed->m_pRwObject); // GetAnimHierarchyFromSkinClump
 	int iID;
 	uint32_t bone = 4;
 	if (hierarchy)
 	{
-		iID = ((int(*)(RpHAnimHierarchy*, int))(g_libGTASA + 0x001C2C10 + 1))(hierarchy, bone); // RpHAnimIDGetIndex
+		iID = ((int(*)(RpHAnimHierarchy*, int))(g_libGTASA + (VER_x32 ? 0x001C2C10 + 1 : 0x255BE8)))(hierarchy, bone); // RpHAnimIDGetIndex
 	}
 	else
 	{
@@ -1242,7 +1242,7 @@ bool CPlayerPed::IsPlayingAnim(int idx)
 	}
 	const char* pNameAnim = strchr(pAnim, ':') + 1;
 
-	uintptr_t blendAssoc = ((uintptr_t(*)(RpClump* clump, const char* szName))(g_libGTASA + 0x00390A24 + 1))
+	uintptr_t blendAssoc = ((uintptr_t(*)(RpClump* clump, const char* szName))(g_libGTASA + (VER_x32 ? 0x00390A24 + 1 : 0x46AAF4)))
 		(m_pPed->m_pRpClump, pNameAnim);	// RpAnimBlendClumpGetAssociation
 
 	if (blendAssoc)
@@ -1417,7 +1417,7 @@ void CPlayerPed::SetMoveAnim(int iAnimGroup)
 	if (!IsBlendAssocGroupLoaded(iAnimGroup))
 	{
 		Log("Animgrp %d not loaded", iAnimGroup);
-		uintptr_t pAnimBlock = ((uintptr_t(*)(const char*))(g_libGTASA + 0x0038DEA4 + 1))(strBlockName);
+		uintptr_t pAnimBlock = ((uintptr_t(*)(const char*))(g_libGTASA + (VER_x32 ? 0x0038DEA4 + 1 : 0x4668F0)))(strBlockName);
 		if (!pAnimBlock)
 		{
 			return;
@@ -1456,7 +1456,7 @@ void CPlayerPed::SetMoveAnim(int iAnimGroup)
 //	uintptr_t ped = (uintptr_t)m_pPed;
 //	*(int*)(ped + 1244) = iAnimGroup;
 
-	((void(*)(CPedGta* thiz))(g_libGTASA + 0x004C668C + 1))(m_pPed); // ReApplyMoveAnims
+	((void(*)(CPedGta* thiz))(g_libGTASA + (VER_x32 ? 0x004C668C + 1 : 0x5C40EC)))(m_pPed); // ReApplyMoveAnims
 }
 
 
@@ -1571,7 +1571,7 @@ void CPlayerPed::GetBonePosition(int iBoneID, CVector* vecOut)
 {
 	if(!m_pPed) return;
 
-	(( void (*)(CPedGta*, CVector*, int, int))(g_libGTASA + 0x004A4B0C + 1))(m_pPed, vecOut, iBoneID, 0);
+	(( void (*)(CPedGta*, CVector*, int, int))(g_libGTASA + (VER_x32 ? 0x004A4B0C + 1 : 0x59AEE4)))(m_pPed, vecOut, iBoneID, 0);
 }
 
 CEntityGta* CPlayerPed::GetEntityUnderPlayer()
@@ -1605,7 +1605,7 @@ void CPlayerPed::ClumpUpdateAnimations(float step, int flag)
 		auto pRpClump = m_pEntity->m_pRpClump;
 		if (pRpClump)
 		{
-			((void (*)(RpClump*, float, int))(g_libGTASA + 0x0038BF50 + 1))(pRpClump, step, flag);
+			((void (*)(RpClump*, float, int))(g_libGTASA + (VER_x32 ? 0x0038BF50 + 1 : 0x464624)))(pRpClump, step, flag);
 		}
 	}
 }

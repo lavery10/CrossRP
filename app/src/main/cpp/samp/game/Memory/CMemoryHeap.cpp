@@ -339,7 +339,7 @@ uint32_t CMemoryHeap::GetSizeOfHoles() {
 
 // 0x72E8E0
 void CMemoryHeap::IntegrityCheck() {
-    CHook::CallFunction<void>(g_libGTASA + 0x005D2716 + 1, this);
+    CHook::CallFunction<void>(g_libGTASA + (VER_x32 ? 0x005D2716 + 1 : 0x6F7030), this);
 }
 
 void* CMemoryHeap::MoveHeapBlock(HeapFreeBlockDesc* free, HeapBlockDesc* used) {

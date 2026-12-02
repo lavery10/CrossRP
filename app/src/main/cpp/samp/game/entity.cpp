@@ -80,7 +80,7 @@ void CEntity::UpdateRwMatrixAndFrame()
 				m_pEntity->m_transform.UpdateRwMatrix(pMatrix);
 
 
-			((void (*) (CEntityGta*))(g_libGTASA + 0x003EC038 + 1))(m_pEntity);
+			((void (*) (CEntityGta*))(g_libGTASA + (VER_x32 ? 0x003EC038 + 1 : 0x4CBAEC)))(m_pEntity);
 		}
 	}
 }
@@ -137,14 +137,14 @@ void CEntity::Render()
 	if(iModel >= 400 && iModel <= 611 && pRpClump)
 	{
 		// CVisibilityPlugins::SetupVehicleVariables
-		((void (*)(RpClump*))(g_libGTASA + 0x005D4B90 + 1))(pRpClump);
+		((void (*)(RpClump*))(g_libGTASA + (VER_x32 ? 0x005D4B90 + 1 : 0x6F9DB0)))(pRpClump);
 	}
 
 	// CEntity::PreRender
 	(( void (*)(CEntityGta*))(*(void**)(m_pEntity->vtable+0x48)))(m_pEntity);
 
 	// CRenderer::RenderOneNonRoad
-	(( void (*)(CEntityGta*))(g_libGTASA + 0x0041030C + 1))(m_pEntity);
+	(( void (*)(CEntityGta*))(g_libGTASA + (VER_x32 ? 0x0041030C + 1 : 0x4F56E0)))(m_pEntity);
 }
 
 void CEntity::Remove()

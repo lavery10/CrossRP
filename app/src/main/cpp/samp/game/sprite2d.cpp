@@ -12,5 +12,5 @@ void CSprite2d::Draw(float x, float y, float width, float height, CRGBA& color)
 
 CSprite2d::~CSprite2d()
 {
-	((int (*)(CSprite2d*))(g_libGTASA + 0x005C8856 + 1))(this);
+	((int (*)(CSprite2d*))(g_libGTASA + (VER_x32 ? 0x005C8856 + 1 : 0x6ECC8C)))(this);
 }

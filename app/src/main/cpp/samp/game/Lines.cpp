@@ -24,7 +24,7 @@ void CLines::RenderLineNoClipping(float startX, float startY, float startZ, floa
 void CLines::RenderLineWithClipping(float startX, float startY, float startZ, float endX, float endY, float endZ, uint32_t startColor, uint32_t endColor) {
    // return plugin::Call<0x6FF4F0, float, float, float, float, float, float, uint32, uint32>(startX, startY, startZ, endX, endY, endZ, startColor, endColor);
 
-    return ((void(__cdecl *)(float, float, float, float, float, float, uint32_t, uint32_t))(g_libGTASA + 0x005ADBD8 + 1))(startX, startY, startZ, endX, endY, endZ, startColor, endColor);
+    return ((void(__cdecl *)(float, float, float, float, float, float, uint32_t, uint32_t))(g_libGTASA + (VER_x32 ? 0x005ADBD8 + 1 : 0x6D2A84)))(startX, startY, startZ, endX, endY, endZ, startColor, endColor);
 
 //    const CVector start = { startX, startY, startZ };
 //    const CVector end   = { endX,   endY,   endZ };

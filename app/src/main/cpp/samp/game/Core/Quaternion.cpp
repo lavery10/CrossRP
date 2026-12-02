@@ -237,7 +237,7 @@ void CQuaternion::Slerp(const CQuaternion& quatStart, const CQuaternion& quatEnd
 //		this->z = (float)((float)(v11 * fOOSinTheta) * quatStart->z) + (float)((float)(v12 * fOOSinTheta) * quatEnd->z);
 //		this->w = (float)((float)(v11 * fOOSinTheta) * quatStart->w) + (float)((float)(v12 * fOOSinTheta) * quatEnd->w);
 //	}
-	((void(__thiscall*)(CQuaternion*, const CQuaternion&, const CQuaternion&, float, float, float))(g_libGTASA + 0x00450634 + 1))(this, quatStart, quatEnd, fTheta, fOOSinTheta, fInterpValue);
+	((void(__thiscall*)(CQuaternion*, const CQuaternion&, const CQuaternion&, float, float, float))(g_libGTASA + (VER_x32 ? 0x00450634 + 1 : 0x538C44)))(this, quatStart, quatEnd, fTheta, fOOSinTheta, fInterpValue);
 }
 
 #define SLERP_DELTA 0.1

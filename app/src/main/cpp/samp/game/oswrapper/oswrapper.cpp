@@ -11,5 +11,5 @@ uint64_t GetOSWPerformanceTime()
 }
 
 double OS_TimeAccurate() {
-    CHook::CallFunction<double>(g_libGTASA + 0x0026A4E8 + 1);
+    CHook::CallFunction<double>(g_libGTASA + (VER_x32 ? 0x0026A4E8 + 1 : 0x31FA84));
 }

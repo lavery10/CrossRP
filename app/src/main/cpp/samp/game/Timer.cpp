@@ -112,7 +112,7 @@ void CTimer::EndUserPause()
 // 0x561A40
 uint32_t CTimer::GetCyclesPerMillisecond()
 {
-    return CHook::CallFunction<uint32_t>(g_libGTASA + 0x0042100C + 1);
+    return CHook::CallFunction<uint32_t>(g_libGTASA + (VER_x32 ? 0x0042100C + 1 : 0x504858));
 }
 
 // cycles per ms * 20
@@ -124,7 +124,7 @@ uint32_t CTimer::GetCyclesPerFrame()
 
 uint64_t CTimer::GetCurrentTimeInCycles()
 {
-    return CHook::CallFunction<uint64_t>(g_libGTASA + 0x00421040 + 1);
+    return CHook::CallFunction<uint64_t>(g_libGTASA + (VER_x32 ? 0x00421040 + 1 : 0x504888));
 }
 
 // 0x561AD0

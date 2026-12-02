@@ -225,7 +225,7 @@ void Render2dStuff()
 
     if(CHUD::bIsShow)
         if(!CKeyBoard::m_bEnable && pNetGame)
-            ( ( void(*)(bool) )(g_libGTASA + 0x002B0BD8 + 1) )(false); // render widgets
+            ( ( void(*)(bool) )(g_libGTASA + (VER_x32 ? 0x002B0BD8 + 1 : 0x36FB00)) )(false); // render widgets
 #else
     if(true) // TODO CPause::bShow for 64-bit
         if(CHUD::bIsShow)
@@ -370,7 +370,7 @@ int CRadar__SetCoordBlip_hook(int r0, float X, float Y, float Z, int r4, int r5,
 {
     if (pNetGame && !strncmp(name, "CODEWAY", 7))
     {
-        float findZ = ((float (*)(float, float))(g_libGTASA + 0x0042A7C4 + 1))(X, Y);
+        float findZ = ((float (*)(float, float))(g_libGTASA + (VER_x32 ? 0x0042A7C4 + 1 : 0x50F3A0)))(X, Y);
         findZ += 1.5f;
         CVector pos = { X, Y, findZ - 1.5f };
 
@@ -475,14 +475,14 @@ int cHandlingDataMgr__FindExactWord_hook(uintptr_t *thiz, char* line, char* name
 void cHandlingDataMgr__ConvertDataToGameUnits(uintptr_t *thiz, tHandlingData* handling)
 {
 
-    int32_t iHandling = ((int(*)(uintptr_t*, const char*))(g_libGTASA + 0x00570D28 + 1))(thiz, &szLastBufferedName[0]);
+    int32_t iHandling = ((int(*)(uintptr_t*, const char*))(g_libGTASA + (VER_x32 ? 0x00570D28 + 1 : 0x693378)))(thiz, &szLastBufferedName[0]);
 
     if(!CHandlingDefault::bIsSlotUsed[iHandling])
     {
         CHandlingDefault::FillDefaultHandling((uint16_t)iHandling, handling);
     }
 
-    (( void (*)(uintptr_t*, tHandlingData* handling))(g_libGTASA + 0x00570DC8 + 1))(thiz, handling);
+    (( void (*)(uintptr_t*, tHandlingData* handling))(g_libGTASA + (VER_x32 ? 0x00570DC8 + 1 : 0x69343C)))(thiz, handling);
 }
 
 void(*CStreaming__Init2)();
@@ -699,7 +699,7 @@ void CPools_Initialise_hook(void)
 void (*CPlaceable_InitMatrixArray)();
 void CPlaceable_InitMatrixArray_hook()
 {
-    CHook::CallFunction<void>(g_libGTASA + 0x00407FD4 + 1, g_libGTASA + 0x0095A988, 10000);
+    CHook::CallFunction<void>(g_libGTASA + (VER_x32 ? 0x00407FD4 + 1 : 0x4EB3A0), g_libGTASA + 0x0095A988, 10000);
 }
 
 
@@ -1360,7 +1360,7 @@ RwFrame* CClumpModelInfo_GetFrameFromId_Post(RwFrame* pFrameResult, RpClump* pCl
         RwFrame* pNewFrameResult = nullptr;
         uint     uiNewId = id + (i / 2) * ((i & 1) ? -1 : 1);
 
-        pNewFrameResult = ((RwFrame * (*)(RpClump * pClump, int id))(g_libGTASA + 0x003856D0 + 1))(pClump, i);
+        pNewFrameResult = ((RwFrame * (*)(RpClump * pClump, int id))(g_libGTASA + (VER_x32 ? 0x003856D0 + 1 : 0x45BE40)))(pClump, i);
 
         if (pNewFrameResult)
         {
@@ -1455,7 +1455,7 @@ uintptr_t CVehicle__SetupRenderCB(uintptr_t atomic, void* data)
 {
     if (*(RpGeometry * *)(atomic + 24))
     {
-        ((RpGeometry * (*)(RpGeometry*, uintptr_t, void*))(g_libGTASA + 0x00215F30 + 1))(*(RpGeometry * *)(atomic + 24), (uintptr_t)CVehicle__SetupRenderMatCB, (void*)data); // RpGeometryForAllMaterials
+        ((RpGeometry * (*)(RpGeometry*, uintptr_t, void*))(g_libGTASA + (VER_x32 ? 0x00215F30 + 1 : 0x2BCE78)))(*(RpGeometry * *)(atomic + 24), (uintptr_t)CVehicle__SetupRenderMatCB, (void*)data); // RpGeometryForAllMaterials
     }
 
     return atomic;
@@ -1476,7 +1476,7 @@ void CVehicleModelInfo__SetEditableMaterials_hook(uintptr_t clump)
             {
 
                 // RpClump* RpClumpForAllAtomics(RpClump* clump, RpAtomicCallBack callback, void* pData);
-                ((RpClump * (*)(RpClump *, uintptr_t, void *))(g_libGTASA + 0x00213D66 + 1))(pClump, (uintptr_t)CVehicle__SetupRenderCB, (void *)pVehicle); // RpClumpForAllAtomics
+                ((RpClump * (*)(RpClump *, uintptr_t, void *))(g_libGTASA + (VER_x32 ? 0x00213D66 + 1 : 0x2BA020)))(pClump, (uintptr_t)CVehicle__SetupRenderCB, (void *)pVehicle); // RpClumpForAllAtomics
 
             }
         }
@@ -1518,7 +1518,7 @@ void CGame__Process_hook()
     uint32_t v3; // r5
 
     //FIXME
-    ((void(*)())(g_libGTASA + 0x003F8B50 + 1))(); // CPad::UpdatePads()
+    ((void(*)())(g_libGTASA + (VER_x32 ? 0x003F8B50 + 1 : 0x4DB464)))(); // CPad::UpdatePads()
     ((void(*)())(g_libGTASA + 0x002B03F8 + 1))(); // CTouchInterface::Clear()
     ((void(*)())(g_libGTASA + 0x0028C178 + 1))(); // CHID::Update()
 
@@ -1528,7 +1528,7 @@ void CGame__Process_hook()
     CurrentTimeInCycles = CTimer::GetCurrentTimeInCycles();
     v1 = CurrentTimeInCycles / CTimer::GetCyclesPerMillisecond();
 
-    ((void(*)())(g_libGTASA + 0x002D0558 + 1))(); // CStreaming::Update()
+    ((void(*)())(g_libGTASA + (VER_x32 ? 0x002D0558 + 1 : 0x392478)))(); // CStreaming::Update()
 
     v2 = CTimer::GetCurrentTimeInCycles();
     v3 = v2 / CTimer::GetCyclesPerMillisecond();
@@ -1538,11 +1538,11 @@ void CGame__Process_hook()
     if ( !CTimer::m_CodePause )
     {
         auto gMobileMenu = (uintptr_t *) (g_libGTASA + 0x006E0074);
-        ((void(*)(uintptr_t*))(g_libGTASA + 0x0029A730 + 1))(gMobileMenu); // MobileMenu::Update
+        ((void(*)(uintptr_t*))(g_libGTASA + (VER_x32 ? 0x0029A730 + 1 : 0x356A7C)))(gMobileMenu); // MobileMenu::Update
     }
 
     // ((void(*)())(g_libGTASA + 0x0042CF54 + 1))(); // CTheZones::Update()
-    ((void(*)())(g_libGTASA + 0x004D4F00 + 1))(); // CCover::Update()
+    ((void(*)())(g_libGTASA + (VER_x32 ? 0x004D4F00 + 1 : 0x5D5610)))(); // CCover::Update()
 
     auto TheCamera = (uintptr_t *) (g_libGTASA + 0x00951FA8);
 
@@ -1556,13 +1556,13 @@ void CGame__Process_hook()
 
     if ( !CTimer::m_CodePause && !CTimer::m_UserPause )
     {
-        ((void (*)()) (g_libGTASA + 0x005C8884 + 1))(); // CSprite2d::SetRecipNearClip();
+        ((void (*)()) (g_libGTASA + (VER_x32 ? 0x005C8884 + 1 : 0x6ECCE4)))(); // CSprite2d::SetRecipNearClip();
         ((void (*)()) (g_libGTASA + 0x005C89F8 + 1))(); // CSprite2d::InitPerFrame();
         ((void (*)()) (g_libGTASA + 0x005A8A74 + 1))(); // CFont::InitPerFrame()
 //		((void (*)()) (g_libGTASA + 0x002FEB2C + 1))(); // CCheat::DoCheats();
 //		((void (*)()) (g_libGTASA + 0x003E33C8 + 1))(); // CClock::Update()
 
-        ((void (*)()) (g_libGTASA + 0x005CC2E8 + 1))(); // CWeather::Update()
+        ((void (*)()) (g_libGTASA + (VER_x32 ? 0x005CC2E8 + 1 : 0x6F0BD8)))(); // CWeather::Update()
         ((void(*)())(g_libGTASA + 0x0032AED8 + 1))(); // CTheScripts::Process()
         ((void(*)())(g_libGTASA + 0x002D9818 + 1))(); // CCollision::Update()
 
@@ -1572,41 +1572,41 @@ void CGame__Process_hook()
 //		CTrain::UpdateTrains();
 //		CHeli::UpdateHelis();
         //((void(*)())(g_libGTASA + 0x003036B4 + 1))(); // CDarkel::Update()
-        ((void(*)())(g_libGTASA + 0x005BE838 + 1))(); // CSkidmarks::Update();
+        ((void(*)())(g_libGTASA + (VER_x32 ? 0x005BE838 + 1 : 0x6E2F08)))(); // CSkidmarks::Update();
         ((void(*)())(g_libGTASA + 0x005AB4C8 + 1))(); // CGlass::Update()
 //		CWanted::UpdateEachFrame();
 //		((void(*)())(g_libGTASA + 0x003F3640 + 1))(); // CCreepingFire::Update();
-        ((void(*)())(g_libGTASA + 0x0035E4AC + 1))(); // CSetPieces::Update();
+        ((void(*)())(g_libGTASA + (VER_x32 ? 0x0035E4AC + 1 : 0x42CD30)))(); // CSetPieces::Update();
 
         auto gFireManager = (uintptr_t *) (g_libGTASA + 0x00958800);
-        ((void (*)(uintptr_t *)) (g_libGTASA + 0x003F1628 + 1))(gFireManager); // CFireManager::Update
+        ((void (*)(uintptr_t *)) (g_libGTASA + (VER_x32 ? 0x003F1628 + 1 : 0x4D361C)))(gFireManager); // CFireManager::Update
 
 
-        ((void(*)(bool))(g_libGTASA + 0x004CC380 + 1))(false); // CPopulation::Update нужно (
+        ((void(*)(bool))(g_libGTASA + (VER_x32 ? 0x004CC380 + 1 : 0x5CB5E0)))(false); // CPopulation::Update нужно (
 
         ((void (*)()) (g_libGTASA + 0x005DB8E8 + 1))(); // CWeapon::UpdateWeapons()
         // ((void (*)()) (g_libGTASA + 0x0059EB48 + 1))(); // CClouds::Update()
-        ((void (*)()) (g_libGTASA + 0x005A6720 + 1))(); // CMovingThings::Update();
+        ((void (*)()) (g_libGTASA + (VER_x32 ? 0x005A6720 + 1 : 0x6CA130)))(); // CMovingThings::Update();
         ((void(*)())(g_libGTASA + 0x005CBB20 + 1))(); // CWaterCannons::Update()
         //((void (*)()) (g_libGTASA + 0x004213FC + 1))(); // CUserDisplay::Process()
-        ((void (*)()) (g_libGTASA + 0x00427744 + 1))(); // CWorld::Process()
+        ((void (*)()) (g_libGTASA + (VER_x32 ? 0x00427744 + 1 : 0x50BE40)))(); // CWorld::Process()
 
         if ( !CTimer::bSkipProcessThisFrame )
         {
             // ((void (*)()) (g_libGTASA + 0x0059CFC0 + 1))(); // CBirds::Update()
             //((void (*)()) (g_libGTASA + 0x0031D17C + 1))(); // CPickups::Update()
             CPickups::Update();
-            ((void (*)()) (g_libGTASA + 0x005C03E4 + 1))(); // CSpecialFX::Update()
+            ((void (*)()) (g_libGTASA + (VER_x32 ? 0x005C03E4 + 1 : 0x6E4A7C)))(); // CSpecialFX::Update()
         }
 //		auto g_InterestingEvents = *(uint8_t*)(g_libGTASA + 0x009EF9D8);
 //		if ( *((uint8_t *)&g_InterestingEvents + 0x12C) << 0x1F )
 //			((void (*)(uint8_t*)) (g_libGTASA + 0x004C1EC0 + 1))(&g_InterestingEvents); // CInterestingEvents::ScanForNearbyEntities
 
-        ((void (*)()) (g_libGTASA + 0x005B28D8 + 1))(); // CPostEffects::Update()
+        ((void (*)()) (g_libGTASA + (VER_x32 ? 0x005B28D8 + 1 : 0x6D6E34)))(); // CPostEffects::Update()
         ((void (*)()) (g_libGTASA + 0x0041EF78 + 1))(); // CTimeCycle::Update()
         ((void (*)()) (g_libGTASA + 0x004CA834 + 1))(); // CPopCycle::Update()
 
-        ((void (*)(uintptr_t *)) (g_libGTASA + 0x003DC7D0 + 1))(TheCamera); // CCamera::Process()
+        ((void (*)(uintptr_t *)) (g_libGTASA + (VER_x32 ? 0x003DC7D0 + 1 : 0x4BAB78)))(TheCamera); // CCamera::Process()
 
         //((void (*)()) (g_libGTASA + 0x005CF8D0 + 1))(); // CCullZones::Update()
         //((void (*)()) (g_libGTASA + 0x00307D8C + 1))(); // CGameLogic::Update() // раскоментить если нужна смерть как в сингле
@@ -1614,10 +1614,10 @@ void CGame__Process_hook()
         //((void (*)()) (g_libGTASA + 0x003006C4 + 1))(); // CConversations::Update()
         //((void (*)()) (g_libGTASA + 0x00301B68 + 1))(); // CPedToPlayerConversations::Update()
         //((void (*)()) (g_libGTASA + 0x002E388E + 1))(); // CBridge::Update()
-        ((void (*)()) (g_libGTASA + 0x005A3E40 + 1))(); // CCoronas::DoSunAndMoon()
+        ((void (*)()) (g_libGTASA + (VER_x32 ? 0x005A3E40 + 1 : 0x6C75E4)))(); // CCoronas::DoSunAndMoon()
         ((void (*)()) (g_libGTASA + 0x005A22C8 + 1))(); // CCoronas::Update()
         ((void (*)()) (g_libGTASA + 0x005BD370 + 1))(); // CShadows::UpdatePermanentShadows()
-        ((void (*)()) (g_libGTASA + 0x002CA3A4 + 1))(); // CCustomBuildingRenderer::Update()
+        ((void (*)()) (g_libGTASA + (VER_x32 ? 0x002CA3A4 + 1 : 0x38B6DC)))(); // CCustomBuildingRenderer::Update()
 
         //
 //		auto p_m_transform = (CSimpleTransform *)&TheCamera + 0x14 + 0x30;
@@ -1629,16 +1629,16 @@ void CGame__Process_hook()
 
         auto g_fx = *(uintptr_t *) (g_libGTASA + 0x00820520);
         auto temp = *(uintptr_t*)&TheCamera + 0x8D8;
-        ((void (*)(uintptr_t*, uintptr_t, float )) (g_libGTASA + 0x00363DE0 + 1))(&g_fx, temp, CTimer::ms_fTimeStep / 50.0f); // Fx_c::Update
+        ((void (*)(uintptr_t*, uintptr_t, float )) (g_libGTASA + (VER_x32 ? 0x00363DE0 + 1 : 0x433F48)))(&g_fx, temp, CTimer::ms_fTimeStep / 50.0f); // Fx_c::Update
 
         auto g_breakMan = (uintptr_t *) (g_libGTASA + 0x0099DD14);
-        ((void (*)(uintptr_t*, float )) (g_libGTASA + 0x0045267C + 1))(g_breakMan, CTimer::ms_fTimeStep); // BreakManager_c::Update
+        ((void (*)(uintptr_t*, float )) (g_libGTASA + (VER_x32 ? 0x0045267C + 1 : 0x53AFDC)))(g_breakMan, CTimer::ms_fTimeStep); // BreakManager_c::Update
 
         auto g_procObjMan = (uintptr_t *) (g_libGTASA + 0x009A1F3C);
-        ((void (*)(uintptr_t* )) (g_libGTASA + 0x004571A0 + 1))(g_procObjMan); // ProcObjectMan_c::Update
+        ((void (*)(uintptr_t* )) (g_libGTASA + (VER_x32 ? 0x004571A0 + 1 : 0x54077C)))(g_procObjMan); // ProcObjectMan_c::Update
 
         auto g_waterCreatureMan = (uintptr_t *) (g_libGTASA + 0x00A14350);
-        ((void (*)(uintptr_t*, float )) (g_libGTASA + 0x004571A0 + 1))(g_waterCreatureMan, CTimer::ms_fTimeStep / 50.0f); // WaterCreatureManager_c::Update
+        ((void (*)(uintptr_t*, float )) (g_libGTASA + (VER_x32 ? 0x004571A0 + 1 : 0x54077C)))(g_waterCreatureMan, CTimer::ms_fTimeStep / 50.0f); // WaterCreatureManager_c::Update
 
         ((void (*)()) (g_libGTASA + 0x00596540 + 1))(); // CWaterLevel::PreRenderWater()
     }
@@ -1862,19 +1862,19 @@ void CMatrix__Rotate_hook(void* thiz, float a1, float a2, float a3)
         {
             if (g_iLastProcessedWheelVehicle == 2)
             {
-                ((void(*)(void*, float))(g_libGTASA + 0x003E8BE4 + 1))(thiz, 0.0f - g_pLastProcessedVehicleMatrix->m_fWheelAlignmentX); // CMatrix::RotateY
+                ((void(*)(void*, float))(g_libGTASA + (VER_x32 ? 0x003E8BE4 + 1 : 0x4C7A14)))(thiz, 0.0f - g_pLastProcessedVehicleMatrix->m_fWheelAlignmentX); // CMatrix::RotateY
             }
             if (g_iLastProcessedWheelVehicle == 4)
             {
-                ((void(*)(void*, float))(g_libGTASA + 0x003E8BE4 + 1))(thiz, 0.0f - g_pLastProcessedVehicleMatrix->m_fWheelAlignmentY); // CMatrix::RotateY
+                ((void(*)(void*, float))(g_libGTASA + (VER_x32 ? 0x003E8BE4 + 1 : 0x4C7A14)))(thiz, 0.0f - g_pLastProcessedVehicleMatrix->m_fWheelAlignmentY); // CMatrix::RotateY
             }
             if (g_iLastProcessedWheelVehicle == 5)
             {
-                ((void(*)(void*, float))(g_libGTASA + 0x003E8BE4 + 1))(thiz, g_pLastProcessedVehicleMatrix->m_fWheelAlignmentX); // CMatrix::RotateY
+                ((void(*)(void*, float))(g_libGTASA + (VER_x32 ? 0x003E8BE4 + 1 : 0x4C7A14)))(thiz, g_pLastProcessedVehicleMatrix->m_fWheelAlignmentX); // CMatrix::RotateY
             }
             if (g_iLastProcessedWheelVehicle == 7)
             {
-                ((void(*)(void*, float))(g_libGTASA + 0x003E8BE4 + 1))(thiz, g_pLastProcessedVehicleMatrix->m_fWheelAlignmentY); // CMatrix::RotateY
+                ((void(*)(void*, float))(g_libGTASA + (VER_x32 ? 0x003E8BE4 + 1 : 0x4C7A14)))(thiz, g_pLastProcessedVehicleMatrix->m_fWheelAlignmentY); // CMatrix::RotateY
             }
         }
     }
@@ -2388,7 +2388,7 @@ vec2.y *= 50.0f;
 vec2.z *= 50.0f;
 CBulletInfo_AddBullet(pEntity, pWeapon, vec1, vec2);
 // CBulletInfo::Update
-(( void (*)())(g_libGTASA+0x005D7094+1))();
+(( void (*)())(g_libGTASA + (VER_x32 ? 0x005D7094 + 1 : 0x6FC638)))();
 return 1;
 }
 

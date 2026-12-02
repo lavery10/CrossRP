@@ -217,10 +217,10 @@ CVehicle::CVehicle(int iType, float fPosX, float fPosY, float fPosZ, float fRota
 #if VER_x32
 
 //	Log("VEHICLE_SUBTYPE_CAR");
-    RwFrame* pWheelLF = ((RwFrame * (*)(RpClump*, const char*))(g_libGTASA + 0x003856F4 + 1))(m_pVehicle->m_pRpClump, "wheel_lf_dummy"); // GetFrameFromname
+    RwFrame* pWheelLF = ((RwFrame * (*)(RpClump*, const char*))(g_libGTASA + (VER_x32 ? 0x003856F4 + 1 : 0x45BE78)))(m_pVehicle->m_pRpClump, "wheel_lf_dummy"); // GetFrameFromname
     RwFrame* pWheelRF = ((RwFrame * (*)(RpClump*, const char*))(g_libGTASA + 0x003856F4 + 1))(m_pVehicle->m_pRpClump, "wheel_rf_dummy"); // GetFrameFromname
     RwFrame* pWheelRB = ((RwFrame * (*)(RpClump*, const char*))(g_libGTASA + 0x003856F4 + 1))(m_pVehicle->m_pRpClump, "wheel_rb_dummy"); // GetFrameFromname
-    RwFrame* pWheelLB = ((RwFrame * (*)(RpClump*, const char*))(g_libGTASA + 0x003856F4 + 1))(m_pVehicle->m_pRpClump, "wheel_lb_dummy"); // GetFrameFromname
+    RwFrame* pWheelLB = ((RwFrame * (*)(RpClump*, const char*))(g_libGTASA + (VER_x32 ? 0x003856F4 + 1 : 0x45BE78)))(m_pVehicle->m_pRpClump, "wheel_lb_dummy"); // GetFrameFromname
 #else
     RwFrame* pWheelLF = ((RwFrame * (*)(RpClump*, const char*))(g_libGTASA + 0x0045BE78))(m_pVehicle->m_pRpClump, "wheel_lf_dummy"); // GetFrameFromname
     RwFrame* pWheelRF = ((RwFrame * (*)(RpClump*, const char*))(g_libGTASA + 0x0045BE78))(m_pVehicle->m_pRpClump, "wheel_rf_dummy"); // GetFrameFromname
@@ -669,7 +669,7 @@ void CVehicle::RemoveEveryoneFromVehicle()
         iPlayerID = GamePool_Ped_GetIndex(m_pVehicle->pDriver);
         ScriptCommand(&remove_actor_from_car_and_put_at, iPlayerID, fPosX, fPosY, fPosZ + 2.0f);
         /*CPedGta* pPed = m_pVehicle->pDriver;
-        CHook::CallFunction<void>(g_libGTASA + 0x4C0AB4 + 1, pPed->pPedIntelligence, 1);
+        CHook::CallFunction<void>(g_libGTASA + (VER_x32 ? 0x4C0AB4 + 1 : 0x5BD2D0), pPed->pPedIntelligence, 1);
     RemoveDriver(true);
     pPed->m_matrix->to = CVector{ fPosX, fPosY, fPosZ };*/
     }
@@ -681,7 +681,7 @@ void CVehicle::RemoveEveryoneFromVehicle()
 
         iPlayerID = GamePool_Ped_GetIndex(pPassenger);
         ScriptCommand(&remove_actor_from_car_and_put_at, iPlayerID, fPosX, fPosY, fPosZ + 2.0f);
-        /*CHook::CallFunction<void>(g_libGTASA + 0x4C0AB4 + 1, pPassenger->pPedIntelligence, 1);
+        /*CHook::CallFunction<void>(g_libGTASA + (VER_x32 ? 0x4C0AB4 + 1 : 0x5BD2D0), pPassenger->pPedIntelligence, 1);
         RemoveDriver(true);
         pPassenger->m_matrix->to = CVector{ fPosX, fPosY, fPosZ };*/
 
@@ -1104,11 +1104,11 @@ void CVehicle::ResetVehicleHandling()
 
     CHandlingDefault::GetDefaultHandling(*(uint16_t*)(pModelInfoStart + 98), m_pCustomHandling);
 
-    ((void (*)(int, tHandlingData*))(g_libGTASA + 0x00570DC8 + 1))(0, m_pCustomHandling);
+    ((void (*)(int, tHandlingData*))(g_libGTASA + (VER_x32 ? 0x00570DC8 + 1 : 0x69343C)))(0, m_pCustomHandling);
 
     m_pVehicle->pHandling = m_pCustomHandling;
 
-    ((void (*)(CVehicleGta*))(g_libGTASA + 0x0054EC38 + 1))(m_pVehicle); // CAutomobile::SetupSuspensionLines
+    ((void (*)(CVehicleGta*))(g_libGTASA + (VER_x32 ? 0x0054EC38 + 1 : 0x66EE5C)))(m_pVehicle); // CAutomobile::SetupSuspensionLines
     CopyGlobalSuspensionLinesToPrivate();
 
     Log("Reseted to defaults");

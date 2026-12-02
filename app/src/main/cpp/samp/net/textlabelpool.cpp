@@ -133,7 +133,7 @@ void CText3DLabelsPool::DrawVehiclesInfo()
 				CVector Out;
 				memset((void*)&Out, 0, sizeof(CVector));
 				// CSprite::CalcScreenCoors
-				((void (*)(CVector*, CVector*, float*, float*, bool, bool))(g_libGTASA + 0x005C57E8 + 1))(&pos, &Out, 0, 0, 0, 0);
+				((void (*)(CVector*, CVector*, float*, float*, bool, bool))(g_libGTASA + (VER_x32 ? 0x005C57E8 + 1 : 0x6E9DF8)))(&pos, &Out, 0, 0, 0, 0);
 				if (Out.z < 1.0f)
 				{
 					return;
@@ -191,7 +191,7 @@ void CText3DLabelsPool::DrawTextLabel(TEXT_LABELS* pLabel, CVector* pPos)
 			CVector Out;
 			memset((void*)&Out, 0, sizeof(CVector));
 			// CSprite::CalcScreenCoors
-			((void (*)(CVector*, CVector*, float*, float*, bool, bool))(g_libGTASA + 0x005C57E8 + 1))(pPos, &Out, 0, 0, 0, 0);
+			((void (*)(CVector*, CVector*, float*, float*, bool, bool))(g_libGTASA + (VER_x32 ? 0x005C57E8 + 1 : 0x6E9DF8)))(pPos, &Out, 0, 0, 0, 0);
 			if (Out.z < 1.0f)
 			{
 				return;

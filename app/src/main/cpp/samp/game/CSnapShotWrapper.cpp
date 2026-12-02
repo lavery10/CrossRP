@@ -32,7 +32,7 @@ jbyteArray CSnapShotWrapper::ConvertTextureToByte(RwTexture * texture, bool isTe
     jbyte* bytes = new jbyte[dest];
     uintptr_t textureBuffer = (uintptr_t)texture->raster;
 
-    (( void (*)(uintptr_t, int))(g_libGTASA + 0x001D0958 + 1))(*(uintptr_t *)(textureBuffer + *(uintptr_t *)(g_libGTASA + 0x6B31FC) + 0x18), isTexture);
+    (( void (*)(uintptr_t, int))(g_libGTASA + (VER_x32 ? 0x001D0958 + 1 : 0x266024)))(*(uintptr_t *)(textureBuffer + *(uintptr_t *)(g_libGTASA + 0x6B31FC) + 0x18), isTexture);
 
     (( void (*)(int, int, int, int, uintptr_t, uintptr_t, jbyte*))(g_libGTASA+0x1B4C20+1))(0, 0, 512, 512, 0x1908, 0x1401, bytes);
 

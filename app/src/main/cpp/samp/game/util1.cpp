@@ -1892,34 +1892,34 @@ CPhysicalGta* CUtil::GamePool_Object_GetAt(int slot)
 
 CPedGta* CUtil::GetPoolPed(int slot)
 {
-    return (( CPedGta* (*)(int))(g_libGTASA + 0x00483DB8 + 1))(slot);
+    return (( CPedGta* (*)(int))(g_libGTASA + (VER_x32 ? 0x00483DB8 + 1 : 0x575D0C)))(slot);
 }
 
 int GamePool_Ped_GetIndex(CPedGta *pActor)
 {
-    return (( int (*)(CPedGta*))(g_libGTASA+0x00483DAA + 1))(pActor);
+    return (( int (*)(CPedGta*))(g_libGTASA + (VER_x32 ? 0x00483DAA + 1 : 0x575CFC)))(pActor);
 }
 
 CVehicleGta* GamePool_Vehicle_GetAt(int iID)
 {
-	return (( CVehicleGta* (*)(int32_t))(g_libGTASA + 0x00483D9E + 1))(iID);
+	return (( CVehicleGta* (*)(int32_t))(g_libGTASA + (VER_x32 ? 0x00483D9E + 1 : 0x575CE8)))(iID);
 }
 
 int GamePool_Vehicle_GetIndex(CVehicleGta *pVehicle)
 {
-    return (( int (*)(CVehicleGta*))(g_libGTASA+0x00483D90 + 1))(pVehicle);
+    return (( int (*)(CVehicleGta*))(g_libGTASA + (VER_x32 ? 0x00483D90 + 1 : 0x575CD8)))(pVehicle);
 }
 
 CPhysicalGta* CUtil::GetPoolObj(int slot)
 {
-	return (( CPhysicalGta* (*)(int))(g_libGTASA+0x00483DD2 + 1))(slot);
+	return (( CPhysicalGta* (*)(int))(g_libGTASA + (VER_x32 ? 0x00483DD2 + 1 : 0x575D30)))(slot);
 } 
 
 int LineOfSight(CVector* start, CVector* end, void* colpoint, uintptr_t ent,
 	char buildings, char vehicles, char peds, char objects, char dummies, bool seeThrough, bool camera, bool unk)
 {
 	return (( int (*)(CVector*, CVector*, void*, uintptr_t,
-		char, char, char, char, char, char, char, char))(g_libGTASA+0x00424B94+1))(start, end, colpoint, ent,
+		char, char, char, char, char, char, char, char))(g_libGTASA + (VER_x32 ? 0x00424B94 + 1 : 0x508C7C)))(start, end, colpoint, ent,
 		buildings, vehicles, peds, objects, dummies, seeThrough, camera, unk);
 }
 
@@ -1970,12 +1970,12 @@ uint8_t FindPlayerNumFromPedPtr(uintptr_t dwPedPtr)
 
 void DefinedState2d()
 {
-	return (( void (*)())(g_libGTASA+0x005D0CB4+1))();
+	return (( void (*)())(g_libGTASA + (VER_x32 ? 0x005D0CB4 + 1 : 0x6F4FB0)))();
 }
 
 void SetScissorRect(void* pRect)
 {
-	return ((void (*)(void*))(g_libGTASA + 0x00002B3EC4 + 1))(pRect);
+	return ((void (*)(void*))(g_libGTASA + (VER_x32 ? 0x00002B3EC4 + 1 : 0x373290)))(pRect);
 }
 
 float CUtil::DegToRad(float fDegrees)
@@ -2146,12 +2146,12 @@ struct RwRaster* GetRWRasterFromBitmap(uint8_t* pBitmap, size_t dwStride, size_t
 
 void RwMatrixOrthoNormalize(RwMatrix *matIn, RwMatrix *matOut)
 {
-    ((void (*)(RwMatrix*, RwMatrix*))(g_libGTASA+0x001E3420+1))(matIn, matOut);
+    ((void (*)(RwMatrix*, RwMatrix*))(g_libGTASA + (VER_x32 ? 0x001E3420 + 1 : 0x27E280)))(matIn, matOut);
 }
 
 void RwMatrixInvert(RwMatrix *matOut, RwMatrix *matIn)
 {
-    ((void (*)(RwMatrix*, RwMatrix*))(g_libGTASA+0x001E39A8+1))(matOut, matIn);
+    ((void (*)(RwMatrix*, RwMatrix*))(g_libGTASA + (VER_x32 ? 0x001E39A8 + 1 : 0x27E7C8)))(matOut, matIn);
 }
 
 void ProjectMatrix(CVector* vecOut, RwMatrix* mat, CVector* vecPos)
@@ -2171,7 +2171,7 @@ RwMatrix* RwMatrixRotate(RwMatrix* mat, int axis, float angle)
 	};
     //((int(*)(RwMatrix*, CVector*, float, int))(g_libGTASA + 0x001E38F4 + 1))(pMat, axis, angle, 1);
 
-	((void (*)(RwMatrix*, CVector*, float, int))(g_libGTASA + 0x001E38F4 + 1))(mat, &matt[axis], angle, 1);
+	((void (*)(RwMatrix*, CVector*, float, int))(g_libGTASA + (VER_x32 ? 0x001E38F4 + 1 : 0x27E710)))(mat, &matt[axis], angle, 1);
 }
 
 void RwMatrixScale(RwMatrix* matrix, CVector* vecScale)
@@ -2193,7 +2193,7 @@ void RwMatrixScale(RwMatrix* matrix, CVector* vecScale)
 
 void WorldAddEntity(uintptr_t pEnt)
 {
-	((void(*)(uintptr_t))(g_libGTASA + 0x00423418 + 1))(pEnt);
+	((void(*)(uintptr_t))(g_libGTASA + (VER_x32 ? 0x00423418 + 1 : 0x507518)))(pEnt);
 }
 
 RwTexture* LoadTexture(const char *texname)
@@ -2221,7 +2221,7 @@ RwTexture* LoadTexture(const char *texname)
 
 void CUtil::WorldRemoveEntity(uintptr_t pEnt)
 {
-    ((void (*)(uintptr_t))(g_libGTASA + 0x0042330C + 1)) (pEnt);
+    ((void (*)(uintptr_t))(g_libGTASA + (VER_x32 ? 0x0042330C + 1 : 0x5073A0))) (pEnt);
 }
 
 void RenderClumpOrAtomic(uintptr_t rwObject)
@@ -2236,7 +2236,7 @@ void RenderClumpOrAtomic(uintptr_t rwObject)
 		else if (*(uint8_t*)rwObject == 2)
 		{
 			// rpClumpRender
-			((void(*)(uintptr_t))(g_libGTASA + 0x0021425C + 1))(rwObject);
+			((void(*)(uintptr_t))(g_libGTASA + (VER_x32 ? 0x0021425C + 1 : 0x2BA6A4)))(rwObject);
 		}
 	}
 }

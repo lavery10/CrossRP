@@ -100,7 +100,7 @@ constexpr uintptr_t unk_1D50BA = 0x1D50BA;
 void sub_57F64(int a1, uintptr_t a2){}
 bool GetPoolPed(uintptr_t a1)
 {
-    return (bool)((int (*)(void))(g_libGTASA + 0x00483DB8  + 1))();
+    return (bool)((int (*)(void))(g_libGTASA + (VER_x32 ? 0x00483DB8 + 1 : 0x575D0C)))();
 }
 void sub_55814(uintptr_t a1, uintptr_t a2, int a3){}
 
@@ -128,7 +128,7 @@ uintptr_t* sub_5212C(uintptr_t* a1)
 
     memset(reinterpret_cast<void*>(a1 + 0x50), 0, 0x23Au);
 
-    reinterpret_cast<void(*)(uintptr_t)>(g_libGTASA + 0x004AC974 + 1)(*reinterpret_cast<uintptr_t*>(a1 + 0xC));
+    reinterpret_cast<void(*)(uintptr_t)>(g_libGTASA + (VER_x32 ? 0x004AC974 + 1 : 0x5A5770))(*reinterpret_cast<uintptr_t*>(a1 + 0xC));
     reinterpret_cast<void(*)(uintptr_t)>(g_libGTASA + 0x004AC984 + 1)(*reinterpret_cast<uintptr_t*>(a1 + 0xC));
 
     return a1;
@@ -278,7 +278,7 @@ void sub_6ED20(int a1, uintptr_t* a2, uintptr_t* a3, int a4, int a5, int a6)
 
         ((void ( *)(int, int *, int))((char *)0x1D5CF0 + 1 + g_libGTASA))(v9, (int*)&v19, 3);
 
-        if (((int (__fastcall *)(int))(g_libGTASA + 0x004D42E0 + 1))(v9) == 1)
+        if (((int (__fastcall *)(int))(g_libGTASA + (VER_x32 ? 0x004D42E0 + 1 : 0x5D48F8)))(v9) == 1)
         {
             *(int *)(g_libGTASA + Scene.m_pRwCamera + 0x84) = *(int *)(g_libGTASA + 0xA5A160);
             *(float *)(g_libGTASA + Scene.m_pRwCamera + 0x88) = *(float *)(g_libGTASA + 0xA5A160) * 100.0; //in gtasa
@@ -312,7 +312,7 @@ void sub_6ED20(int a1, uintptr_t* a2, uintptr_t* a3, int a4, int a5, int a6)
                 v13 = a6;
 
             }
-            ((void (*)(void))(g_libGTASA + 0x005D0C10 + 1))();
+            ((void (*)(void))(g_libGTASA + (VER_x32 ? 0x005D0C10 + 1 : 0x6F4EC4)))();
             v14 = (a4 & (v13 ^ 1)) == 0;
             if ((a4 & (v13 ^ 1)) == 0)
                 v14 = a5 == 0;
@@ -322,7 +322,7 @@ void sub_6ED20(int a1, uintptr_t* a2, uintptr_t* a3, int a4, int a5, int a6)
             {
                 if (dword_609F1C)
                     sub_3F614(dword_609F1C, 0);
-                ((void (*)(void))(g_libGTASA + 0x0040EDF8 + 1 ))();
+                ((void (*)(void))(g_libGTASA + (VER_x32 ? 0x0040EDF8 + 1 : 0x4F4220) ))();
                 ((void (*)(void))(g_libGTASA + 0x0040FBC4 + 1))();
                 ((void (*)(void))(g_libGTASA + 0x0040FD64 + 1))();
             }

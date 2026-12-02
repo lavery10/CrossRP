@@ -421,7 +421,7 @@ void CGame::DisplayGameText(char* szStr, int iTime, int iType)
     CFont::AsciiToGxtChar(szStr, szGameTextMessage);
 
     // CMessages::AddBigMesssage
-    (( void (*)(uint16_t*, int, int))(g_libGTASA+0x0054C62C + 1))(szGameTextMessage, iTime, iType);
+    (( void (*)(uint16_t*, int, int))(g_libGTASA + (VER_x32 ? 0x0054C62C + 1 : 0x66C150)))(szGameTextMessage, iTime, iType);
     // CHook::CallFunction<void>(OBFUSCATE("_ZN9CMessages13AddBigMessageEPtjt"),szGameTextMessage, iTime, iType);
 }
 

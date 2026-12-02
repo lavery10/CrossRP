@@ -75,5 +75,5 @@ void CCamera::InterpolateCameraLookAt(CVector *posFrom, CVector *posTo, int time
 
 void CCamera::TakeControl(uintptr_t *thiz, CEntityGta *NewTarget, eCamMode CamMode, eSwitchType CamSwitchStyle, int32_t WhoIsTakingControl)
 {
-	((void(*)(uintptr_t*, CEntityGta*, eCamMode, eSwitchType, int32_t))(g_libGTASA + 0x003E1714 + 1))(thiz, NewTarget, CamMode, CamSwitchStyle, WhoIsTakingControl);
+	((void(*)(uintptr_t*, CEntityGta*, eCamMode, eSwitchType, int32_t))(g_libGTASA + (VER_x32 ? 0x003E1714 + 1 : 0x4BF474)))(thiz, NewTarget, CamMode, CamSwitchStyle, WhoIsTakingControl);
 }

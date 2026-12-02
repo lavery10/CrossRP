@@ -5,7 +5,7 @@
 bool CUtil::IsValidGameVehicle(CVehicleGta *pVehicle)
 {
 	// IsVehiclePointerValid
-	return (((bool (*)(CVehicleGta *))(g_libGTASA+0x00585400+1))(pVehicle));
+	return (((bool (*)(CVehicleGta *))(g_libGTASA + (VER_x32 ? 0x00585400 + 1 : 0x6A92E4)))(pVehicle));
 }
 
 extern RwTexture* splashTexture;
@@ -40,7 +40,7 @@ RwTexture* CUtil::GetTexture(const char* name)
 bool CUtil::IsValidGamePed(CPedGta * pPed)
 {
 	// IsPedPointerValid(CPed *) — 0x00435614
-	return ((bool(*)(CPedGta *)) (g_libGTASA + 0x004A72C4 + 1)) (pPed);
+	return ((bool(*)(CPedGta *)) (g_libGTASA + (VER_x32 ? 0x004A72C4 + 1 : 0x59DE5C))) (pPed);
 }
 
 bool CUtil::IsGameEntityArePlaceable(CEntityGta *pEntity)
@@ -285,7 +285,7 @@ void cp1251_to_utf8(char* out, const char* in, unsigned int len)
 
 void AND_OpenLink(const char* szLink)
 {
-	((void (*)(const char*))(g_libGTASA + 0x0026C3F8 + 1))(szLink);
+	((void (*)(const char*))(g_libGTASA + (VER_x32 ? 0x0026C3F8 + 1 : 0x322224)))(szLink);
 }
 
 char* ConvertColorToHtml(std::string format) {

@@ -193,7 +193,7 @@ void CPlayerTags::DrawChatBubble(PLAYERID playerId, CVector* vec, float fDistanc
     TagPos.z = vec->z + 0.45f + (fDistance * 0.0675f) + ((float)m_iOffset[playerId] * pGUI->ScaleY(0.35f));
 
     CVector Out;
-    ((void (*)(CVector*, CVector*, float*, float*, bool, bool))(g_libGTASA + 0x005C57E8 + 1))(&TagPos, &Out, nullptr, nullptr, false, false);
+    ((void (*)(CVector*, CVector*, float*, float*, bool, bool))(g_libGTASA + (VER_x32 ? 0x005C57E8 + 1 : 0x6E9DF8)))(&TagPos, &Out, nullptr, nullptr, false, false);
 
     if (Out.z < 1.0f) return;
 
@@ -233,7 +233,7 @@ void CPlayerTags::Draw(CVector* vec, char* szName, uint32_t dwColor,
     TagPos.z = vec->z + 0.40f + (fDist * 0.0475f);
 
     CVector Out;
-    (( void (*)(RwV3d*, RwV3d*, float*, float*, bool, bool))(g_libGTASA+0x005C57E8+1))(&TagPos, &Out, nullptr, nullptr, false, false);
+    (( void (*)(RwV3d*, RwV3d*, float*, float*, bool, bool))(g_libGTASA + (VER_x32 ? 0x005C57E8 + 1 : 0x6E9DF8)))(&TagPos, &Out, nullptr, nullptr, false, false);
     if(Out.z < 1.0f) return;
 
     // ========== НИК и извлечение ID ==========

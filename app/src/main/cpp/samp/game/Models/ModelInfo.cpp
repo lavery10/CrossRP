@@ -14,6 +14,7 @@ CStore<CVehicleModelInfo, CModelInfo::NUM_VEHICLE_MODEL_INFOS> CModelInfo::ms_ve
 
 void CModelInfo::InjectHooks()
 {
+    if (!VER_x32) return; // 32-bit store/model hooks are not ported to arm64
     CHook::Write(g_libGTASA + 0x00676A34, &CModelInfo::ms_atomicModelInfoStore);
     CHook::Write(g_libGTASA + 0x006773CC, &CModelInfo::ms_pedModelInfoStore);
     CHook::Write(g_libGTASA + 0x00678C8C, &CModelInfo::ms_vehicleModelInfoStore);
@@ -29,7 +30,7 @@ CVehicleModelInfo* CModelInfo::AddVehicleModel(int index)
 {
     auto& pInfo = CModelInfo::ms_vehicleModelInfoStore.AddItem();
 
-    ((void(*)(CVehicleModelInfo*))(g_libGTASA + 0x00386E98 + 1))(&pInfo); // CVehicleModelInfo::CVehicleModelInfo
+    ((void(*)(CVehicleModelInfo*))(g_libGTASA + (VER_x32 ? 0x00386E98 + 1 : 0x45DF50)))(&pInfo); // CVehicleModelInfo::CVehicleModelInfo
 
     pInfo.vtable = g_libGTASA + 0x006676A8;
 
@@ -43,7 +44,7 @@ CPedModelInfo* CModelInfo::AddPedModel(int index)
 {
     auto& pInfo = CModelInfo::ms_pedModelInfoStore.AddItem();
 
-    ((void(*)(CPedModelInfo*))(g_libGTASA + 0x00384FD8 + 1))(&pInfo); // CBaseModelInfo::CBaseModelInfo();
+    ((void(*)(CPedModelInfo*))(g_libGTASA + (VER_x32 ? 0x00384FD8 + 1 : 0x45B3BC)))(&pInfo); // CBaseModelInfo::CBaseModelInfo();
 
     pInfo.vtable = g_libGTASA + 0x00667658;
 
@@ -57,7 +58,7 @@ CAtomicModelInfo* CModelInfo::AddAtomicModel(int index)
 {
     auto& pInfo = ms_atomicModelInfoStore.AddItem();
 
-    ((void(*)(CAtomicModelInfo*))(g_libGTASA + 0x00384FD8 + 1))(&pInfo);
+    ((void(*)(CAtomicModelInfo*))(g_libGTASA + (VER_x32 ? 0x00384FD8 + 1 : 0x45B3BC)))(&pInfo);
 
     pInfo.vtable = g_libGTASA + 0x00667444;
 

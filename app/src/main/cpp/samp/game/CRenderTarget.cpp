@@ -117,20 +117,20 @@ void CRenderTarget::PreProcessCamera(RwInt32 sizeX, RwInt32 sizeY)
     if(!pRaster)
         Log("CRenderTarget raster not created!");
     // RwTextureCreate
-    CRenderTarget::m_pResultTexture = ((struct RwTexture*(*)(struct RwRaster*))(g_libGTASA + 0x001DB7BC + 1))(pRaster);
+    CRenderTarget::m_pResultTexture = ((struct RwTexture*(*)(struct RwRaster*))(g_libGTASA + (VER_x32 ? 0x001DB7BC + 1 : 0x273F74)))(pRaster);
     if(!CRenderTarget::m_pResultTexture)
         Log("CRenderTarget Texture not Created!");
     *(RwRaster**)((uintptr_t)CRenderTarget::m_pCamera + (VER_x32 ? 0x60 : 0x80)) = pRaster;
 
     // CVisibilityPlugins::SetRenderWareCamera
-    ((void(*)(struct RwCamera*))(g_libGTASA + 0x005D6248 + 1))(CRenderTarget::m_pCamera);
+    ((void(*)(struct RwCamera*))(g_libGTASA + (VER_x32 ? 0x005D6248 + 1 : 0x6FB5BC)))(CRenderTarget::m_pCamera);
 }
 
 void CRenderTarget::ProcessCamera(RwRGBA* bgcolor, bool b2D)
 {
     // RwCameraClear
     //uint32_t dwColor = 0xFFFFFFFF;
-    ((struct RwCamera* (*)(struct RwCamera*, RwRGBA*, int))(g_libGTASA + 0x001D5CF0 + 1))(CRenderTarget::m_pCamera, bgcolor, 3);
+    ((struct RwCamera* (*)(struct RwCamera*, RwRGBA*, int))(g_libGTASA + (VER_x32 ? 0x001D5CF0 + 1 : 0x26D1E8)))(CRenderTarget::m_pCamera, bgcolor, 3);
 
     if (!RwCameraBeginUpdate(CRenderTarget::m_pCamera))
     {
@@ -171,7 +171,7 @@ void CRenderTarget::ProcessCamera(RwRGBA* bgcolor, bool b2D)
         RwRenderStateSet(rwRENDERSTATEFOGENABLE, (void*)false);
 
         // DefinedState
-        ((void(*) (void))(g_libGTASA + 0x005D0C10 + 1))();
+        ((void(*) (void))(g_libGTASA + (VER_x32 ? 0x005D0C10 + 1 : 0x6F4EC4)))();
     }
 }
 
@@ -196,14 +196,14 @@ void CRenderTarget::shutDown()
     ((void(*)(struct RwCamera*, struct RwFrame*))(g_libGTASA + (VER_x32 ? 0x001DCF64 + 1 : 0x275CF0)))(CRenderTarget::m_pCamera, nullptr);
 
     // RwBool RwFrameDestroy(RwFrame* frame);
-    ((RwBool(*)(struct RwFrame*))(g_libGTASA + 0x001D83EC + 1))(CRenderTarget::m_pFrame);
+    ((RwBool(*)(struct RwFrame*))(g_libGTASA + (VER_x32 ? 0x001D83EC + 1 : 0x26FD08)))(CRenderTarget::m_pFrame);
 
     RwRasterDestroy(CRenderTarget::m_zBuffer);
     *(RwRaster**)(CRenderTarget::m_pCamera + 0x64) = nullptr;
 
     // RwBool RwCameraDestroy(RwCamera* camera);
 
-    ((RwBool(*)(struct RwCamera*))(g_libGTASA + 0x001D5EA0 + 1))(CRenderTarget::m_pCamera);
+    ((RwBool(*)(struct RwCamera*))(g_libGTASA + (VER_x32 ? 0x001D5EA0 + 1 : 0x26D3F8)))(CRenderTarget::m_pCamera);
 }
 
 void CRenderTarget::Begin(RwInt32 sizeX, RwInt32 sizeY, RwRGBA* bgColor, bool b2D)
