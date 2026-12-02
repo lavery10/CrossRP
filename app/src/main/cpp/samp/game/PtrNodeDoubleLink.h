@@ -1,3 +1,4 @@
+#include <cstddef>
 /*
     Plugin-SDK file
     Authors: GTA Community. See more here
