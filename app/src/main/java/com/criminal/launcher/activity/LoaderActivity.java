@@ -35,7 +35,7 @@ public class LoaderActivity extends AppCompatActivity {
 
     private static final String TAG = "LoaderActivity";
 
-    private static final String CACHE_URL = "http://wh27264.web2.maze-tech.ru/cache.zip";
+    private static final String CACHE_URL = "https://github.com/lavery10/Cross-RP-tex/releases/download/cache/cache.zip";
     private static final String MUSIC_URL = "http://wh27264.web2.maze-tech.ru/download.mp3";
 
     private MediaPlayer mediaPlayer;

@@ -282,8 +282,8 @@ void MainLoop() {
         if(g_connectRequested && strlen(CSettings::m_Settings.szNickName) > 3)
         {
             pNetGame = new CNetGame(
-                    "141.95.234.17",
-                    2045,
+                    "5.182.4.101",
+                    6345,
                     CSettings::m_Settings.szNickName,
                     CSettings::m_Settings.szPassword);
             bNetworkInited = true;

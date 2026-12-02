@@ -59,6 +59,12 @@ public class MonitoringFragment extends Fragment {
 		this.slist = Lists.slist;
 		serversAdapter = new ServersAdapter(getContext(), this.slist);
 		recyclerServers.setAdapter(serversAdapter);
+        new retrofit2.Retrofit.Builder().baseUrl("https://raw.githubusercontent.com/").addConverterFactory(retrofit2.converter.gson.GsonConverterFactory.create()).build().create(com.criminal.launcher.Interface.class).getServers().enqueue(new retrofit2.Callback<java.util.List<com.criminal.launcher.services.model.Servers>>() {
+            @Override public void onResponse(retrofit2.Call<java.util.List<com.criminal.launcher.services.model.Servers>> call, retrofit2.Response<java.util.List<com.criminal.launcher.services.model.Servers>> response) {
+                if (response.isSuccessful() && response.body() != null) { Lists.slist.clear(); Lists.slist.addAll(response.body()); serversAdapter.notifyDataSetChanged(); }
+            }
+            @Override public void onFailure(retrofit2.Call<java.util.List<com.criminal.launcher.services.model.Servers>> call, Throwable t) { android.util.Log.e("CrossRP", "servers.json failed", t); }
+        });
 		
         return inflate;
     }
