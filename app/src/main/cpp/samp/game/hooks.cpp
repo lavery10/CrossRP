@@ -71,7 +71,7 @@ void InitCTX(AES_ctx& ctx, const uint8_t* pKey)
     AES_init_ctx_iv(&ctx, &key[0], &iv[0]);
 }
 
-int lastOpenedFile;
+uintptr_t lastOpenedFile;
 
 extern CNetGame *pNetGame;
 extern CGUI *pGUI;
@@ -487,14 +487,14 @@ void CStreaming__Init2_hook()
     *(uint32_t*)(g_libGTASA+(VER_x32 ? 0x00685FA0:0x85EBD8)) = 536870912;
 }
 
-signed int (*OS_FileOpen)(unsigned int a1, int *a2, const char *a3, int a4);
-signed int OS_FileOpen_hook(unsigned int a1, int *a2, const char *a3, int a4)
+signed int (*OS_FileOpen)(unsigned int a1, void **a2, const char *a3, int a4);
+signed int OS_FileOpen_hook(unsigned int a1, void **a2, const char *a3, int a4)
 {
     signed int retn = OS_FileOpen(a1, a2, a3, a4);
 
     if (isEncrypted(a3))
     {
-        lastOpenedFile = *a2;
+        lastOpenedFile = (uintptr_t)*a2;
     }
 
     return retn;
