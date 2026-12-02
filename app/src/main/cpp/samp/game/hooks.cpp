@@ -457,7 +457,7 @@ void MainMenuScreen__Update_hook(uintptr_t* thiz, float deltaTime)
     InitInMenu();
 
     // StartGameScreen::OnNewGameCheck()
-    (( void (*)())(g_libGTASA + 0x002A7270 + 1))();
+    if (VER_x32) (( void (*)())(g_libGTASA + 0x002A7270 + 1))(); else CHook::CallFunction<void>("_ZN15StartGameScreen14OnNewGameCheckEv");
 
     //*(uint32_t*)(g_libGTASA + 0x009E75B8) = 8;
 
