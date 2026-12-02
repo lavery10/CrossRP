@@ -72,6 +72,7 @@ void InitCTX(AES_ctx& ctx, const uint8_t* pKey)
 }
 
 uintptr_t lastOpenedFile;
+#include "casefix.h"
 
 extern CNetGame *pNetGame;
 extern CGUI *pGUI;
@@ -155,7 +156,7 @@ stFile* NvFOpen(const char* r0, const char* r1, int r2, int r3)
 
     Log("%s", path);
 
-    FILE *f  = fopen(path, "rb");
+    FILE *f = fopen(path, "rb"); if(!f) f = OpenCI(path);
     if(f)
     {
         st->isFileExist = true;
