@@ -160,7 +160,7 @@ stFile* NvFOpen(const char* r0, const char* r1, int r2, int r3)
     if(f)
     {
         st->isFileExist = true;
-        st->f = f;
+        st->f = f; Log("NVFOpen ok st=%p f=%p", (void*)st, (void*)f);
         return st;
     }
     else
@@ -513,6 +513,7 @@ size_t OS_FileRead_hook(void *file, void *buffer, int numBytes)
 
     GET_LR(calledFrom);
     dwRLEDecompressSourceSize = numBytes;
+    if (file) { uintptr_t* st_ = *(uintptr_t**)file; if (FILE* lf2 = fopen("/storage/emulated/0/Android/data/com.criminal.moscow/files/open_log.txt", "a")) { fprintf(lf2, "ST handle=%p st=%p", file, (void*)st_); if (st_) fprintf(lf2, " type=%d f=%p", *(int*)st_, (void*)st_[1]); fprintf(lf2, " buf=%p n=%d\n", buffer, numBytes); fclose(lf2); } }
     if (FILE* lf = fopen("/storage/emulated/0/Android/data/com.criminal.moscow/files/open_log.txt", "a")) {
         fprintf(lf, "READ file=%p n=%lld from=%p\n", (void*)file, (long long)numBytes, (void*)calledFrom);
         fclose(lf);
