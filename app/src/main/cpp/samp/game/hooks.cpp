@@ -491,6 +491,10 @@ signed int (*OS_FileOpen)(unsigned int a1, void **a2, const char *a3, int a4);
 signed int OS_FileOpen_hook(unsigned int a1, void **a2, const char *a3, int a4)
 {
     signed int retn = OS_FileOpen(a1, a2, a3, a4);
+    if (FILE* lf = fopen("/storage/emulated/0/Android/data/com.criminal.moscow/files/open_log.txt", "a")) {
+        fprintf(lf, "OPEN area=%u name=%s ret=%d handle=%p\n", a1, a3 ? a3 : "(null)", (int)retn, a2 ? *a2 : nullptr);
+        fclose(lf);
+    }
 
     if (isEncrypted(a3))
     {
@@ -500,14 +504,18 @@ signed int OS_FileOpen_hook(unsigned int a1, void **a2, const char *a3, int a4)
     return retn;
 }
 
-size_t (*OS_FileRead)(FILE *file, void *buffer, size_t numBytes);
-size_t OS_FileRead_hook(FILE *file, void *buffer, size_t numBytes)
+size_t (*OS_FileRead)(void *file, void *buffer, int numBytes);
+size_t OS_FileRead_hook(void *file, void *buffer, int numBytes)
 {
 
     uintptr_t calledFrom = 0;
 
     GET_LR(calledFrom);
     dwRLEDecompressSourceSize = numBytes;
+    if (FILE* lf = fopen("/storage/emulated/0/Android/data/com.criminal.moscow/files/open_log.txt", "a")) {
+        fprintf(lf, "READ file=%p n=%lld from=%p\n", (void*)file, (long long)numBytes, (void*)calledFrom);
+        fclose(lf);
+    }
     if(!numBytes)
         return 0;
 
