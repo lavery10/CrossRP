@@ -100,4 +100,5 @@ bool CStreaming::TryLoadModel(int modelId) {
 //////////////////////////////////////
 /// Created by Cross on 12.09.2025////
 //////////////////////////////////////
-static_assert(sizeof(CStreamingInfo) == 20, "CStreamingInfo size");
+
+template<int N> struct SzCheck { char a[N ? 1 : -1]; }; SzCheck<sizeof(CStreamingInfo) == 20> _sz;
