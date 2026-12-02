@@ -1300,7 +1300,7 @@ uint64_t CWorld_ProcessPedsAfterPreRender_hook()
 #include <list>
 #include <EGL/egl.h>
 
-std::list<std::pair<unsigned int*, unsigned int>> resetEntries;
+std::list<std::pair<uintptr_t*, uintptr_t>> resetEntries;
 
 static uint32_t Color32Reverse(uint32_t x)
 {
@@ -1389,7 +1389,7 @@ char* RenderQueue__ProcessCommand_hook(uintptr_t thiz, char* a2)
     }
 }
 
-std::list<std::pair<unsigned int*, unsigned int>> resetEntriesVehicle;
+std::list<std::pair<uintptr_t*, uintptr_t>> resetEntriesVehicle;
 
 
 RpMaterial* CVehicle__SetupRenderMatCB(RpMaterial* material, void* data)
