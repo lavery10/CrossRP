@@ -2111,22 +2111,22 @@ int32_t CPed__ProcessEntityCollision_hook(CPedGta* thiz, CEntityGta* ent, void* 
 void (*CDraw__SetFOV)(float fFOV, bool isCinematic);
 void CDraw__SetFOV_hook(float fFOV, bool isCinematic)
 {
-    float tmp = (float)((float)((float)(*(float *)(g_libGTASA + 0xA26A90) + -1.3333) * 11.0) / 0.44444) + fFOV;
+    float tmp = (float)((float)((float)(*(float *)(g_libGTASA + (VER_x32 ? 0xA26A90 : 0xCC7F00)) + -1.3333) * 11.0) / 0.44444) + fFOV;
     if(tmp > 100) tmp = 100.0;
-    *(float *)(g_libGTASA + 0x006B1CB8) = tmp;
+    *(float *)(g_libGTASA + (VER_x32 ? 0x006B1CB8 : 0x88E6BC)) = tmp;
 }
 
 int (*CWeapon__GenerateDamageEvent)(CPedGta *victim, CEntityGta *creator, unsigned int weaponType, int damageFactor, ePedPieceTypes pedPiece, int direction);
 int CWeapon__GenerateDamageEvent_hook(CPedGta *victim, CEntityGta *creator, unsigned int weaponType, int damageFactor, ePedPieceTypes pedPiece, int direction)
 {
-    if (pedPiece != PED_PIECE_HEAD)
+    if (VER_x32 && pedPiece != PED_PIECE_HEAD)
     {
         // Disable ComputeDamageAnim when it's not a head!
         CHook::NOP(g_libGTASA + 0x566B30, 2);
         CHook::NOP(g_libGTASA + 0x566B88, 2);
     }
     int result = CWeapon__GenerateDamageEvent(victim, creator, weaponType, damageFactor, pedPiece, direction);
-    if (pedPiece != PED_PIECE_HEAD)
+    if (VER_x32 && pedPiece != PED_PIECE_HEAD)
     {
         // Restore bytes
         CHook::WriteMemory2(g_libGTASA + 0x566B30, (uintptr_t) "\xC1\xF5\xD8\xF9", 4);
