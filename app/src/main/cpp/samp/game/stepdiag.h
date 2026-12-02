@@ -22,3 +22,11 @@ static void loadAllHook(bool b)
     loadAllOrig(b);
     Log("STEP LoadAllRequestedModels end");
 }
+static int (*convOrig)(char*, int, int);
+static int convHook(char* buf, int id, int ch)
+{
+    Log("CONV begin id=%d ch=%d buf=%p", id, ch, buf);
+    int r = convOrig(buf, id, ch);
+    Log("CONV end id=%d", id);
+    return r;
+}

@@ -1089,6 +1089,7 @@ void InstallSpecialHooks()
     CHook::HookFunc(g_libGTASA + 0x0000000000397368, scHook, &scOrig);
     CHook::HookFunc(g_libGTASA + 0x000000000055f544, init2Hook, &init2Orig);
     CHook::HookFunc(g_libGTASA + 0x396B28, loadAllHook, &loadAllOrig);
+    CHook::HookFunc(g_libGTASA + 0x395114, convHook, &convOrig);
 
     CHook::HookFunc(OBFUSCATE("_ZN13FxEmitterBP_c6RenderEP8RwCamerajfh"), FxEmitterBP_c__Render_hook, &FxEmitterBP_c__Render);
 
