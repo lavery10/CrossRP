@@ -494,6 +494,22 @@ void CStreaming__Init2_hook()
     *(uint32_t*)(g_libGTASA+(VER_x32 ? 0x00685FA0:0x85EBD8)) = 536870912;
 }
 
+static int (*CdStreamRead_orig)(int, void*, unsigned int, unsigned int) = nullptr;
+static int CdStreamRead_hook(int ch, void* buf, unsigned int off, unsigned int cnt) {
+    uintptr_t* tbl = (uintptr_t*)(g_libGTASA + 0x8EAA40);
+    unsigned int idx = off >> 24;
+    static int n = 0;
+    if (idx >= 32 || tbl[idx] == 0) {
+        if (n++ < 20) {
+            unsigned int mask = 0;
+            for (int i = 0; i < 32; i++) if (tbl[i]) mask |= (1u << i);
+            CrashLog("CdStreamRead NULL archive idx=%u off=0x%x cnt=%u ch=%d openmask=0x%08x", idx, off & 0xFFFFFF, cnt, ch, mask);
+        }
+        return 0;
+    }
+    return CdStreamRead_orig(ch, buf, off, cnt);
+}
+
 signed int (*OS_FileOpen)(unsigned int a1, void **a2, const char *a3, int a4);
 signed int OS_FileOpen_hook(unsigned int a1, void **a2, const char *a3, int a4)
 {
@@ -1137,6 +1153,7 @@ void InstallSpecialHooks()
 
 
     CHook::HookFunc(OBFUSCATE("_Z11OS_FileOpen14OSFileDataAreaPPvPKc16OSFileAccessType"), OS_FileOpen_hook, &OS_FileOpen);
+    CHook::HookFunc(OBFUSCATE("_Z12CdStreamReadiPvjj"), CdStreamRead_hook, &CdStreamRead_orig);
 
 
 //	CHook::InlineHook(g_libGTASA, 0x00570C70, &cHandlingDataMgr__FindExactWord_hook, &cHandlingDataMgr__FindExactWord);
