@@ -1083,6 +1083,7 @@ void InstallSpecialHooks()
 
     CHook::HookFunc(OBFUSCATE("_Z32_rxOpenGLDefaultAllInOneRenderCBP10RwResEntryPvhj"), rxOpenGLDefaultAllInOneRenderCB_hook, &rxOpenGLDefaultAllInOneRenderCB);
     CHook::HookFunc(OBFUSCATE("_Z29_rxOpenGLAllInOnePipelineInitP14RxPipelineNode"), rxInitHook, &rxInitOrig);
+    CHook::HookFunc(g_libGTASA + 0x5553E4, loadPedHook, &loadPedOrig);
 
     CHook::HookFunc(OBFUSCATE("_ZN13FxEmitterBP_c6RenderEP8RwCamerajfh"), FxEmitterBP_c__Render_hook, &FxEmitterBP_c__Render);
 
