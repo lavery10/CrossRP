@@ -337,6 +337,9 @@ static void DumpMaps(ucontext_t* c) {
       *(int*)sb,
       *(unsigned long long*)(sb + 8),
       *(unsigned long long*)(sb + 8 + 1712));
+    CrashLog("ent=%llx modelIdx=%d",
+      (unsigned long long)c->uc_mcontext.regs[19],
+      (int)*(short*)(c->uc_mcontext.regs[19] + 0x32));
 #endif
 }
 struct sigaction act_old;
