@@ -28,11 +28,43 @@ static void* AddVehicleModel64(int index)
     return p;
 }
 
+static void* (*AddPedModel64_orig)(int) = nullptr;
+static void* AddPedModel64(int index)
+{
+    int* cnt = (int*)(g_libGTASA + 0xb5cb80);
+    if (*cnt < 278) return AddPedModel64_orig(index);
+    void* p = calloc(1, 120);
+    ((void(*)(void*))(g_libGTASA + 0x45b3bc))(p);
+    *(void**)p = *(void**)(g_libGTASA + 0xb5cb88);
+    void** vt = *(void***)p;
+    ((void(*)(void*))vt[7])(p);
+    ((void**)(g_libGTASA + 0xb666e0))[index] = p;
+    return p;
+}
+
+static void* (*AddAtomicModel64_orig)(int) = nullptr;
+static void* AddAtomicModel64(int index)
+{
+    int* cnt = (int*)(g_libGTASA + 0xa06668);
+    if (*cnt < 14000) return AddAtomicModel64_orig(index);
+    void* p = calloc(1, 72);
+    ((void(*)(void*))(g_libGTASA + 0x45b3bc))(p);
+    *(void**)p = *(void**)(g_libGTASA + 0xa06670);
+    void** vt = *(void***)p;
+    ((void(*)(void*))vt[7])(p);
+    ((void**)(g_libGTASA + 0xb666e0))[index] = p;
+    return p;
+}
+
 void CModelInfo::InjectHooks()
 {
     if (!VER_x32) {
         CHook::HookFunc("_ZN10CModelInfo15AddVehicleModelEi",
             AddVehicleModel64, &AddVehicleModel64_orig);
+        CHook::HookFunc("_ZN10CModelInfo11AddPedModelEi",
+            AddPedModel64, &AddPedModel64_orig);
+        CHook::HookFunc("_ZN10CModelInfo14AddAtomicModelEi",
+            AddAtomicModel64, &AddAtomicModel64_orig);
         return;
     }
     if (VER_x32) CHook::Write(g_libGTASA + 0x00676A34, &CModelInfo::ms_atomicModelInfoStore);
