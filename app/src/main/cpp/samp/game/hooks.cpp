@@ -1663,8 +1663,8 @@ void CGame__Process_hook()
         //
 
         auto g_fx = *(uintptr_t *) (g_libGTASA + (VER_x32 ? 0x00820520 : 0xa062a8));
-        auto temp = *(uintptr_t*)&TheCamera + 0x8D8;
-        ((void (*)(uintptr_t*, uintptr_t, float )) (g_libGTASA + (VER_x32 ? 0x00363DE0 + 1 : 0x433F48)))(&g_fx, temp, CTimer::ms_fTimeStep / 50.0f); // Fx_c::Update
+        auto temp = VER_x32 ? (*(uintptr_t*)&TheCamera + 0x8D8) : *(uintptr_t*)((uintptr_t)TheCamera + 0x930);
+        ((void (*)(uintptr_t*, uintptr_t, float )) (g_libGTASA + (VER_x32 ? 0x00363DE0 + 1 : 0x433F48)))(VER_x32 ? &g_fx : (uintptr_t*)(g_libGTASA + 0xa062a8), temp, CTimer::ms_fTimeStep / 50.0f); // Fx_c::Update
 
         auto g_breakMan = (uintptr_t *) (g_libGTASA + (VER_x32 ? 0x0099DD14 : 0xc31cf0));
         ((void (*)(uintptr_t*, float )) (g_libGTASA + (VER_x32 ? 0x0045267C + 1 : 0x53AFDC)))(g_breakMan, CTimer::ms_fTimeStep); // BreakManager_c::Update
