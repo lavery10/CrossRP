@@ -332,6 +332,11 @@ static void DumpMaps(ucontext_t* c) {
             CrashLog("MAP %s", line);
     }
     fclose(f);
+    uintptr_t sb = g_libGTASA + 0xb041b8;
+    CrashLog("vstore cnt=%d vt0=%llx vt1=%llx",
+      *(int*)sb,
+      *(unsigned long long*)(sb + 8),
+      *(unsigned long long*)(sb + 8 + 1712));
 #endif
 }
 struct sigaction act_old;
