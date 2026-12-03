@@ -15,9 +15,26 @@ CStore<CPedModelInfo, CModelInfo::NUM_PED_MODEL_INFOS> CModelInfo::ms_pedModelIn
 CStore<CAtomicModelInfo, CModelInfo::NUM_ATOMIC_MODEL_INFOS> CModelInfo::ms_atomicModelInfoStore;
 CStore<CVehicleModelInfo, CModelInfo::NUM_VEHICLE_MODEL_INFOS> CModelInfo::ms_vehicleModelInfoStore;
 
+static void* (*AddVehicleModel64_orig)(int) = nullptr;
+static void* AddVehicleModel64(int index)
+{
+    int* cnt = (int*)(g_libGTASA + 0xb041b8);
+    if (*cnt < 212) return AddVehicleModel64_orig(index);
+    void* p = calloc(1, 1712);
+    ((void(*)(void*))(g_libGTASA + 0x45DF50))(p);
+    void** vt = *(void***)p;
+    ((void(*)(void*))vt[7])(p);
+    ((void**)(g_libGTASA + 0xb666e0))[index] = p;
+    return p;
+}
+
 void CModelInfo::InjectHooks()
 {
-    if (!VER_x32) return; // 32-bit store/model hooks are not ported to arm64
+    if (!VER_x32) {
+        CHook::HookFunc("_ZN10CModelInfo15AddVehicleModelEi",
+            AddVehicleModel64, &AddVehicleModel64_orig);
+        return;
+    }
     if (VER_x32) CHook::Write(g_libGTASA + 0x00676A34, &CModelInfo::ms_atomicModelInfoStore);
     if (VER_x32) CHook::Write(g_libGTASA + 0x006773CC, &CModelInfo::ms_pedModelInfoStore);
     if (VER_x32) CHook::Write(g_libGTASA + 0x00678C8C, &CModelInfo::ms_vehicleModelInfoStore);
