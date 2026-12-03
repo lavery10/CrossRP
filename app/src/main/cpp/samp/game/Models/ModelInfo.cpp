@@ -56,6 +56,20 @@ static void* AddAtomicModel64(int index)
     return p;
 }
 
+static void* (*AddClumpModel64_orig)(int) = nullptr;
+static void* AddClumpModel64(int index)
+{
+    int* cnt = (int*)(g_libGTASA + 0xb024f0);
+    if (*cnt < 92) return AddClumpModel64_orig(index);
+    void* p = calloc(1, 80);
+    ((void(*)(void*))(g_libGTASA + 0x45b3bc))(p);
+    *(void**)p = *(void**)(g_libGTASA + 0xb024f8);
+    void** vt = *(void***)p;
+    ((void(*)(void*))vt[7])(p);
+    ((void**)(g_libGTASA + 0xb666e0))[index] = p;
+    return p;
+}
+
 void CModelInfo::InjectHooks()
 {
     if (!VER_x32) {
@@ -65,6 +79,8 @@ void CModelInfo::InjectHooks()
             AddPedModel64, &AddPedModel64_orig);
         CHook::HookFunc("_ZN10CModelInfo14AddAtomicModelEi",
             AddAtomicModel64, &AddAtomicModel64_orig);
+        CHook::HookFunc("_ZN10CModelInfo13AddClumpModelEi",
+            AddClumpModel64, &AddClumpModel64_orig);
         return;
     }
     if (VER_x32) CHook::Write(g_libGTASA + 0x00676A34, &CModelInfo::ms_atomicModelInfoStore);
