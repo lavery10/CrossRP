@@ -36,7 +36,7 @@ void (*MobileMenu_Update)(uintptr_t* thiz);
 void MobileMenu_Update_hook(uintptr_t* thiz)
 {
     if (m_bInitForMap) {
-        CHook::CallFunction<void>("_ZN10MobileMenu12InitForPauseEv", (g_libGTASA + 0x6E0074));
+        CHook::CallFunction<void>("_ZN10MobileMenu12InitForPauseEv", (g_libGTASA + (VER_x32 ? 0x6E0074 : 0x8be780)));
         m_bInitForMap = false;
     }
 

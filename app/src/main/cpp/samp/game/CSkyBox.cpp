@@ -198,11 +198,11 @@ void CSkyBox::ReTexture()
 
 
 #if VER_x32
-    *(uintptr_t *)(g_libGTASA + 0x6B7094) |= 0x1000000;
-    *(uintptr_t *)(g_libGTASA + 0x6B7094) |= 0x08;
+    if (VER_x32) *(uintptr_t *)(g_libGTASA + 0x6B7094) |= 0x1000000;
+    if (VER_x32) *(uintptr_t *)(g_libGTASA + 0x6B7094) |= 0x08;
     ((uintptr_t(*)(uintptr_t, uintptr_t, CObject*))(g_libGTASA + (VER_x32 ? 0x1D8858 + 1 : 0x2703BC)))(*(uintptr_t*)(pAtomic + 4), (uintptr_t)RwFrameForAllObjectsCallback, m_pSkyObject); // RwFrameForAllObjects
-    *(uintptr_t *)(g_libGTASA + 0x6B7094) &= ~0x1000000;
-    *(uintptr_t *)(g_libGTASA + 0x6B7094) &= ~0x08;
+    if (VER_x32) *(uintptr_t *)(g_libGTASA + 0x6B7094) &= ~0x1000000;
+    if (VER_x32) *(uintptr_t *)(g_libGTASA + 0x6B7094) &= ~0x08;
 #else
     ((uintptr_t(*)(uintptr_t, uintptr_t, CObject*))(g_libGTASA + 0x2703BC))(*(uintptr_t*)(pAtomic + 8), (uintptr_t)RwFrameForAllObjectsCallback, m_pSkyObject); // RwFrameForAllObjects
 #endif

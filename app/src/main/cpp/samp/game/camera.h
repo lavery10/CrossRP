@@ -8,9 +8,9 @@ class CCamera
 {
 public:
 	CCamera() {
-		m_matPos = (RwMatrix*)(g_libGTASA + 0x951FA8 + 0x8FC);
+		m_matPos = (RwMatrix*)(g_libGTASA + (VER_x32 ? 0x951FA8 : 0xbba8d0) + 0x8FC);
 
-		TheCamera = (uintptr_t*)(g_libGTASA + 0x00951FA8);
+		TheCamera = (uintptr_t*)(g_libGTASA + (VER_x32 ? 0x00951FA8 : 0xbba8d0));
 	}
 
 	~CCamera() {}

@@ -17,8 +17,8 @@ ImVec4 g_ScissorRect;
 
 void ImGui_ImplRenderWare_RenderDrawData(ImDrawData* draw_data)
 {
-	const RwReal nearScreenZ = 		*(RwReal*)(g_libGTASA+0x00A7C348);	// CSprite2d::NearScreenZ
-	const RwReal recipNearClip = 	*(RwReal*)(g_libGTASA+0x00A7C344);	// CSprite2d::RecipNearClip
+	const RwReal nearScreenZ = 		*(RwReal*)(g_libGTASA+(VER_x32 ? 0x00A7C348 : 0xd20868));	// CSprite2d::NearScreenZ
+	const RwReal recipNearClip = 	*(RwReal*)(g_libGTASA+(VER_x32 ? 0x00A7C344 : 0xd20864));	// CSprite2d::RecipNearClip
 	if (g_VertexBufferSize < MAX_VERTEXS)
 	{
 		if (!g_pVB || g_VertexBufferSize < draw_data->TotalVtxCount)

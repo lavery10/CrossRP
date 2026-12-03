@@ -409,7 +409,7 @@ void CObject::ApplyMoveSpeed()
 {
 	if(m_pEntity)
 	{
-		float fTimeStep	= *(float*)(g_libGTASA + 0x0096B500); // 2.00 - 0x96B500
+		float fTimeStep	= *(float*)(g_libGTASA + (VER_x32 ? 0x0096B500 : 0xbdc580)); // 2.00 - 0x96B500
 
 		RwMatrix mat;
 		GetMatrix(&mat);

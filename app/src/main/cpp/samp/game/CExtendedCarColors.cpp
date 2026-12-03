@@ -62,8 +62,8 @@ void CExtendedCarColors::ApplyPatches_level0()
 		DWORD2RGBA(VehicleColoursTableRGBA[i], ms_vehicleColourTable[i]);
 	}
 
-	CHook::UnFuck(g_libGTASA + 0x0067764C);
-	*(CRGBA * *)(g_libGTASA + 0x0067764C) = &ms_vehicleColourTable[0];
+	if (VER_x32) CHook::UnFuck(g_libGTASA + 0x0067764C);
+	if (VER_x32) *(CRGBA * *)(g_libGTASA + 0x0067764C) = &ms_vehicleColourTable[0];
 
 	Log("Applied car cols patch");
 }

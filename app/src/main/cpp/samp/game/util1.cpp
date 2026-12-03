@@ -2040,7 +2040,7 @@ struct RwRaster* GetRWRasterFromBitmapPalette(uint8_t* pBitmap, size_t dwStride,
 		return nullptr;
 	}
 
-	CHook::WriteMemory2(g_libGTASA + 0x0020A404, "\x03\x20", 2); // rwSTREAMMEMORY
+	if (VER_x32) CHook::WriteMemory2(g_libGTASA + 0x0020A404, "\x03\x20", 2); // rwSTREAMMEMORY
 
 	RwMemory memoryImage;
 	RwInt32 width, height, depth, flags;
@@ -2089,7 +2089,7 @@ struct RwRaster* GetRWRasterFromBitmapPalette(uint8_t* pBitmap, size_t dwStride,
 	RwImageDestroy(pImage);
 	STBIW_FREE(png);
 
-    CHook::WriteMemory2(g_libGTASA + 0x0020A404, "\x02\x20", 2); // rwSTREAMFILENAME
+    if (VER_x32) CHook::WriteMemory2(g_libGTASA + 0x0020A404, "\x02\x20", 2); // rwSTREAMFILENAME
 
 	return pRaster;
 }
@@ -2107,7 +2107,7 @@ struct RwRaster* GetRWRasterFromBitmap(uint8_t* pBitmap, size_t dwStride, size_t
 		return nullptr;
 	}
 
-    CHook::WriteMemory2(g_libGTASA + 0x0020A404, "\x03\x20", 2); // rwSTREAMMEMORY
+    if (VER_x32) CHook::WriteMemory2(g_libGTASA + 0x0020A404, "\x03\x20", 2); // rwSTREAMMEMORY
 
 	RwMemory memoryImage;
 	RwInt32 width, height, depth, flags;
@@ -2139,7 +2139,7 @@ struct RwRaster* GetRWRasterFromBitmap(uint8_t* pBitmap, size_t dwStride, size_t
 	RwImageDestroy(pImage);
 	STBIW_FREE(png);
 
-    CHook::WriteMemory2(g_libGTASA + 0x0020A404, "\x02\x20", 2); // rwSTREAMFILENAME
+    if (VER_x32) CHook::WriteMemory2(g_libGTASA + 0x0020A404, "\x02\x20", 2); // rwSTREAMFILENAME
 
 	return pRaster;
 }

@@ -68,14 +68,14 @@ bool CRadarRect::IsEnabled()
 
 void CRadarRect::SetEnabled(bool bEnabled)
 {
-	CHook::UnFuck(g_libGTASA + 0x003DED84);
+	if (VER_x32) CHook::UnFuck(g_libGTASA + 0x003DED84);
 	m_bEnabled = bEnabled;
 	if (!m_bEnabled)
 	{
-		*(float*)(g_libGTASA + 0x003DED84) = 1.5708f;
+		if (VER_x32) *(float*)(g_libGTASA + 0x003DED84) = 1.5708f;
 	}
 	else
 	{
-		*(float*)(g_libGTASA + 0x003DED84) = 0.0001f;
+		if (VER_x32) *(float*)(g_libGTASA + 0x003DED84) = 0.0001f;
 	}
 }

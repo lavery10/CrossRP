@@ -215,7 +215,7 @@ void Render2dStuff()
     //float saveY = *CCamera::m_f3rdPersonCHairMultY;
     //*CCamera::m_f3rdPersonCHairMultY = 0.400f + (*ms_fAspectRatio - ar43) * 0.03600f;
 #if VER_x32
-    ( ( void(*)() )(g_libGTASA + 0x00437200 + 1) )(); // прицел
+    ( ( void(*)() )(g_libGTASA + (VER_x32 ? 0x00437200 + 1 : 0x51c694)) )(); // прицел
 #else
     ( ( void(*)() )(g_libGTASA + 0x0051C694) )(); // прицелCHud::DrawCrossHairs(void)	000000000051C694
 #endif
@@ -223,7 +223,7 @@ void Render2dStuff()
     //*CCamera::m_f3rdPersonCHairMultY = saveY;
     //
 #if VER_x32
-    ( ( void(*)(bool) )(g_libGTASA + 0x001C0750 + 1) )(false); // emu_GammaSet
+    ( ( void(*)(bool) )(g_libGTASA + (VER_x32 ? 0x001C0750 + 1 : 0x252ce4)) )(false); // emu_GammaSet
 
     if(CHUD::bIsShow)
         if(!CKeyBoard::m_bEnable && pNetGame)
@@ -258,7 +258,7 @@ void Render2dStuff()
             radar->m_fScaleY = 38.0f;
         }
 #if VER_x32
-        ((void (*)()) (g_libGTASA + 0x00437B0C + 1))(); // радар
+        ((void (*)()) (g_libGTASA + (VER_x32 ? 0x00437B0C + 1 : 0x51cff0)))(); // радар
 #else
         ( ( void(*)() )(g_libGTASA + 0x51CFF0) )(); // радар
 #endif
@@ -403,7 +403,7 @@ extern "C" void pickup_ololo()
     if(pNetGame && pNetGame->GetPickupPool())
     {
         CPickupPool *pPickups = pNetGame->GetPickupPool();
-        pPickups->PickedUp( ((dwParam1-(g_libGTASA+0x007AFD70))/0x20) );
+        pPickups->PickedUp( ((dwParam1-(g_libGTASA+(VER_x32 ? 0x007AFD70 : 0x991ab8)))/0x20) );
     }
 }
 
@@ -702,23 +702,23 @@ void CPools_Initialise_hook(void)
     static auto ms_pPedAttractorPool = PoolAllocator::Allocate(200, 236);	// 64
 
     if (VER_x32) {
-    *(PoolAllocator::Pool**)(g_libGTASA + 0x0095AC38) = ms_pPtrNodeSingleLinkPool;
-    *(PoolAllocator::Pool**)(g_libGTASA + 0x0095AC3C) = ms_pPtrNodeDoubleLinkPool;
-    *(PoolAllocator::Pool**)(g_libGTASA + 0x0095AC40) = ms_pEntryInfoNodePool;
-    *(PoolAllocator::Pool**)(g_libGTASA + 0x0095AC44) = ms_pPedPool;
-    *(PoolAllocator::Pool**)(g_libGTASA + 0x0095AC48) = ms_pVehiclePool;
-    *(PoolAllocator::Pool**)(g_libGTASA + 0x0095AC4C) = ms_pBuildingPool;
-    *(PoolAllocator::Pool**)(g_libGTASA + 0x0095AC50) = ms_pObjectPool;
-    *(PoolAllocator::Pool**)(g_libGTASA + 0x0095AC54) = ms_pDummyPool;
-    *(PoolAllocator::Pool**)(g_libGTASA + 0x0095AC58) = ms_pColModelPool;
-    *(PoolAllocator::Pool**)(g_libGTASA + 0x0095AC5C) = ms_pTaskPool;
-    *(PoolAllocator::Pool**)(g_libGTASA + 0x0095AC60) = ms_pEventPool;
-    *(PoolAllocator::Pool**)(g_libGTASA + 0x0095AC64) = ms_pPointRoutePool;
-    *(PoolAllocator::Pool**)(g_libGTASA + 0x0095AC68) = ms_pPatrolRoutePool;
-    *(PoolAllocator::Pool**)(g_libGTASA + 0x0095AC6C) = ms_pNodeRoutePool;
-    *(PoolAllocator::Pool**)(g_libGTASA + 0x0095AC70) = ms_pTaskAllocatorPool;
-    *(PoolAllocator::Pool**)(g_libGTASA + 0x0095AC74) = ms_pPedIntelligencePool;
-    *(PoolAllocator::Pool**)(g_libGTASA + 0x0095AC78) = ms_pPedAttractorPool;
+    if (VER_x32) *(PoolAllocator::Pool**)(g_libGTASA + 0x0095AC38) = ms_pPtrNodeSingleLinkPool;
+    if (VER_x32) *(PoolAllocator::Pool**)(g_libGTASA + 0x0095AC3C) = ms_pPtrNodeDoubleLinkPool;
+    if (VER_x32) *(PoolAllocator::Pool**)(g_libGTASA + 0x0095AC40) = ms_pEntryInfoNodePool;
+    if (VER_x32) *(PoolAllocator::Pool**)(g_libGTASA + 0x0095AC44) = ms_pPedPool;
+    if (VER_x32) *(PoolAllocator::Pool**)(g_libGTASA + 0x0095AC48) = ms_pVehiclePool;
+    if (VER_x32) *(PoolAllocator::Pool**)(g_libGTASA + 0x0095AC4C) = ms_pBuildingPool;
+    if (VER_x32) *(PoolAllocator::Pool**)(g_libGTASA + 0x0095AC50) = ms_pObjectPool;
+    if (VER_x32) *(PoolAllocator::Pool**)(g_libGTASA + 0x0095AC54) = ms_pDummyPool;
+    if (VER_x32) *(PoolAllocator::Pool**)(g_libGTASA + 0x0095AC58) = ms_pColModelPool;
+    if (VER_x32) *(PoolAllocator::Pool**)(g_libGTASA + 0x0095AC5C) = ms_pTaskPool;
+    if (VER_x32) *(PoolAllocator::Pool**)(g_libGTASA + 0x0095AC60) = ms_pEventPool;
+    if (VER_x32) *(PoolAllocator::Pool**)(g_libGTASA + 0x0095AC64) = ms_pPointRoutePool;
+    if (VER_x32) *(PoolAllocator::Pool**)(g_libGTASA + 0x0095AC68) = ms_pPatrolRoutePool;
+    if (VER_x32) *(PoolAllocator::Pool**)(g_libGTASA + 0x0095AC6C) = ms_pNodeRoutePool;
+    if (VER_x32) *(PoolAllocator::Pool**)(g_libGTASA + 0x0095AC70) = ms_pTaskAllocatorPool;
+    if (VER_x32) *(PoolAllocator::Pool**)(g_libGTASA + 0x0095AC74) = ms_pPedIntelligencePool;
+    if (VER_x32) *(PoolAllocator::Pool**)(g_libGTASA + 0x0095AC78) = ms_pPedAttractorPool;
     }
 }
 
@@ -1741,7 +1741,7 @@ int32_t CAutomobile__ProcessEntityCollision_hook(CVehicleGta* a1, CEntityGta* a2
 void (*MainMenuScreen__OnExit)();
 void MainMenuScreen__OnExit_hook()
 {
-    *(bool*)(g_libGTASA + 0x009FC8FC + 0x10) = true; // RsGlobal.quit
+    if (VER_x32) *(bool*)(g_libGTASA + 0x009FC8FC + 0x10) = true; // RsGlobal.quit
 
     pGame->exitGame();
 
@@ -1858,17 +1858,17 @@ void CVehicle__DoHeadLightBeam_hook(CVehicleGta* vehicle, int32_t lightId, RwMat
         }
     }
 
-    *(uint8_t*)(g_libGTASA + 0x9BAA70) = r;
-    *(uint8_t*)(g_libGTASA + 0x9BAA71) = g;
-    *(uint8_t*)(g_libGTASA + 0x9BAA72) = b;
+    if (VER_x32) *(uint8_t*)(g_libGTASA + 0x9BAA70) = r;
+    if (VER_x32) *(uint8_t*)(g_libGTASA + 0x9BAA71) = g;
+    if (VER_x32) *(uint8_t*)(g_libGTASA + 0x9BAA72) = b;
 
-    *(uint8_t*)(g_libGTASA + 0x9BAA94) = r;
-    *(uint8_t*)(g_libGTASA + 0x9BAA95) = g;
-    *(uint8_t*)(g_libGTASA + 0x9BAA96) = b;
+    if (VER_x32) *(uint8_t*)(g_libGTASA + 0x9BAA94) = r;
+    if (VER_x32) *(uint8_t*)(g_libGTASA + 0x9BAA95) = g;
+    if (VER_x32) *(uint8_t*)(g_libGTASA + 0x9BAA96) = b;
 
-    *(uint8_t*)(g_libGTASA + 0x9BAB00) = r;
-    *(uint8_t*)(g_libGTASA + 0x9BAB01) = g;
-    *(uint8_t*)(g_libGTASA + 0x9BAB02) = b;
+    if (VER_x32) *(uint8_t*)(g_libGTASA + 0x9BAB00) = r;
+    if (VER_x32) *(uint8_t*)(g_libGTASA + 0x9BAB01) = g;
+    if (VER_x32) *(uint8_t*)(g_libGTASA + 0x9BAB02) = b;
 
     CVehicle__DoHeadLightBeam(vehicle, lightId, matrix, isRight);
 
@@ -2039,12 +2039,12 @@ void CCam__Process_hook(uintptr_t thiz)
                     if (pPed)
                     {
 #if VER_x32
-                        *(uint32_t*)(g_libGTASA + 0x00951FA8 + 120) = 0xFFFFFFFF;
-                        *(uint32_t*)(g_libGTASA + 0x00951FA8 + 124) = 0xFFFFFFFF;
-                        *(uint8_t*)(g_libGTASA + 0x00951FA8 + 40) = 0;
+                        if (VER_x32) *(uint32_t*)(g_libGTASA + 0x00951FA8 + 120) = 0xFFFFFFFF;
+                        if (VER_x32) *(uint32_t*)(g_libGTASA + 0x00951FA8 + 124) = 0xFFFFFFFF;
+                        if (VER_x32) *(uint8_t*)(g_libGTASA + 0x00951FA8 + 40) = 0;
 #else
-                        *(uint32_t*)(g_libGTASA + 0xBBA8D0 + 128) = 0xFFFFFFFFFFFFFFFFLL;
-						*(uint8_t*)(g_libGTASA + 0xBBA8D0 + 48) = 0;
+                        if (VER_x32) *(uint32_t*)(g_libGTASA + 0xBBA8D0 + 128) = 0xFFFFFFFFFFFFFFFFLL;
+						if (VER_x32) *(uint8_t*)(g_libGTASA + 0xBBA8D0 + 48) = 0;
 #endif
                         CFirstPersonCamera::ProcessCameraOnFoot(thiz, pPed);
                     }
@@ -2064,12 +2064,12 @@ void CCam__Process_hook(uintptr_t thiz)
                     if (pPed)
                     {
 #if VER_x32
-                        *(uint32_t*)(g_libGTASA + 0x00951FA8 + 120) = 0xFFFFFFFF;
-                        *(uint32_t*)(g_libGTASA + 0x00951FA8 + 124) = 0xFFFFFFFF;
-                        *(uint8_t*)(g_libGTASA + 0x00951FA8 + 40) = 0;
+                        if (VER_x32) *(uint32_t*)(g_libGTASA + 0x00951FA8 + 120) = 0xFFFFFFFF;
+                        if (VER_x32) *(uint32_t*)(g_libGTASA + 0x00951FA8 + 124) = 0xFFFFFFFF;
+                        if (VER_x32) *(uint8_t*)(g_libGTASA + 0x00951FA8 + 40) = 0;
 #else
-                        *(uint32_t*)(g_libGTASA + 0xBBA8D0 + 128) = 0xFFFFFFFFFFFFFFFFLL;
-                        *(uint8_t*)(g_libGTASA + 0xBBA8D0 + 48) = 0;
+                        if (VER_x32) *(uint32_t*)(g_libGTASA + 0xBBA8D0 + 128) = 0xFFFFFFFFFFFFFFFFLL;
+                        if (VER_x32) *(uint8_t*)(g_libGTASA + 0xBBA8D0 + 48) = 0;
 #endif
 
                         CFirstPersonCamera::ProcessCameraInVeh(thiz, pPed, pVeh);
@@ -2157,15 +2157,15 @@ int CWeapon__GenerateDamageEvent_hook(CPedGta *victim, CEntityGta *creator, unsi
     if (VER_x32 && pedPiece != PED_PIECE_HEAD)
     {
         // Disable ComputeDamageAnim when it's not a head!
-        CHook::NOP(g_libGTASA + 0x566B30, 2);
-        CHook::NOP(g_libGTASA + 0x566B88, 2);
+        if (VER_x32) CHook::NOP(g_libGTASA + 0x566B30, 2);
+        if (VER_x32) CHook::NOP(g_libGTASA + 0x566B88, 2);
     }
     int result = CWeapon__GenerateDamageEvent(victim, creator, weaponType, damageFactor, pedPiece, direction);
     if (VER_x32 && pedPiece != PED_PIECE_HEAD)
     {
         // Restore bytes
-        CHook::WriteMemory2(g_libGTASA + 0x566B30, (uintptr_t) "\xC1\xF5\xD8\xF9", 4);
-        CHook::WriteMemory2(g_libGTASA + 0x566B88, (uintptr_t) "\xBB\xF5\xFE\xF8", 4);
+        if (VER_x32) CHook::WriteMemory2(g_libGTASA + 0x566B30, (uintptr_t) "\xC1\xF5\xD8\xF9", 4);
+        if (VER_x32) CHook::WriteMemory2(g_libGTASA + 0x566B88, (uintptr_t) "\xBB\xF5\xFE\xF8", 4);
     }
     return result;
 }
@@ -2800,9 +2800,9 @@ void InstallHooks()
 //	CHook::NOP(g_libGTASA + 0x266496, 2); // Game - AimMode
 //	CHook::NOP(g_libGTASA + 0x261A50, 2); // Main - Language
 #if VER_x32
-    CHook::NOP(g_libGTASA + 0x002A4A62, 2); // Game - SocialClub
+    if (VER_x32) CHook::NOP(g_libGTASA + 0x002A4A62, 2); // Game - SocialClub
 #else
-    CHook::NOP(g_libGTASA + 0x003634A4, 1); // Game - SocialClub
+    if (VER_x32) CHook::NOP(g_libGTASA + 0x003634A4, 1); // Game - SocialClub
 #endif
 
     //размытие на скорости
@@ -2817,7 +2817,7 @@ void InstallHooks()
     //CHook::HookFunc("_ZN13cTransmission26CalculateDriveAccelerationERKfRhRfS1_PfS4_hh", cTransmission__CalculateGearForSimpleCar_hook, &cTransmission__CalculateGearForSimpleCar);
 
     Log((VER_x32 ? "32 bit" : "64 bit"));
-    Scene = *(CScene*)(g_libGTASA + 0x009FC938);
+    Scene = *(CScene*)(g_libGTASA + (VER_x32 ? 0x009FC938 : 0xc9b370));
     //CHook::HookFunc(OBFUSCATE("_ZN9CRenderer24RenderEverythingBarRoadsEv"), CRenderer__RenderEverythingBarRoads_hook, &CRenderer__RenderEverythingBarRoads);
     CHook::HookFunc(OBFUSCATE("_ZN16CTaskSimpleGetUp10ProcessPedEP4CPed"), CTaskSimpleGetUp__ProcessPed_hook, &CTaskSimpleGetUp__ProcessPed);
     CHook::HookFunc(OBFUSCATE("_ZN6CRadar20DrawRadarGangOverlayEb"), CRadar__DrawRadarGangOverlay_hook, &CRadar__DrawRadarGangOverlay);

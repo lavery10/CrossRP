@@ -177,7 +177,7 @@ bool CGame::IsToggledHUDElement(int iID)
 }
 void CGame::DisplayWidgets(bool bDisp)
 {
-    uintptr_t* pads = (uintptr_t *)(g_libGTASA + 0x959B1C);
+    uintptr_t* pads = (uintptr_t *)(g_libGTASA + (VER_x32 ? 0x959B1C : 0xbc29e0));
     if(bDisp)
         *(uint16_t*)(pads[0] + 0x110) = false;
     else
@@ -340,11 +340,11 @@ uint8_t CGame::GetActiveInterior()
 void CGame::SetWorldTime(int iHour, int iMinute)
 {
 #if VER_x32
-    *(uint8_t*)(g_libGTASA+0x00953143) = (uint8_t)iMinute;
-    *(uint8_t*)(g_libGTASA+0x00953142) = (uint8_t)iHour;
+    if (VER_x32) *(uint8_t*)(g_libGTASA+0x00953143) = (uint8_t)iMinute;
+    if (VER_x32) *(uint8_t*)(g_libGTASA+0x00953142) = (uint8_t)iHour;
 #else
-    *(uint8_t*)(g_libGTASA+0x00BBBC1B) = (uint8_t)iMinute;
-    *(uint8_t*)(g_libGTASA+0x00BBBC1A) = (uint8_t)iHour;
+    if (VER_x32) *(uint8_t*)(g_libGTASA+0x00BBBC1B) = (uint8_t)iMinute;
+    if (VER_x32) *(uint8_t*)(g_libGTASA+0x00BBBC1A) = (uint8_t)iHour;
 #endif
     ScriptCommand(&set_current_time, iHour, iMinute);
 
@@ -438,9 +438,9 @@ void CGame::ToggleCJWalk(bool bUseCJWalk)
 //		CHook::WriteMemory(g_libGTASA + 0x45477E, (uintptr_t)"\xC4\xF8\xDC\x64", 4);
 //	else
 #if !VER_x32
-    CHook::NOP(g_libGTASA + 0x5C3970, 1);
+    if (VER_x32) CHook::NOP(g_libGTASA + 0x5C3970, 1);
 #else
-    CHook::NOP(g_libGTASA + 0x004C5F6A, 2);
+    if (VER_x32) CHook::NOP(g_libGTASA + 0x004C5F6A, 2);
 #endif
 }
 
@@ -462,7 +462,7 @@ void CGame::AddToLocalMoney(int iAmmount)
 void CGame::DisableInteriorEnterExits()
 {
 #if VER_x32
-    uintptr_t addr = *(uintptr_t*)(g_libGTASA + 0x007A1E20 );
+    uintptr_t addr = *(uintptr_t*)(g_libGTASA + (VER_x32 ? 0x007A1E20 : 0x981f80) );
 
 
     int count = *(uint32_t*)(addr+8);

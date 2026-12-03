@@ -21,9 +21,9 @@ void ApplyPausePathes() {
 
     CHook::RET(OBFUSCATE("_ZN6CRadar10DrawLegendEiii")); // CRadar::DrawLegend
 #if VER_x32
-    CHook::NOP(g_libGTASA + 0x2AB4A6, 2);
+    if (VER_x32) CHook::NOP(g_libGTASA + 0x2AB4A6, 2);
 #else
-    CHook::NOP(g_libGTASA + 0x36A190, 1);
+    CHook::NOP(g_libGTASA + (VER_x32 ? 0x36A190 : 0x43a590), 1);
 #endif
 }
 void ApplyFPSPatch(uint8_t fps)
@@ -31,17 +31,17 @@ void ApplyFPSPatch(uint8_t fps)
     if(fps > CSettings::maxFps)
         fps = CSettings::maxFps;
 #if VER_x32
-    CHook::WriteMemory(g_libGTASA + 0x005E49E0, (uintptr_t)fps, 1);
-    CHook::WriteMemory(g_libGTASA + 0x005E492E, (uintptr_t)fps, 1);
-    CHook::WriteMemory(g_libGTASA + 0x005E49E6, (uintptr_t)fps, 1);
-    CHook::WriteMemory(g_libGTASA + 0x005E49C8, (uintptr_t)fps, 1);
+    if (VER_x32) CHook::WriteMemory(g_libGTASA + 0x005E49E0, (uintptr_t)fps, 1);
+    if (VER_x32) CHook::WriteMemory(g_libGTASA + 0x005E492E, (uintptr_t)fps, 1);
+    if (VER_x32) CHook::WriteMemory(g_libGTASA + 0x005E49E6, (uintptr_t)fps, 1);
+    if (VER_x32) CHook::WriteMemory(g_libGTASA + 0x005E49C8, (uintptr_t)fps, 1);
 #else
     // CHook::WriteMemory2(g_libGTASA + 0x70A38C, "\xE9\x0F\x1E\x32", 4);
    // CHook::WriteMemory(g_libGTASA + 0x70A43C, (uintptr_t)fps, 1);
    // CHook::WriteMemory(g_libGTASA + 0x70A458, (uintptr_t)fps, 1);
-   CHook::NOP(g_libGTASA + 0x70A474, 2);
-   CHook::NOP(g_libGTASA + 0x70A398, 2);
-   CHook::UnFuck(g_libGTASA + 0xC9B320);
+   if (VER_x32) CHook::NOP(g_libGTASA + 0x70A474, 2);
+   if (VER_x32) CHook::NOP(g_libGTASA + 0x70A398, 2);
+   if (VER_x32) CHook::UnFuck(g_libGTASA + 0xC9B320);
     ((RsGlobalType*)(g_libGTASA + 0xC9B320))->maxFPS = fps;
 #endif
     Log("New fps limit = %d", fps);
@@ -80,21 +80,21 @@ void ApplyPatches_level0()
     CHook::RET("_ZN9CPedGroup7ProcessEv");
     CHook::RET("_ZN11CFileLoader10LoadPickupEPKc");
 #if VER_x32
-    CHook::WriteMemory2(g_libGTASA + 0x5A2C04, (uintptr_t)"\x00\x20\x70\x47", 4);//отр
-    CHook::NOP(g_libGTASA + 0x3F62D8, 1);//отр
+    CHook::WriteMemory2(g_libGTASA + (VER_x32 ? 0x5A2C04 : 0x6c647c), (uintptr_t)"\x00\x20\x70\x47", 4);//отр
+    if (VER_x32) CHook::NOP(g_libGTASA + 0x3F62D8, 1);//отр
 
 #endif
     ApplyPausePathes();
     DisableAutoAim();
 
 #if VER_x32
-    CHook::WriteMemory(g_libGTASA + 0x002D9724, (uintptr_t)0x6061F44F, 4); // allocate memory to 300 * sizeof(CCollisionLink)
+    if (VER_x32) CHook::WriteMemory(g_libGTASA + 0x002D9724, (uintptr_t)0x6061F44F, 4); // allocate memory to 300 * sizeof(CCollisionLink)
 #endif
 
 #if VER_x32
-    CHook::WriteMemory2(g_libGTASA + 0x001AE8DE, (uintptr_t)"\x01\x22", 2);
+    if (VER_x32) CHook::WriteMemory2(g_libGTASA + 0x001AE8DE, (uintptr_t)"\x01\x22", 2);
 #else
-    CHook::WriteMemory2(g_libGTASA + 0x23FDE0, (uintptr_t)"\x22\x00\x80\x52", 4);
+    if (VER_x32) CHook::WriteMemory2(g_libGTASA + 0x23FDE0, (uintptr_t)"\x22\x00\x80\x52", 4);
 #endif
 
     CExtendedCarColors::ApplyPatches_level0();
@@ -142,32 +142,32 @@ void ApplyPatches()
 
 
     // ?????? ??????
-    CHook::WriteMemory2(g_libGTASA + 0x00442120, (uintptr_t)"\x2C\xE0", 2); // B 0x44217c
-    CHook::WriteMemory2(g_libGTASA + 0x0044217C, (uintptr_t)"\x30\x46", 2); // mov r0, r6
+    if (VER_x32) CHook::WriteMemory2(g_libGTASA + 0x00442120, (uintptr_t)"\x2C\xE0", 2); // B 0x44217c
+    if (VER_x32) CHook::WriteMemory2(g_libGTASA + 0x0044217C, (uintptr_t)"\x30\x46", 2); // mov r0, r6
 
     /*// CRadar::DrawEntityBlip (translate color)
-    CHook::WriteMemory(g_libGTASA + 0x004404C0, (uintptr_t)"\x3A\xE0", 2); // B 0x440538
-    CHook::WriteMemory(g_libGTASA + 0x00440538, (uintptr_t)"\x30\x46", 2); // mov r0, r6
+    if (VER_x32) CHook::WriteMemory(g_libGTASA + 0x004404C0, (uintptr_t)"\x3A\xE0", 2); // B 0x440538
+    if (VER_x32) CHook::WriteMemory(g_libGTASA + 0x00440538, (uintptr_t)"\x30\x46", 2); // mov r0, r6
 
     // CRadar::DrawCoordBlip (translate color)
-    CHook::WriteMemory(g_libGTASA + 0x0043FB5E, (uintptr_t)"\x12\xE0", 2); // B 0x43fb86
-    CHook::WriteMemory(g_libGTASA + 0x0043FB86, (uintptr_t)"\x48\x46", 2); // mov r0, r9
-    CHook::WriteMemory(g_libGTASA + 0x002AB5C6, (uintptr_t)"\x00\x21", 2);*/
+    if (VER_x32) CHook::WriteMemory(g_libGTASA + 0x0043FB5E, (uintptr_t)"\x12\xE0", 2); // B 0x43fb86
+    if (VER_x32) CHook::WriteMemory(g_libGTASA + 0x0043FB86, (uintptr_t)"\x48\x46", 2); // mov r0, r9
+    if (VER_x32) CHook::WriteMemory(g_libGTASA + 0x002AB5C6, (uintptr_t)"\x00\x21", 2);*/
 #else
     // ?????? ??????
-    CHook::WriteMemory2(g_libGTASA + 0x52737C, (uintptr_t)"\x1E\x00\x00\x14", 4); // B 0x5273F4
-    CHook::WriteMemory2(g_libGTASA + 0x5273F4, (uintptr_t)"\xE1\x03\x14\x2A", 4); // mov w1, w20
+    if (VER_x32) CHook::WriteMemory2(g_libGTASA + 0x52737C, (uintptr_t)"\x1E\x00\x00\x14", 4); // B 0x5273F4
+    if (VER_x32) CHook::WriteMemory2(g_libGTASA + 0x5273F4, (uintptr_t)"\xE1\x03\x14\x2A", 4); // mov w1, w20
 
     /*// CRadar::DrawEntityBlip (translate color)
-    CHook::WriteMemory(g_libGTASA + 0x5258D8, (uintptr_t)"\x22\x00\x00\x14", 4); // B 0x525960
-    CHook::WriteMemory(g_libGTASA + 0x525960, (uintptr_t)"\xE1\x03\x16\x2A", 4); // mov w1, W22
+    if (VER_x32) CHook::WriteMemory(g_libGTASA + 0x5258D8, (uintptr_t)"\x22\x00\x00\x14", 4); // B 0x525960
+    if (VER_x32) CHook::WriteMemory(g_libGTASA + 0x525960, (uintptr_t)"\xE1\x03\x16\x2A", 4); // mov w1, W22
 
     // CRadar::DrawCoordBlip (translate color)
-    CHook::WriteMemory(g_libGTASA + 0x524F58, (uintptr_t)"\xCC\xFF\xFF\x17", 4); // B 0x524E88
-    CHook::WriteMemory(g_libGTASA + 0x524E88, (uintptr_t)"\xE1\x03\x16\x2A", 4); // mov w1, W22*/
+    if (VER_x32) CHook::WriteMemory(g_libGTASA + 0x524F58, (uintptr_t)"\xCC\xFF\xFF\x17", 4); // B 0x524E88
+    if (VER_x32) CHook::WriteMemory(g_libGTASA + 0x524E88, (uintptr_t)"\xE1\x03\x16\x2A", 4); // mov w1, W22*/
 
     // crash legend
-    CHook::NOP(g_libGTASA + 0x36A690, 1);
+    if (VER_x32) CHook::NOP(g_libGTASA + 0x36A690, 1);
 #endif
     // CHook::WriteMemory(g_libGTASA + 0x2AB5C6, (uintptr_t)0x2100, 2);
     CHook::RET("_ZN11CPopulation6AddPedE8ePedTypejRK7CVectorb"); // CPopulation::AddPed
@@ -196,13 +196,13 @@ void ApplyPatches()
     memcpy(DefaultPCSaveFileName, "GTASAMP", 8);
 
 #if VER_x32
-    CHook::NOP(g_libGTASA + 0x003F61B6, 2);	// CCoronas::RenderSunReflection crash
-    CHook::NOP(g_libGTASA + 0x00584884, 2);	// ?? ?????? ??? ??? ?????? ?? ????? 	( ??????, ???????? and etc )
-    CHook::NOP(g_libGTASA + 0x00584850, 2);	// ?? ?????? ??? ??? ?????? ?? ?????	( ??????, ???????? and etc )
+    if (VER_x32) CHook::NOP(g_libGTASA + 0x003F61B6, 2);	// CCoronas::RenderSunReflection crash
+    if (VER_x32) CHook::NOP(g_libGTASA + 0x00584884, 2);	// ?? ?????? ??? ??? ?????? ?? ????? 	( ??????, ???????? and etc )
+    if (VER_x32) CHook::NOP(g_libGTASA + 0x00584850, 2);	// ?? ?????? ??? ??? ?????? ?? ?????	( ??????, ???????? and etc )
 #else
-    CHook::NOP(g_libGTASA + 0x004D8700, 1);  // CCoronas::RenderSunReflection crash
-    CHook::NOP(g_libGTASA + 0x006A852C, 1);  // ?? ?????? ??? ??? ?????? ?? ?????   ( ??????, ???????? and etc )
-    CHook::NOP(g_libGTASA + 0x006A84E0, 1);  // ?? ?????? ??? ??? ?????? ?? ?????  ( ??????, ???????? and etc )
+    if (VER_x32) CHook::NOP(g_libGTASA + 0x004D8700, 1);  // CCoronas::RenderSunReflection crash
+    if (VER_x32) CHook::NOP(g_libGTASA + 0x006A852C, 1);  // ?? ?????? ??? ??? ?????? ?? ?????   ( ??????, ???????? and etc )
+    if (VER_x32) CHook::NOP(g_libGTASA + 0x006A84E0, 1);  // ?? ?????? ??? ??? ?????? ?? ?????  ( ??????, ???????? and etc )
 #endif
 
     CHook::NOP(g_libGTASA + (VER_x32 ? 0x0046BE88 : 0x55774C), 2);	// CStreaming::ms_memoryAvailable = (int)v24
@@ -211,11 +211,11 @@ void ApplyPatches()
     uintptr_t v106 = g_libGTASA + 0x1D16EA;
     if ( mprotect((void *)((g_libGTASA + 0x1D16EA) & 0xFFFFF000), 8u, 7) )
         mprotect((void *)(v106 & 0xFFFFF000), 8u, 3);
-    *(uintptr_t *)(g_libGTASA + 0x1D16EA) = 0x1000F44F;
+    if (VER_x32) *(uintptr_t *)(g_libGTASA + 0x1D16EA) = 0x1000F44F;
     *(uintptr_t *)(v106 + 4) = 0x680F44F;
     cacheflush(v106, v106 + 8, 0);
 
-    CHook::WriteMemory(g_libGTASA + 0x001D193A, 0x1600F44F, 4); 	// RenderQueue::RenderQueue
+    if (VER_x32) CHook::WriteMemory(g_libGTASA + 0x001D193A, 0x1600F44F, 4); 	// RenderQueue::RenderQueue
 #endif
 
 
@@ -259,22 +259,22 @@ void ApplyPatches()
     CHook::RET("_ZN11CPopulation15AddToPopulationEffff");
     CHook::RET("_ZN23CAEPedSpeechAudioEntity11AddSayEventEisjfhhh");
 #if VER_x32
-    CHook::NOP(g_libGTASA + (g_libGTASA ? 0x0040BF26 : 0x3AC8B2), 2); 	// CMessages::AddBigMessage from CPlayerInfo::KillPlayer
+    if (VER_x32) CHook::NOP(g_libGTASA + (g_libGTASA ? 0x0040BF26 : 0x3AC8B2), 2); 	// CMessages::AddBigMessage from CPlayerInfo::KillPlayer
 
-    CHook::NOP(g_libGTASA + 0x004C5902, 2);  // CCamera::ClearPlayerWeaponMode from CPedSamp::ClearWeaponTarget
+    if (VER_x32) CHook::NOP(g_libGTASA + 0x004C5902, 2);  // CCamera::ClearPlayerWeaponMode from CPedSamp::ClearWeaponTarget
     //CHook::NOP(g_libGTASA + 0x2FEE76, 2);	// CGarages::RespraysAreFree = true in CRunningScript::ProcessCommands800To899
-    CHook::NOP(g_libGTASA + (g_libGTASA ? 0x003F395E : 0x39840A), 2);	// CStreaming::Shutdown from CGame::Shutdown
+    if (VER_x32) CHook::NOP(g_libGTASA + (g_libGTASA ? 0x003F395E : 0x39840A), 2);	// CStreaming::Shutdown from CGame::Shutdown
 
     //	CHook::WriteMemory(g_libGTASA + 0x2C3868, "\x00\x20\x70\x47", 4); 					// CGameLogic::IsCoopGameGoingOn
 
     //CHook::WriteMemory(g_libGTASA + 0x001D16EA, "\x4F\xF4\x00\x10\x4F\xF4\x80\x06", 8); 	// RenderQueue::RenderQueue
     //CHook::WriteMemory(g_libGTASA + 0x001D193A, "\x4F\xF4\x00\x16", 4); 	// RenderQueue::RenderQueue
 
-    CHook::WriteMemory2(g_libGTASA + 0x003F4138, "\x03", 1); // RE3: Fix R* optimization that prevents peds to spawn
+    if (VER_x32) CHook::WriteMemory2(g_libGTASA + 0x003F4138, "\x03", 1); // RE3: Fix R* optimization that prevents peds to spawn
 #else
-    CHook::NOP(g_libGTASA + 0x5C3258, 1);  // CCamera::ClearPlayerWeaponMode from CPlayerPed::ClearWeaponTarget
+    if (VER_x32) CHook::NOP(g_libGTASA + 0x5C3258, 1);  // CCamera::ClearPlayerWeaponMode from CPlayerPed::ClearWeaponTarget
     //CHook::WriteMemory(g_libGTASA + 0x266FC8, "\xF5\x03\x08\x32", 4); //  RenderQueue::RenderQueue
-    CHook::WriteMemory2(g_libGTASA + 0x4D644C, "\x1F\x0D\x00\x71", 4); // RE3: Fix R* optimization that prevents peds to spawn
+    if (VER_x32) CHook::WriteMemory2(g_libGTASA + 0x4D644C, "\x1F\x0D\x00\x71", 4); // RE3: Fix R* optimization that prevents peds to spawn
 #endif
 
 }
@@ -289,9 +289,9 @@ void ApplyInGamePatches()
 
 
 #if VER_x32
-    CHook::WriteMemory2(g_libGTASA + 0x004C36E2, (uintptr_t)"\xE0", 1);
+    if (VER_x32) CHook::WriteMemory2(g_libGTASA + 0x004C36E2, (uintptr_t)"\xE0", 1);
 #else
-    CHook::WriteMemory2(g_libGTASA + 0x5C0BC4, (uintptr_t)"\x34\x00\x80\x52", 4);
+    if (VER_x32) CHook::WriteMemory2(g_libGTASA + 0x5C0BC4, (uintptr_t)"\x34\x00\x80\x52", 4);
 #endif
 
     CHook::NOP(g_libGTASA + (VER_x32 ? 0x2ABA08 : 0x36A6E8), 2); // ????? ??????? ?????
@@ -304,8 +304,8 @@ void ApplyInGamePatches()
     CHook::NOP(g_libGTASA + (VER_x32 ? 0x00561AC2 : 0x682C1C), 2);
     CHook::NOP(g_libGTASA + (VER_x32 ? 0x0056BED4 : 0x68DD0C), 2);;
 
-    CHook::NOP(g_libGTASA + 0x2ABA08, 2);
-    CHook::NOP(g_libGTASA + 0x2AB990, 2);
+    if (VER_x32) CHook::NOP(g_libGTASA + 0x2ABA08, 2);
+    if (VER_x32) CHook::NOP(g_libGTASA + 0x2AB990, 2);
 
 
 

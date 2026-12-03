@@ -867,14 +867,14 @@ void RemoveOccluders(float X, float Y, float Z, float fRad)
 #if !VER_x32
     uintptr_t* numOccluders = (uintptr_t*)(g_libGTASA + 0x00CE8538);
 #else
-    uintptr_t* numOccluders = (uintptr_t*)(g_libGTASA + 0x00A45790);
+    uintptr_t* numOccluders = (uintptr_t*)(g_libGTASA + (VER_x32 ? 0x00A45790 : 0xce8538));
 #endif
     if (*numOccluders > 0)
     {
 #if !VER_x32
         char* v5 = (char*)(g_libGTASA + 0x00CE8538 + 8);
 #else
-        char* v5 = (char*)(g_libGTASA + 0x00A45790 + 8);
+        char* v5 = (char*)(g_libGTASA + (VER_x32 ? 0x00A45790 : 0xce8538) + 8);
 #endif
         for (int i = 0; i < *numOccluders; i++)
         {

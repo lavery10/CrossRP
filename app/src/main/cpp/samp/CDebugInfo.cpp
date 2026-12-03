@@ -35,13 +35,13 @@ void CDebugInfo::Draw()
 	ImVec2 pos;
 	if (m_uiDrawDebug)
 	{
-		snprintf(&szStr[0], 30, "FPS: %.0f / %d", CTimer::game_FPS, *(uint32_t*)(g_libGTASA + 0x009FC8FC + 0x0C));
+		snprintf(&szStr[0], 30, "FPS: %.0f / %d", CTimer::game_FPS, *(uint32_t*)(g_libGTASA + (VER_x32 ? 0x009FC8FC : 0xc9b320) + 0x0C));
 		pos = ImVec2(pGUI->ScaleX(40.0f), pGUI->ScaleY(1080.0f - pGUI->GetFontSize() * 10));
 
 		pGUI->RenderText(pos, (ImU32)0xFFFFFFFF, true, &szStr[0]);
 
-		uint32_t msUsed = *(uint32_t*)(g_libGTASA + 0x00792B7C);
-		uint32_t msAvailable = *(uint32_t*)(g_libGTASA + 0x00685FA0);
+		uint32_t msUsed = *(uint32_t*)(g_libGTASA + (VER_x32 ? 0x00792B7C : 0x9729dc));
+		uint32_t msAvailable = *(uint32_t*)(g_libGTASA + (VER_x32 ? 0x00685FA0 : 0x85ebd8));
 		float percentUsed = ((float)msUsed/(float)msAvailable)*100;
 		snprintf(&szStrMem[0], 256, "MEM: %.1f/%.1f (%.1f %%)",
 				 (float)msUsed/ (1024*1024),

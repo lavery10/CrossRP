@@ -129,7 +129,7 @@ uintptr_t* sub_5212C(uintptr_t* a1)
     memset(reinterpret_cast<void*>(a1 + 0x50), 0, 0x23Au);
 
     reinterpret_cast<void(*)(uintptr_t)>(g_libGTASA + (VER_x32 ? 0x004AC974 + 1 : 0x5A5770))(*reinterpret_cast<uintptr_t*>(a1 + 0xC));
-    reinterpret_cast<void(*)(uintptr_t)>(g_libGTASA + 0x004AC984 + 1)(*reinterpret_cast<uintptr_t*>(a1 + 0xC));
+    reinterpret_cast<void(*)(uintptr_t)>(g_libGTASA + (VER_x32 ? 0x004AC984 + 1 : 0x5a5780))(*reinterpret_cast<uintptr_t*>(a1 + 0xC));
 
     return a1;
 }
@@ -216,7 +216,7 @@ extern void sub_3F614(uintptr_t* a1, int a2)
                 v15 = g_libGTASA;
                 if ( (v14 & 0x800000) != 0 )
                 {
-                    *(uint32_t*)(0x6B7094 + g_libGTASA) = v14 & 0xF77FFFFF;
+                    if (VER_x32) *(uint32_t*)(0x6B7094 + g_libGTASA) = v14 & 0xF77FFFFF;
                     if ( (v16 & 1) == 0 )
                     {
                         v17 = (uint32_t*)(::operator new(4u));
@@ -261,7 +261,7 @@ void sub_6ED20(int a1, uintptr_t* a2, uintptr_t* a3, int a4, int a5, int a6)
         v9 = (int)Scene.m_pRwCamera;
         v17 = *(int*)(v9 + 0x60);
         v16 = *(int*)(v9 + 0x64);
-        *(int*)(g_libGTASA + 0xA5A154) = 3;
+        if (VER_x32) *(int*)(g_libGTASA + 0xA5A154) = 3;
         *(uintptr_t*)(v9 + 0x64) = *a3;
         *(uintptr_t*)(v9 + 0x60) = *a2;
         *(int *)((char *)0x6B7094 + v8) |= a1;
@@ -280,8 +280,8 @@ void sub_6ED20(int a1, uintptr_t* a2, uintptr_t* a3, int a4, int a5, int a6)
 
         if (((int (__fastcall *)(int))(g_libGTASA + (VER_x32 ? 0x004D42E0 + 1 : 0x5D48F8)))(v9) == 1)
         {
-            *(int *)(g_libGTASA + Scene.m_pRwCamera + 0x84) = *(int *)(g_libGTASA + 0xA5A160);
-            *(float *)(g_libGTASA + Scene.m_pRwCamera + 0x88) = *(float *)(g_libGTASA + 0xA5A160) * 100.0; //in gtasa
+            if (VER_x32) *(int *)(g_libGTASA + Scene.m_pRwCamera + 0x84) = *(int *)(g_libGTASA + 0xA5A160);
+            if (VER_x32) *(float *)(g_libGTASA + Scene.m_pRwCamera + 0x88) = *(float *)(g_libGTASA + 0xA5A160) * 100.0; //in gtasa
 
             *(uint8_t *)(v8 + 0xA5A15C) = 1;
             v21 = 0.0;
@@ -289,7 +289,7 @@ void sub_6ED20(int a1, uintptr_t* a2, uintptr_t* a3, int a4, int a5, int a6)
             v20 = 0;
 
             v77.z = 0.0f;
-                if ( g_libGTASA + 0x9421C5 )
+                if ( g_libGTASA + (VER_x32 ? 0x9421C5 : 0xba8925) )
                 {
                     v77 = *(CVector*)(0x960B50 + g_libGTASA);
                 }
@@ -299,7 +299,7 @@ void sub_6ED20(int a1, uintptr_t* a2, uintptr_t* a3, int a4, int a5, int a6)
             float cameraPosition[3] = {v77.x, v77.y, v77.z};
             ((void ( *)(float [3]))(0x001C0588 + g_libGTASA + 1))(cameraPosition);
 
-            if (*(int *)(g_libGTASA + 0x95957C))
+            if (*(int *)(g_libGTASA + (VER_x32 ? 0x95957C : 0xbc2418)))
             {
                 v18 = 0;
                 ((void (__fastcall *)(int, int *, int))((char *)0x001D5CF0 + 1 + g_libGTASA))(v9, &v18, 2);
@@ -323,8 +323,8 @@ void sub_6ED20(int a1, uintptr_t* a2, uintptr_t* a3, int a4, int a5, int a6)
                 if (dword_609F1C)
                     sub_3F614(dword_609F1C, 0);
                 ((void (*)(void))(g_libGTASA + (VER_x32 ? 0x0040EDF8 + 1 : 0x4F4220) ))();
-                ((void (*)(void))(g_libGTASA + 0x0040FBC4 + 1))();
-                ((void (*)(void))(g_libGTASA + 0x0040FD64 + 1))();
+                ((void (*)(void))(g_libGTASA + (VER_x32 ? 0x0040FBC4 + 1 : 0x4f4f38)))();
+                ((void (*)(void))(g_libGTASA + (VER_x32 ? 0x0040FD64 + 1 : 0x4f51ac)))();
             }
 
             ((void ( *)(int))((char *)0x001D5A14 + 1 + g_libGTASA))(v9);
@@ -334,7 +334,7 @@ void sub_6ED20(int a1, uintptr_t* a2, uintptr_t* a3, int a4, int a5, int a6)
         *(int *)((char *)0x6B7094 + v8) &= ~a1;
         *(int *)(v9 + 0x64) = v16;
         *(int *)(v9 + 0x60) = v17;
-        *(int *)(g_libGTASA + 0xA5A154) = 0;
+        if (VER_x32) *(int *)(g_libGTASA + 0xA5A154) = 0;
     }
 }
 RwRaster* dword_748F80;
@@ -354,11 +354,11 @@ int sub_6F04C()
     //  if ( *(uintptr_t *)(g_libGTASA + 0x63E464) )
     //{
     //Log("1");
-    ((void (*)())(g_libGTASA + 0x5C4974))();// CMirrors::CreateBuffer(CMirrors *this)
+    ((void (*)())(g_libGTASA + (VER_x32 ? 0x5C4974 : 0x6e8e6c)))();// CMirrors::CreateBuffer(CMirrors *this)
     // }
     v1 = *(uintptr_t*)(g_libGTASA + 0x6E04E4);
     if ( v1 >= 1 )
-        sub_6ED20(0x800000, *(uintptr_t**)(g_libGTASA + 0xA5A13C), *(uintptr_t**)(g_libGTASA + 0xA5A140), v1 == 2, 0, v1 == 3);
+        sub_6ED20(0x800000, *(uintptr_t**)(g_libGTASA + (VER_x32 ? 0xA5A13C : 0xcfe650)), *(uintptr_t**)(g_libGTASA + 0xA5A140), v1 == 2, 0, v1 == 3);
     v3 = settings_WaterReflLvl;
     if ( v3 >= 1 )                                // water
     {

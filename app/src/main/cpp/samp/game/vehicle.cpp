@@ -35,7 +35,7 @@ static bool GetFrameLTM(RpClump* clump, const char* name, RwMatrix& outLTM)
 #if !VER_x32
     RwFrame* f = ((RwFrame * (*)(RpClump*, const char*))(g_libGTASA + 0x0045BE78))(clump, name);
 #else
-    RwFrame* f = ((RwFrame * (*)(RpClump*, const char*))(g_libGTASA + 0x003856F4 + 1))(clump, name);
+    RwFrame* f = ((RwFrame * (*)(RpClump*, const char*))(g_libGTASA + (VER_x32 ? 0x003856F4 + 1 : 0x45be78)))(clump, name);
 #endif
     if (!f) return false;
     outLTM = f->ltm; // В твоём SDK у фрейма есть ltm
@@ -218,8 +218,8 @@ CVehicle::CVehicle(int iType, float fPosX, float fPosY, float fPosZ, float fRota
 
 //	Log("VEHICLE_SUBTYPE_CAR");
     RwFrame* pWheelLF = ((RwFrame * (*)(RpClump*, const char*))(g_libGTASA + (VER_x32 ? 0x003856F4 + 1 : 0x45BE78)))(m_pVehicle->m_pRpClump, "wheel_lf_dummy"); // GetFrameFromname
-    RwFrame* pWheelRF = ((RwFrame * (*)(RpClump*, const char*))(g_libGTASA + 0x003856F4 + 1))(m_pVehicle->m_pRpClump, "wheel_rf_dummy"); // GetFrameFromname
-    RwFrame* pWheelRB = ((RwFrame * (*)(RpClump*, const char*))(g_libGTASA + 0x003856F4 + 1))(m_pVehicle->m_pRpClump, "wheel_rb_dummy"); // GetFrameFromname
+    RwFrame* pWheelRF = ((RwFrame * (*)(RpClump*, const char*))(g_libGTASA + (VER_x32 ? 0x003856F4 + 1 : 0x45be78)))(m_pVehicle->m_pRpClump, "wheel_rf_dummy"); // GetFrameFromname
+    RwFrame* pWheelRB = ((RwFrame * (*)(RpClump*, const char*))(g_libGTASA + (VER_x32 ? 0x003856F4 + 1 : 0x45be78)))(m_pVehicle->m_pRpClump, "wheel_rb_dummy"); // GetFrameFromname
     RwFrame* pWheelLB = ((RwFrame * (*)(RpClump*, const char*))(g_libGTASA + (VER_x32 ? 0x003856F4 + 1 : 0x45BE78)))(m_pVehicle->m_pRpClump, "wheel_lb_dummy"); // GetFrameFromname
 #else
     RwFrame* pWheelLF = ((RwFrame * (*)(RpClump*, const char*))(g_libGTASA + 0x0045BE78))(m_pVehicle->m_pRpClump, "wheel_lf_dummy"); // GetFrameFromname
@@ -511,7 +511,7 @@ int32_t CVehicle::AddVehicleUpgrade(int32_t modelId)
 #if !VER_x32
     return ( ( int32_t(*)(CVehicleGta*, int32_t) )(g_libGTASA + 0x006AFF4C) )(m_pVehicle, modelId);
 #else
-    return ( ( int32_t(*)(CVehicleGta*, int32_t) )(g_libGTASA + 0x0058C66C + 1) )(m_pVehicle, modelId);
+    return ( ( int32_t(*)(CVehicleGta*, int32_t) )(g_libGTASA + (VER_x32 ? 0x0058C66C + 1 : 0x6aff4c)) )(m_pVehicle, modelId);
 #endif
 }
 
@@ -635,7 +635,7 @@ void CVehicle::RemovePassenger(CPedGta *pPed)
 #if !VER_x32
     ((bool (*)(CVehicleGta*, CPedGta*))(g_libGTASA + 0x006A813C))(m_pVehicle, pPed);
 #else
-    ((bool (*)(CVehicleGta*, CPedGta*))(g_libGTASA + 0x00584548 + 1))(m_pVehicle, pPed);
+    ((bool (*)(CVehicleGta*, CPedGta*))(g_libGTASA + (VER_x32 ? 0x00584548 + 1 : 0x6a813c)))(m_pVehicle, pPed);
 #endif
 
 }
@@ -646,7 +646,7 @@ void CVehicle::RemoveDriver(bool bDontTurnOffEngine)
 
     ((bool (*)(CVehicleGta*, bool))(g_libGTASA + 0x006A842C))(m_pVehicle, bDontTurnOffEngine);
 #else
-    ((bool (*)(CVehicleGta*, bool))(g_libGTASA + 0x005847CC + 1))(m_pVehicle, bDontTurnOffEngine);
+    ((bool (*)(CVehicleGta*, bool))(g_libGTASA + (VER_x32 ? 0x005847CC + 1 : 0x6a842c)))(m_pVehicle, bDontTurnOffEngine);
 #endif
 }
 
@@ -1380,8 +1380,8 @@ void CVehicle::ProcessWheelsOffset()
             RwFrame* pWheelLF = ((RwFrame * (*)(RpClump*, const char*))(g_libGTASA + 0x0045BE78))(m_pVehicle->m_pRpClump, "wheel_lf_dummy"); // GetFrameFromname
 			RwFrame* pWheelRF = ((RwFrame * (*)(RpClump*, const char*))(g_libGTASA + 0x0045BE78))(m_pVehicle->m_pRpClump, "wheel_rf_dummy"); // GetFrameFromname
 #else
-            RwFrame* pWheelLF = ((RwFrame * (*)(RpClump*, const char*))(g_libGTASA + 0x003856F4 + 1))(m_pVehicle->m_pRpClump, "wheel_lf_dummy"); // GetFrameFromname
-            RwFrame* pWheelRF = ((RwFrame * (*)(RpClump*, const char*))(g_libGTASA + 0x003856F4 + 1))(m_pVehicle->m_pRpClump, "wheel_rf_dummy"); // GetFrameFromname
+            RwFrame* pWheelLF = ((RwFrame * (*)(RpClump*, const char*))(g_libGTASA + (VER_x32 ? 0x003856F4 + 1 : 0x45be78)))(m_pVehicle->m_pRpClump, "wheel_lf_dummy"); // GetFrameFromname
+            RwFrame* pWheelRF = ((RwFrame * (*)(RpClump*, const char*))(g_libGTASA + (VER_x32 ? 0x003856F4 + 1 : 0x45be78)))(m_pVehicle->m_pRpClump, "wheel_rf_dummy"); // GetFrameFromname
 #endif
             /*if (m_fNewOffsetX)
             {
@@ -1409,8 +1409,8 @@ void CVehicle::ProcessWheelsOffset()
             RwFrame* pWheelRB = ((RwFrame * (*)(RpClump*, const char*))(g_libGTASA + 0x0045BE78))(m_pVehicle->m_pRpClump, "wheel_rb_dummy"); // GetFrameFromname
             RwFrame* pWheelLB = ((RwFrame * (*)(RpClump*, const char*))(g_libGTASA + 0x0045BE78))(m_pVehicle->m_pRpClump, "wheel_lb_dummy"); // GetFrameFromname
 #else
-            RwFrame* pWheelRB = ((RwFrame * (*)(RpClump*, const char*))(g_libGTASA + 0x003856F4 + 1))(m_pVehicle->m_pRpClump, "wheel_rb_dummy"); // GetFrameFromname
-            RwFrame* pWheelLB = ((RwFrame * (*)(RpClump*, const char*))(g_libGTASA + 0x003856F4 + 1))(m_pVehicle->m_pRpClump, "wheel_lb_dummy"); // GetFrameFromname
+            RwFrame* pWheelRB = ((RwFrame * (*)(RpClump*, const char*))(g_libGTASA + (VER_x32 ? 0x003856F4 + 1 : 0x45be78)))(m_pVehicle->m_pRpClump, "wheel_rb_dummy"); // GetFrameFromname
+            RwFrame* pWheelLB = ((RwFrame * (*)(RpClump*, const char*))(g_libGTASA + (VER_x32 ? 0x003856F4 + 1 : 0x45be78)))(m_pVehicle->m_pRpClump, "wheel_lb_dummy"); // GetFrameFromname
 #endif
 
             /*if (m_fNewOffsetY)
@@ -1481,7 +1481,7 @@ void CVehicle::SetComponentAngle(bool bUnk, int iID, float angle)
 #if !VER_x32
         ((void(*)(CVehicleGta*, int a2, int a3, int a4, float a5, uint8_t a6))(g_libGTASA + 0x00670B10))(m_pVehicle, 0, iID, bUnk, angle, 1); // CAutomobile::OpenDoor
 #else
-        ((void(*)(CVehicleGta*, int a2, int a3, int a4, float a5, uint8_t a6))(g_libGTASA + 0x005507F4 + 1))(m_pVehicle, 0, iID, bUnk, angle, 1); // CAutomobile::OpenDoor
+        ((void(*)(CVehicleGta*, int a2, int a3, int a4, float a5, uint8_t a6))(g_libGTASA + (VER_x32 ? 0x005507F4 + 1 : 0x670b10)))(m_pVehicle, 0, iID, bUnk, angle, 1); // CAutomobile::OpenDoor
 #endif
     }
 }
@@ -1506,7 +1506,7 @@ void CVehicle::SetComponentVisibleInternal(const char* szComponent, bool bVisibl
 #if !VER_x32
     RwFrame* pFrame = ((RwFrame * (*)(RpClump*, const char*))(g_libGTASA + 0x0045BE78))(m_pVehicle->m_pRpClump, szComponent); // GetFrameFromname
 #else
-    RwFrame* pFrame = ((RwFrame * (*)(RpClump*, const char*))(g_libGTASA + 0x003856F4 + 1))(m_pVehicle->m_pRpClump, szComponent); // GetFrameFromname
+    RwFrame* pFrame = ((RwFrame * (*)(RpClump*, const char*))(g_libGTASA + (VER_x32 ? 0x003856F4 + 1 : 0x45be78)))(m_pVehicle->m_pRpClump, szComponent); // GetFrameFromname
 #endif
 
     if (pFrame != nullptr)
@@ -1542,7 +1542,7 @@ void CVehicle::SetComponentVisibleInternal(const char* szComponent, bool bVisibl
 #if !VER_x32
                 int       AtomicId = ((int(*)(RwObject*))(g_libGTASA + 0x006F9D68))(pAtomic); // CVisibilityPlugins::GetAtomicId
 #else
-                int       AtomicId = ((int(*)(RwObject*))(g_libGTASA + 0x005D4B54 + 1))(pAtomic); // CVisibilityPlugins::GetAtomicId
+                int       AtomicId = ((int(*)(RwObject*))(g_libGTASA + (VER_x32 ? 0x005D4B54 + 1 : 0x6f9d68)))(pAtomic); // CVisibilityPlugins::GetAtomicId
 #endif
 
                 if (!(AtomicId & ATOMIC_ID_FLAG_TWO_VERSIONS_DAMAGED))
@@ -1768,7 +1768,7 @@ void CVehicle::SetLightStatus(uint8_t bLight, uint8_t bLightStatus)
 #if !VER_x32
         ((uint8_t(*)(uintptr_t, uint8_t, uint8_t))(g_libGTASA + 0x690948))(((uintptr_t)m_pVehicle + 1880), bLight, bLightStatus);
 #else
-        ((uint8_t(*)(uintptr_t, uint8_t, uint8_t))(g_libGTASA + 0x0056E748 + 1))(((uintptr_t)m_pVehicle + 1460), bLight, bLightStatus);
+        ((uint8_t(*)(uintptr_t, uint8_t, uint8_t))(g_libGTASA + (VER_x32 ? 0x0056E748 + 1 : 0x690948)))(((uintptr_t)m_pVehicle + 1460), bLight, bLightStatus);
 #endif
     }
 }
@@ -1790,7 +1790,7 @@ uint8_t CVehicle::GetLightStatus(uint8_t bLight)
 #if !VER_x32
         return ((uint8_t(*)(uintptr_t, uint8_t))(g_libGTASA + 0x69096C))(((uintptr_t)m_pVehicle + 1880), bLight);
 #else
-        return ((uint8_t(*)(uintptr_t, uint8_t))(g_libGTASA + 0x0056E762 + 1))(((uintptr_t)m_pVehicle + 1460), bLight);
+        return ((uint8_t(*)(uintptr_t, uint8_t))(g_libGTASA + (VER_x32 ? 0x0056E762 + 1 : 0x69096c)))(((uintptr_t)m_pVehicle + 1460), bLight);
 #endif
     }
     return 0;
@@ -1803,7 +1803,7 @@ uint8_t CVehicle::GetWheelStatus(eWheelPosition bWheel)
 #if !VER_x32
         return ((uint8_t(*)(uintptr_t, uint8_t))(g_libGTASA + 0x006909C4))(((uintptr_t)m_pVehicle + 1880), bWheel);
 #else
-        return ((uint8_t(*)(uintptr_t, uint8_t))(g_libGTASA + 0x0056E79E + 1))(((uintptr_t)m_pVehicle + 1460), bWheel);
+        return ((uint8_t(*)(uintptr_t, uint8_t))(g_libGTASA + (VER_x32 ? 0x0056E79E + 1 : 0x6909c4)))(((uintptr_t)m_pVehicle + 1460), bWheel);
 #endif
     }
     return 0;
@@ -1817,7 +1817,7 @@ void CVehicle::SetWheelStatus(eWheelPosition bWheel, uint8_t bTireStatus)
 #if !VER_x32
         ((uint8_t(*)(uintptr_t, uint8_t, uint8_t))(g_libGTASA + 0x006909B8))(((uintptr_t)m_pVehicle + 1880), bWheel, bTireStatus);
 #else
-        ((uint8_t(*)(uintptr_t, uint8_t, uint8_t))(g_libGTASA + 0x0056E798 + 1))(((uintptr_t)m_pVehicle + 1460), bWheel, bTireStatus);
+        ((uint8_t(*)(uintptr_t, uint8_t, uint8_t))(g_libGTASA + (VER_x32 ? 0x0056E798 + 1 : 0x6909b8)))(((uintptr_t)m_pVehicle + 1460), bWheel, bTireStatus);
 #endif
     }
 }
@@ -1975,7 +1975,7 @@ bool CVehicle::IsTrailer()
 #if !VER_x32
     return ((bool (*)(int)) (g_libGTASA + 0x0045D064))(m_pVehicle->nModelIndex);
 #else
-    return ((bool (*)(int)) (g_libGTASA + 0x003863B0 + 1))(m_pVehicle->nModelIndex);
+    return ((bool (*)(int)) (g_libGTASA + (VER_x32 ? 0x003863B0 + 1 : 0x45d064)))(m_pVehicle->nModelIndex);
 #endif
 }
 
@@ -2271,7 +2271,7 @@ static RwFrame* GetFrameFromName(RpClump* clump, const char* name)
 #if !VER_x32
     return ((RwFrame * (*)(RpClump*, const char*))(g_libGTASA + 0x0045BE78))(clump, name);
 #else
-    return ((RwFrame * (*)(RpClump*, const char*))(g_libGTASA + 0x003856F4 + 1))(clump, name);
+    return ((RwFrame * (*)(RpClump*, const char*))(g_libGTASA + (VER_x32 ? 0x003856F4 + 1 : 0x45be78)))(clump, name);
 #endif
 }
 
@@ -2404,7 +2404,7 @@ void CVehicle::ProcessCoplightBarBlink()
 #if !VER_x32
     auto GetFrameFromNameFn = reinterpret_cast<RwFrame* (*)(RpClump*, const char*)>(g_libGTASA + 0x0045BE78);
 #else
-    auto GetFrameFromNameFn = reinterpret_cast<RwFrame* (*)(RpClump*, const char*)>(g_libGTASA + 0x003856F4 + 1);
+    auto GetFrameFromNameFn = reinterpret_cast<RwFrame* (*)(RpClump*, const char*)>(g_libGTASA + (VER_x32 ? 0x003856F4 + 1 : 0x45be78));
 #endif
 
     CVector R, U, A, P;
@@ -2516,7 +2516,7 @@ void CVehicle::ProcessCoplightBarBlink()
 #if !VER_x32
             if (RwFrame* f = reinterpret_cast<RwFrame* (*)(RpClump*, const char*)>(g_libGTASA + 0x0045BE78)(m_pVehicle->m_pRpClump, wheels[i]))
 #else
-            if (RwFrame* f = reinterpret_cast<RwFrame* (*)(RpClump*, const char*)>(g_libGTASA + 0x003856F4 + 1)(m_pVehicle->m_pRpClump, wheels[i]))
+            if (RwFrame* f = reinterpret_cast<RwFrame* (*)(RpClump*, const char*)>(g_libGTASA + (VER_x32 ? 0x003856F4 + 1 : 0x45be78))(m_pVehicle->m_pRpClump, wheels[i]))
 #endif
             { zMin = std::min(zMin, f->ltm.pos.z); n++; }
         }

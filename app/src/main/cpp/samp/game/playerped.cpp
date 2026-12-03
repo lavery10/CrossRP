@@ -490,7 +490,7 @@ void CPlayerPed::ApplyCommandTask(char* a2, int a4, int a5, int a6, CVector* a7,
 	// 00958484 - g_ikChainManager
 	// 00463188 addr
 	((int(*)(uintptr_t a1, char* a2, uint32_t a3, int a4, int a5, int a6, CVector* a7, char a8, float a9, int a10, int a11, char a12))(g_libGTASA + (VER_x32 ? 0x004D36E2 + 1 : 0x5D3884)))
-		(g_libGTASA + 0x009F9D4C, a2, dwPed, a4, a5, a6, a7, a8, a9, a10, a11, a12);
+		(g_libGTASA + (VER_x32 ? 0x009F9D4C : 0xc98340), a2, dwPed, a4, a5, a6, a7, a8, a9, a10, a11, a12);
 
 }
 
@@ -1367,7 +1367,7 @@ void CPlayerPed::PlayAnimByIdx(int idx, float BlendData, bool loop, bool freeze,
 
 bool IsBlendAssocGroupLoaded(int iGroup)
 {
-	uintptr_t* pBlendAssocGroup = *(uintptr_t * *)(g_libGTASA + 0x00942184); // CAnimManager::ms_aAnimAssocGroups
+	uintptr_t* pBlendAssocGroup = *(uintptr_t * *)(g_libGTASA + (VER_x32 ? 0x00942184 : 0xba88a8)); // CAnimManager::ms_aAnimAssocGroups
 	uintptr_t blendAssoc = (uintptr_t)pBlendAssocGroup;
 	blendAssoc += (iGroup * 20);
 	pBlendAssocGroup = (uintptr_t*)blendAssoc;
@@ -1428,7 +1428,7 @@ void CPlayerPed::SetMoveAnim(int iAnimGroup)
 		uint8_t bLoaded = *((uint8_t*)pAnimBlock + 16);
 		if (!bLoaded)
 		{
-			uintptr_t animBlocks = (uintptr_t)(g_libGTASA + 0x00940AFC);
+			uintptr_t animBlocks = (uintptr_t)(g_libGTASA + (VER_x32 ? 0x00940AFC : 0xba7220));
 			uintptr_t idx = (pAnimBlock - animBlocks) / 32;
 
 			uintptr_t modelId = idx + 25575;

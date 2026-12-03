@@ -708,9 +708,9 @@ bool CLocalPlayer::Spawn()
 
     m_pPlayerPed->m_pPed->m_nPedState = PED_NONE;
 #if VER_x32
-    *(uint8_t*)(g_libGTASA + 0x007A1F11) = 0;
+    if (VER_x32) *(uint8_t*)(g_libGTASA + 0x007A1F11) = 0;
 #else
-    *(uint8_t*)(g_libGTASA + 0x00982111) = 0;
+    if (VER_x32) *(uint8_t*)(g_libGTASA + 0x00982111) = 0;
 #endif
     m_pPlayerPed->SetInterior(0, false);
 
@@ -1181,7 +1181,7 @@ void CLocalPlayer::ProcessSpectating()
 #if !VER_x32
                 auto* TheCamera = (uintptr_t*)(g_libGTASA + 0xBBA8D0);
 #else
-                auto* TheCamera = (uintptr_t*)(g_libGTASA + 0x00951FA8);
+                auto* TheCamera = (uintptr_t*)(g_libGTASA + (VER_x32 ? 0x00951FA8 : 0xbba8d0));
 #endif
                 CCamera::TakeControl(TheCamera, pPlayerPed->m_pPed,static_cast<eCamMode>(m_byteSpectateMode), eSwitchType::JUMPCUT, 1);
 
@@ -1195,7 +1195,7 @@ void CLocalPlayer::ProcessSpectating()
 #if !VER_x32
         auto* TheCamera = (uintptr_t*)(g_libGTASA + 0xBBA8D0);
 #else
-        auto* TheCamera = (uintptr_t*)(g_libGTASA + 0x00951FA8);
+        auto* TheCamera = (uintptr_t*)(g_libGTASA + (VER_x32 ? 0x00951FA8 : 0xbba8d0));
 #endif
         CCamera::TakeControl(TheCamera, pVehicle->m_pVehicle,static_cast<eCamMode>(m_byteSpectateMode), eSwitchType::JUMPCUT, 1);
         m_bSpectateProcessed = true;

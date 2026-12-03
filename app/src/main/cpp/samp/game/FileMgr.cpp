@@ -7,17 +7,17 @@
 
 void CFileMgr::Initialise()
 {
-    CHook::CallFunction<void>(g_libGTASA + 0x003F0B74);
+    CHook::CallFunction<void>(g_libGTASA + (VER_x32 ? 0x003F0B74 : 0x4d282c));
 }
 
 int32_t CFileMgr::ChangeDir(const char *path)
 {
-    CHook::CallFunction<int32_t>(g_libGTASA + 0x003F0BE4);
+    CHook::CallFunction<int32_t>(g_libGTASA + (VER_x32 ? 0x003F0BE4 : 0x4d28b0));
 }
 
 int32_t CFileMgr::SetDir(const char *path)
 {
-    CHook::CallFunction<int32_t>(g_libGTASA + 0x003F0C54);
+    CHook::CallFunction<int32_t>(g_libGTASA + (VER_x32 ? 0x003F0C54 : 0x4d293c));
 }
 
 size_t CFileMgr::LoadFile(const char *path, uint8_t *buf, size_t size, const char *mode)

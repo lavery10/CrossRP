@@ -500,9 +500,9 @@ void CPed__ProcessControl_hook(uintptr_t thiz)
         CPed__ProcessControl(thiz);
         // restore
 #if VER_x32
-        CHook::WriteMemory2(g_libGTASA + 0x004A2A92, "\xFE\xF7\x81\xFF", 4);
+        if (VER_x32) CHook::WriteMemory2(g_libGTASA + 0x004A2A92, "\xFE\xF7\x81\xFF", 4);
 #else
-        CHook::WriteMemory2(g_libGTASA + 0x598D1C, "\x7A\xFB\xFF\x97", 4);
+        if (VER_x32) CHook::WriteMemory2(g_libGTASA + 0x598D1C, "\x7A\xFB\xFF\x97", 4);
 #endif
         CWorld::PlayerInFocus = 0;
         *pbyteCameraMode = byteSavedCameraMode;
