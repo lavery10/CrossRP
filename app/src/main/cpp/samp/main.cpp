@@ -313,6 +313,27 @@ void PrintSymbols(void *pc, void *lr) {
 }
 
 
+void CrashLog(const char *fmt, ...);
+static void DumpMaps(ucontext_t* c) {
+#if defined(__aarch64__)
+    uintptr_t pc = c->uc_mcontext.pc;
+    CrashLog("x0=%llx x1=%llx x2=%llx x3=%llx",
+      (unsigned long long)c->uc_mcontext.regs[0],
+      (unsigned long long)c->uc_mcontext.regs[1],
+      (unsigned long long)c->uc_mcontext.regs[2],
+      (unsigned long long)c->uc_mcontext.regs[3]);
+    FILE* f = fopen("/proc/self/maps", "r");
+    if (!f) return;
+    char line[512];
+    while (fgets(line, sizeof(line), f)) {
+        unsigned long long a = 0, b = 0;
+        if (sscanf(line, "%llx-%llx", &a, &b) == 2
+            && pc >= a && pc < b)
+            CrashLog("MAP %s", line);
+    }
+    fclose(f);
+#endif
+}
 struct sigaction act_old;
 struct sigaction act1_old;
 struct sigaction act2_old;
@@ -330,6 +351,7 @@ void handler(int signum, siginfo_t *info, void* contextPtr)
         #if defined(__aarch64__)
         CrashLog("PC rel libGTASA: 0x%llx  LR rel: 0x%llx", (unsigned long long)(context->uc_mcontext.pc - g_libGTASA), (unsigned long long)(context->uc_mcontext.regs[30] - g_libGTASA));
 #endif
+        DumpMaps(context);
         PRINT_CRASH_STATES(context);
 
         CStackTrace::printBacktrace();
@@ -354,6 +376,7 @@ void handler1(int signum, siginfo_t *info, void* contextPtr)
         #if defined(__aarch64__)
         CrashLog("PC rel libGTASA: 0x%llx  LR rel: 0x%llx", (unsigned long long)(context->uc_mcontext.pc - g_libGTASA), (unsigned long long)(context->uc_mcontext.regs[30] - g_libGTASA));
 #endif
+        DumpMaps(context);
         PRINT_CRASH_STATES(context);
 
         CStackTrace::printBacktrace();
@@ -378,6 +401,7 @@ void handler2(int signum, siginfo_t *info, void* contextPtr)
         #if defined(__aarch64__)
         CrashLog("PC rel libGTASA: 0x%llx  LR rel: 0x%llx", (unsigned long long)(context->uc_mcontext.pc - g_libGTASA), (unsigned long long)(context->uc_mcontext.regs[30] - g_libGTASA));
 #endif
+        DumpMaps(context);
         PRINT_CRASH_STATES(context);
 
         CStackTrace::printBacktrace();
@@ -402,6 +426,7 @@ void handler3(int signum, siginfo_t *info, void* contextPtr)
         #if defined(__aarch64__)
         CrashLog("PC rel libGTASA: 0x%llx  LR rel: 0x%llx", (unsigned long long)(context->uc_mcontext.pc - g_libGTASA), (unsigned long long)(context->uc_mcontext.regs[30] - g_libGTASA));
 #endif
+        DumpMaps(context);
         PRINT_CRASH_STATES(context);
 
         CStackTrace::printBacktrace();
@@ -426,6 +451,7 @@ void handler4(int signum, siginfo_t *info, void* contextPtr)
         #if defined(__aarch64__)
         CrashLog("PC rel libGTASA: 0x%llx  LR rel: 0x%llx", (unsigned long long)(context->uc_mcontext.pc - g_libGTASA), (unsigned long long)(context->uc_mcontext.regs[30] - g_libGTASA));
 #endif
+        DumpMaps(context);
         PRINT_CRASH_STATES(context);
 
         CStackTrace::printBacktrace();
