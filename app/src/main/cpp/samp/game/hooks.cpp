@@ -1554,8 +1554,8 @@ void CGame__Process_hook()
 
     //FIXME
     ((void(*)())(g_libGTASA + (VER_x32 ? 0x003F8B50 + 1 : 0x4DB464)))(); // CPad::UpdatePads()
-    ((void(*)())(g_libGTASA + 0x002B03F8 + 1))(); // CTouchInterface::Clear()
-    ((void(*)())(g_libGTASA + 0x0028C178 + 1))(); // CHID::Update()
+    ((void(*)())(g_libGTASA + (VER_x32 ? 0x002B03F8 + 1 : 0x36f374)))(); // CTouchInterface::Clear()
+    ((void(*)())(g_libGTASA + (VER_x32 ? 0x0028C178 + 1 : 0x3467bc)))(); // CHID::Update()
 
 //	auto g_LoadMonitor = (uintptr_t *) (g_libGTASA + 0x009595EC);
 //	((void(*)(uintptr_t*))(g_libGTASA + 0x003F4FB6 + 1))(g_LoadMonitor); // CLoadMonitor::BeginFrame
@@ -1572,14 +1572,14 @@ void CGame__Process_hook()
 
     if ( !CTimer::m_CodePause )
     {
-        auto gMobileMenu = (uintptr_t *) (g_libGTASA + 0x006E0074);
+        auto gMobileMenu = (uintptr_t *) (g_libGTASA + (VER_x32 ? 0x006E0074 : 0x8be780));
         ((void(*)(uintptr_t*))(g_libGTASA + (VER_x32 ? 0x0029A730 + 1 : 0x356A7C)))(gMobileMenu); // MobileMenu::Update
     }
 
     // ((void(*)())(g_libGTASA + 0x0042CF54 + 1))(); // CTheZones::Update()
     ((void(*)())(g_libGTASA + (VER_x32 ? 0x004D4F00 + 1 : 0x5D5610)))(); // CCover::Update()
 
-    auto TheCamera = (uintptr_t *) (g_libGTASA + 0x00951FA8);
+    auto TheCamera = (uintptr_t *) (g_libGTASA + (VER_x32 ? 0x00951FA8 : 0xbba8d0));
 
 //	auto p_tx = (CSimpleTransform *)&TheCamera + 0x14 + 0x30;
 //	if ( !TheCamera.m_pMat )
@@ -1587,19 +1587,19 @@ void CGame__Process_hook()
 
     //CAudioZones::Update(0, p_tx->m_translate);
 
-    *(int32_t*)(g_libGTASA + 0x00A7D22C) = 0; // CWindModifiers::Number
+    *(int32_t*)(g_libGTASA + (VER_x32 ? 0x00A7D22C : 0xd217f8)) = 0; // CWindModifiers::Number
 
     if ( !CTimer::m_CodePause && !CTimer::m_UserPause )
     {
         ((void (*)()) (g_libGTASA + (VER_x32 ? 0x005C8884 + 1 : 0x6ECCE4)))(); // CSprite2d::SetRecipNearClip();
-        ((void (*)()) (g_libGTASA + 0x005C89F8 + 1))(); // CSprite2d::InitPerFrame();
-        ((void (*)()) (g_libGTASA + 0x005A8A74 + 1))(); // CFont::InitPerFrame()
+        ((void (*)()) (g_libGTASA + (VER_x32 ? 0x005C89F8 + 1 : 0x6ecf00)))(); // CSprite2d::InitPerFrame();
+        ((void (*)()) (g_libGTASA + (VER_x32 ? 0x005A8A74 + 1 : 0x6cc898)))(); // CFont::InitPerFrame()
 //		((void (*)()) (g_libGTASA + 0x002FEB2C + 1))(); // CCheat::DoCheats();
 //		((void (*)()) (g_libGTASA + 0x003E33C8 + 1))(); // CClock::Update()
 
         ((void (*)()) (g_libGTASA + (VER_x32 ? 0x005CC2E8 + 1 : 0x6F0BD8)))(); // CWeather::Update()
-        ((void(*)())(g_libGTASA + 0x0032AED8 + 1))(); // CTheScripts::Process()
-        ((void(*)())(g_libGTASA + 0x002D9818 + 1))(); // CCollision::Update()
+        ((void(*)())(g_libGTASA + (VER_x32 ? 0x0032AED8 + 1 : 0x3f3ad8)))(); // CTheScripts::Process()
+        ((void(*)())(g_libGTASA + (VER_x32 ? 0x002D9818 + 1 : 0x39c3d8)))(); // CCollision::Update()
 
 //		auto ThePaths = (uintptr_t *) (g_libGTASA + 0x007A61F0);
 //		((void (*)(uintptr_t *)) (g_libGTASA + 0x003195F4 + 1))(ThePaths); // CPathFind::UpdateStreaming
@@ -1608,21 +1608,21 @@ void CGame__Process_hook()
 //		CHeli::UpdateHelis();
         //((void(*)())(g_libGTASA + 0x003036B4 + 1))(); // CDarkel::Update()
         ((void(*)())(g_libGTASA + (VER_x32 ? 0x005BE838 + 1 : 0x6E2F08)))(); // CSkidmarks::Update();
-        ((void(*)())(g_libGTASA + 0x005AB4C8 + 1))(); // CGlass::Update()
+        ((void(*)())(g_libGTASA + (VER_x32 ? 0x005AB4C8 + 1 : 0x6d032c)))(); // CGlass::Update()
 //		CWanted::UpdateEachFrame();
 //		((void(*)())(g_libGTASA + 0x003F3640 + 1))(); // CCreepingFire::Update();
         ((void(*)())(g_libGTASA + (VER_x32 ? 0x0035E4AC + 1 : 0x42CD30)))(); // CSetPieces::Update();
 
-        auto gFireManager = (uintptr_t *) (g_libGTASA + 0x00958800);
+        auto gFireManager = (uintptr_t *) (g_libGTASA + (VER_x32 ? 0x00958800 : 0xbc12d8));
         ((void (*)(uintptr_t *)) (g_libGTASA + (VER_x32 ? 0x003F1628 + 1 : 0x4D361C)))(gFireManager); // CFireManager::Update
 
 
         ((void(*)(bool))(g_libGTASA + (VER_x32 ? 0x004CC380 + 1 : 0x5CB5E0)))(false); // CPopulation::Update нужно (
 
-        ((void (*)()) (g_libGTASA + 0x005DB8E8 + 1))(); // CWeapon::UpdateWeapons()
+        ((void (*)()) (g_libGTASA + (VER_x32 ? 0x005DB8E8 + 1 : 0x700af4)))(); // CWeapon::UpdateWeapons()
         // ((void (*)()) (g_libGTASA + 0x0059EB48 + 1))(); // CClouds::Update()
         ((void (*)()) (g_libGTASA + (VER_x32 ? 0x005A6720 + 1 : 0x6CA130)))(); // CMovingThings::Update();
-        ((void(*)())(g_libGTASA + 0x005CBB20 + 1))(); // CWaterCannons::Update()
+        ((void(*)())(g_libGTASA + (VER_x32 ? 0x005CBB20 + 1 : 0x6f04cc)))(); // CWaterCannons::Update()
         //((void (*)()) (g_libGTASA + 0x004213FC + 1))(); // CUserDisplay::Process()
         ((void (*)()) (g_libGTASA + (VER_x32 ? 0x00427744 + 1 : 0x50BE40)))(); // CWorld::Process()
 
@@ -1638,8 +1638,8 @@ void CGame__Process_hook()
 //			((void (*)(uint8_t*)) (g_libGTASA + 0x004C1EC0 + 1))(&g_InterestingEvents); // CInterestingEvents::ScanForNearbyEntities
 
         ((void (*)()) (g_libGTASA + (VER_x32 ? 0x005B28D8 + 1 : 0x6D6E34)))(); // CPostEffects::Update()
-        ((void (*)()) (g_libGTASA + 0x0041EF78 + 1))(); // CTimeCycle::Update()
-        ((void (*)()) (g_libGTASA + 0x004CA834 + 1))(); // CPopCycle::Update()
+        ((void (*)()) (g_libGTASA + (VER_x32 ? 0x0041EF78 + 1 : 0x502adc)))(); // CTimeCycle::Update()
+        ((void (*)()) (g_libGTASA + (VER_x32 ? 0x004CA834 + 1 : 0x5c9c1c)))(); // CPopCycle::Update()
 
         ((void (*)(uintptr_t *)) (g_libGTASA + (VER_x32 ? 0x003DC7D0 + 1 : 0x4BAB78)))(TheCamera); // CCamera::Process()
 
@@ -1650,8 +1650,8 @@ void CGame__Process_hook()
         //((void (*)()) (g_libGTASA + 0x00301B68 + 1))(); // CPedToPlayerConversations::Update()
         //((void (*)()) (g_libGTASA + 0x002E388E + 1))(); // CBridge::Update()
         ((void (*)()) (g_libGTASA + (VER_x32 ? 0x005A3E40 + 1 : 0x6C75E4)))(); // CCoronas::DoSunAndMoon()
-        ((void (*)()) (g_libGTASA + 0x005A22C8 + 1))(); // CCoronas::Update()
-        ((void (*)()) (g_libGTASA + 0x005BD370 + 1))(); // CShadows::UpdatePermanentShadows()
+        ((void (*)()) (g_libGTASA + (VER_x32 ? 0x005A22C8 + 1 : 0x6c5be0)))(); // CCoronas::Update()
+        ((void (*)()) (g_libGTASA + (VER_x32 ? 0x005BD370 + 1 : 0x6e1bc4)))(); // CShadows::UpdatePermanentShadows()
         ((void (*)()) (g_libGTASA + (VER_x32 ? 0x002CA3A4 + 1 : 0x38B6DC)))(); // CCustomBuildingRenderer::Update()
 
         //
@@ -1662,20 +1662,20 @@ void CGame__Process_hook()
         //	((void (*)(CSimpleTransform*)) (g_libGTASA + 0x002CE120 + 1))(p_m_transform); // CPlantMgr::Update
         //
 
-        auto g_fx = *(uintptr_t *) (g_libGTASA + 0x00820520);
+        auto g_fx = *(uintptr_t *) (g_libGTASA + (VER_x32 ? 0x00820520 : 0xa062a8));
         auto temp = *(uintptr_t*)&TheCamera + 0x8D8;
         ((void (*)(uintptr_t*, uintptr_t, float )) (g_libGTASA + (VER_x32 ? 0x00363DE0 + 1 : 0x433F48)))(&g_fx, temp, CTimer::ms_fTimeStep / 50.0f); // Fx_c::Update
 
-        auto g_breakMan = (uintptr_t *) (g_libGTASA + 0x0099DD14);
+        auto g_breakMan = (uintptr_t *) (g_libGTASA + (VER_x32 ? 0x0099DD14 : 0xc31cf0));
         ((void (*)(uintptr_t*, float )) (g_libGTASA + (VER_x32 ? 0x0045267C + 1 : 0x53AFDC)))(g_breakMan, CTimer::ms_fTimeStep); // BreakManager_c::Update
 
-        auto g_procObjMan = (uintptr_t *) (g_libGTASA + 0x009A1F3C);
+        auto g_procObjMan = (uintptr_t *) (g_libGTASA + (VER_x32 ? 0x009A1F3C : 0xc36618));
         ((void (*)(uintptr_t* )) (g_libGTASA + (VER_x32 ? 0x004571A0 + 1 : 0x54077C)))(g_procObjMan); // ProcObjectMan_c::Update
 
-        auto g_waterCreatureMan = (uintptr_t *) (g_libGTASA + 0x00A14350);
+        auto g_waterCreatureMan = (uintptr_t *) (g_libGTASA + (VER_x32 ? 0x00A14350 : 0xcb4540));
         ((void (*)(uintptr_t*, float )) (g_libGTASA + (VER_x32 ? 0x004571A0 + 1 : 0x54077C)))(g_waterCreatureMan, CTimer::ms_fTimeStep / 50.0f); // WaterCreatureManager_c::Update
 
-        ((void (*)()) (g_libGTASA + 0x00596540 + 1))(); // CWaterLevel::PreRenderWater()
+        ((void (*)()) (g_libGTASA + (VER_x32 ? 0x00596540 + 1 : 0x6bb3a8)))(); // CWaterLevel::PreRenderWater()
     }
 //
 
