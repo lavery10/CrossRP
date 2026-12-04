@@ -32,7 +32,7 @@
 */
 
 #ifdef HAVE_CONFIG_H
-#include "../win32/config.h"
+#include "config.h"
 #endif
 
 #include "pitch.h"

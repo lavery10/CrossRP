@@ -30,7 +30,7 @@
 #define __VQ_MIPSR1_H__
 
 #ifdef HAVE_CONFIG_H
-#include "../../win32/config.h"
+#include "config.h"
 #endif
 
 #include "../mathops.h"
