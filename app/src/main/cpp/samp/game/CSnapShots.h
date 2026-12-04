@@ -29,3 +29,7 @@ public:
 
 
 #endif //BRSELL_CSNAPSHOTS_H
+/* arm64: stop pack(1) leak */
+#ifdef __aarch64__
+#pragma pack()
+#endif

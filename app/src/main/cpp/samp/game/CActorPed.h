@@ -18,3 +18,7 @@ public:
 public:
     CPedGta* m_pPed;
 };
+/* arm64: stop pack(1) leak */
+#ifdef __aarch64__
+#pragma pack()
+#endif

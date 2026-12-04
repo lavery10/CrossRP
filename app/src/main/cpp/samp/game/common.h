@@ -547,3 +547,7 @@ typedef struct _RECT
 #define OBJECT_DYN_BEER_1				1486
 #define OBJECT_CJ_BEER_B_2				1543
 #define OBJECT_CJ_PINT_GLASS			1546
+/* arm64: stop pack(1) leak */
+#ifdef __aarch64__
+#pragma pack()
+#endif

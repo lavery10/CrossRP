@@ -278,3 +278,7 @@ enum WidgetIDs : int32_t
     NUM_WIDGETS = 0xBE,
 };
 #endif //LIVERUSSIA_CGTAWIDGETS_H
+/* arm64: stop pack(1) leak */
+#ifdef __aarch64__
+#pragma pack()
+#endif
