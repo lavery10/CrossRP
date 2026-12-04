@@ -1,6 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<vector android:height="163.0dip" android:width="776.0dip" android:viewportWidth="776.0" android:viewportHeight="163.0"
-  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:aapt="http://schemas.android.com/aapt">
-    <path android:fillColor="@drawable/atm_action_button_bg__0" android:pathData="M20,0L756,0A20,20 0,0 1,776 20L776,143A20,20 0,0 1,756 163L20,163A20,20 0,0 1,0 143L0,20A20,20 0,0 1,20 0z" />
-    <path android:fillColor="#00000000" android:pathData="M20,0.5L756,0.5A19.5,19.5 0,0 1,775.5 20L775.5,143A19.5,19.5 0,0 1,756 162.5L20,162.5A19.5,19.5 0,0 1,0.5 143L0.5,20A19.5,19.5 0,0 1,20 0.5z" android:strokeColor="#ffffffff" android:strokeWidth="1.0" android:strokeAlpha="0.5" />
-</vector>

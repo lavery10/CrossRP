@@ -1,6 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<vector android:height="524.0dip" android:width="135.0dip" android:viewportWidth="135.0" android:viewportHeight="524.0"
-  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:aapt="http://schemas.android.com/aapt">
-    <path android:fillColor="@drawable/launcher_download_arrow__0" android:pathData="M0 30C0 13.43 13.43 0 30 0h88.18C127.47 0 135 7.53 135 16.82v490.36c0 9.29-7.53 16.82-16.82 16.82H30c-16.57 0-30-13.43-30-30V30Z" />
-    <path android:fillColor="#ffffffff" android:pathData="M63.18 237L29 267.22l34.18 30.21v-12.41h18.51v-35.6H63.18V237Z" android:fillType="evenOdd" />
-</vector>

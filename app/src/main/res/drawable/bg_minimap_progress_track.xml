@@ -1,7 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<!-- Echo Cross -->
-<!-- Telegram: @tasjJson -->
-<shape xmlns:android="http://schemas.android.com/apk/res/android">
-    <corners android:radius="999dp" />
-    <solid android:color="#33FFFFFF" />
-</shape>

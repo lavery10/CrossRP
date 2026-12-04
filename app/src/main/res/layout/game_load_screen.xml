@@ -1,110 +1,49 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout
-    xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
-    android:id="@+id/game_load_screen"
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:background="@drawable/launcher_home_background"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:clickable="true">
+    android:scaleType="centerCrop">
+    <com.tuyenmonkey.mkloader.MKLoader
+        android:id="@+id/loader"
+    android:layout_width="@dimen/_50sdp"
+    android:layout_height="@dimen/_40sdp"
+    android:layout_marginBottom="@dimen/_5sdp"
+    app:layout_constraintBottom_toTopOf="@+id/game_status"
+    app:layout_constraintEnd_toEndOf="parent"
+    app:layout_constraintStart_toStartOf="parent"
+    app:mk_color="@color/white"
+    app:mk_type="Whirlpool"/>
 
-    <!-- Фон -->
-    <ImageView
-        android:layout_width="0dp"
-        android:layout_height="0dp"
-        android:scaleType="centerCrop"
-        android:src="@drawable/fon_volya"
-        app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"/>
-
-    <!-- Логотип -->
-    <ImageView
-        android:id="@+id/imageView1"
-        android:layout_width="35dp"
-        android:layout_height="45dp"
-        android:src="@drawable/logo_volya"
-        app:layout_constraintBottom_toBottomOf="@+id/start_h_line"
-        app:layout_constraintStart_toStartOf="@+id/start_v_line"
-        app:layout_constraintWidth_percent="0.02"
-        app:layout_constraintHeight_percent="0.06" />
-
-    <!-- Название и версия -->
-    <LinearLayout
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:orientation="horizontal"
-        android:layout_marginStart="@dimen/_5sdp"
-        app:layout_constraintStart_toEndOf="@+id/imageView1"
-        app:layout_constraintBottom_toBottomOf="@+id/imageView1"
-        app:layout_constraintTop_toTopOf="@+id/imageView1">
-
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="@string/game_load_project_name_title"
-            android:textColor="#FFFFFFFF"
-            android:textSize="@dimen/_8sdp"
-            android:fontFamily="@font/akrobat_extra_bold" />
-
-        <TextView
-            android:id="@+id/config_version"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginStart="@dimen/_1sdp"
-            android:text="@string/game_load_project_version_title"
-            android:textColor="#65FFFFFF"
-            android:textSize="@dimen/_8sdp"
-            android:fontFamily="@font/akrobat_bold" />
-    </LinearLayout>
-
-    <!-- Анимация загрузки -->
-    <com.airbnb.lottie.LottieAnimationView
-        android:id="@+id/gameLoader"
-        android:layout_width="0dp"
-        android:layout_height="0dp"
-        app:layout_constraintEnd_toEndOf="@+id/end_v_line"
-        app:layout_constraintBottom_toBottomOf="@+id/start_h_line"
-        app:layout_constraintDimensionRatio="1:1"
-        app:layout_constraintHeight_percent="0.05"
-        app:lottie_autoPlay="true"
-        app:lottie_loop="true"
-        app:lottie_rawRes="@raw/loader_screen_progress" />
-
-    <!-- Статус загрузки -->
     <TextView
-        android:id="@+id/gameStatus"
+        android:textSize="@dimen/_12sdp"
+        android:textColor="#ffffffff"
+        android:id="@+id/game_status"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="ИДЁТ ЗАГРУЗКА ИГРЫ..."
-        android:textColor="#FFFFFFFF"
-        android:textSize="@dimen/_12sdp"
-        android:letterSpacing="0.17"
         android:fontFamily="@font/akrobat_bold"
-        app:layout_constraintEnd_toStartOf="@+id/gameLoader"
-        app:layout_constraintTop_toTopOf="@+id/gameLoader"
-        android:layout_marginEnd="@dimen/_3sdp"/>
-
-    <!-- Гайды -->
+        android:layout_marginEnd="@dimen/_5sdp"
+        android:letterSpacing="0.2"
+        app:layout_constraintBottom_toBottomOf="@+id/start_h_line"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"/>
     <androidx.constraintlayout.widget.Guideline
+        android:orientation="vertical"
         android:id="@+id/start_v_line"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:orientation="vertical"
-        app:layout_constraintGuide_percent="0.03" />
-
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        app:layout_constraintGuide_percent="0.03"/>
     <androidx.constraintlayout.widget.Guideline
-        android:id="@+id/start_h_line"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
         android:orientation="horizontal"
-        app:layout_constraintGuide_percent="0.95" />
-
+        android:id="@+id/start_h_line"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        app:layout_constraintGuide_percent="0.95"/>
     <androidx.constraintlayout.widget.Guideline
-        android:id="@+id/end_v_line"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
         android:orientation="vertical"
-        app:layout_constraintGuide_percent="0.9619" />
-
+        android:id="@+id/end_v_line"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        app:layout_constraintGuide_percent="0.95"/>
 </androidx.constraintlayout.widget.ConstraintLayout>

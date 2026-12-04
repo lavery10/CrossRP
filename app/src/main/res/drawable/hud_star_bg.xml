@@ -1,5 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<vector android:height="52.0dip" android:width="52.0dip" android:viewportWidth="52.0" android:viewportHeight="52.0"
-  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:aapt="http://schemas.android.com/aapt">
-    <path android:fillColor="@drawable/hud_star_bg__0" android:pathData="M26.879,3.917L32.426,14.859C32.856,15.708 33.668,16.298 34.609,16.445L46.73,18.339C47.528,18.464 47.846,19.442 47.274,20.013L38.581,28.67C37.906,29.341 37.596,30.296 37.747,31.235L39.691,43.349C39.819,44.146 38.987,44.751 38.268,44.383L27.348,38.791C26.501,38.357 25.497,38.357 24.65,38.791L13.731,44.383C13.012,44.751 12.179,44.146 12.307,43.349L14.251,31.235C14.402,30.296 14.092,29.341 13.418,28.67L4.725,20.013C4.153,19.442 4.47,18.464 5.269,18.339L17.39,16.445C18.33,16.298 19.142,15.708 19.572,14.859L25.119,3.917C25.485,3.196 26.514,3.196 26.879,3.917Z" android:strokeColor="@drawable/hud_star_bg__1" android:strokeWidth="1.97257" />
-</vector>

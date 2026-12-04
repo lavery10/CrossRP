@@ -1,7 +1,7 @@
 .gradle/
 .idea/
-.kotlin/
 build/
-local.properties
-*.i64
+.cxx/
 *.jks
+*.apk
+local.properties

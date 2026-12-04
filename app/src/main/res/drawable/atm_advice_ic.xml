@@ -1,6 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<vector android:height="32.0dip" android:width="14.0dip" android:viewportWidth="14.0" android:viewportHeight="32.0"
-  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:aapt="http://schemas.android.com/aapt">
-    <path android:fillColor="@drawable/atm_advice_ic__0" android:pathData="M0.672,11.535V13.084H3.937C4.795,13.084 5.353,13.96 4.966,14.703L1.044,22.24C-1.061,26.285 -0.04,31.837 4.635,31.994C9.675,32.163 14,28.926 14,26.638H12.612C12.195,28.961 6.919,30.51 6.225,28.187C5.67,26.328 11.177,16.311 14,11.535H0.672Z" />
-    <path android:fillColor="@drawable/atm_advice_ic__1" android:pathData="M14,4.837C14,7.509 11.764,9.674 9.005,9.674C6.246,9.674 4.01,7.509 4.01,4.837C4.01,2.166 6.246,0 9.005,0C11.764,0 14,2.166 14,4.837Z" />
-</vector>

@@ -21,14 +21,10 @@
 //----------------------------------------------------------------------------------
 package com.nvidia.devtech;
 
-import java.io.BufferedWriter;
-import java.io.File;
-import java.io.FileWriter;
-import java.io.IOException;
-import java.util.HashMap;
-
 import android.app.Activity;
 import android.os.Environment;
+
+import java.util.HashMap;
 
 /**
  * A helper class used to aid native code.
@@ -44,8 +40,7 @@ public class NvUtil
 	private NvUtil()
 	{
 		appLocalValues = new HashMap<String, String>();
-		appLocalValues.put("STORAGE_ROOT", 
-			Environment.getExternalStorageDirectory().getAbsolutePath());
+		appLocalValues.put("STORAGE_ROOT", Environment.getExternalStorageDirectory().getAbsolutePath());
 	}
 
 	public void setActivity(Activity activity)

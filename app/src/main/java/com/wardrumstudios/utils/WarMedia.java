@@ -14,7 +14,6 @@ public class WarMedia extends WarGamepad
 {
     private String baseDirectory;
     private String baseDirectoryRoot;
-    private String apkFileName;
 
     public String GetGameBaseDirectory() {
         if (Environment.getExternalStorageState().equals("mounted"))
@@ -25,6 +24,7 @@ public class WarMedia extends WarGamepad
                 String absolutePath = externalFilesDir.getAbsolutePath();
                 this.baseDirectoryRoot = absolutePath.substring(0, absolutePath.indexOf("/Android"));
                 return externalFilesDir.getAbsolutePath() + "/";
+                //return Environment.getExternalStorageDirectory() + "/SAMPMOBILE/";
             } catch (Exception e)
             {
             }
@@ -34,8 +34,6 @@ public class WarMedia extends WarGamepad
 
     public void onCreate(Bundle bundle)
     {
-        apkFileName = getApplicationContext().getPackageName();
-
         this.baseDirectory = GetGameBaseDirectory();
 
         NvUtil.getInstance().setActivity(this);
@@ -97,7 +95,7 @@ public class WarMedia extends WarGamepad
     }
     public int GetDeviceLocale() {
         System.out.println("**** GetDeviceLocale");
-        return 0;
+        return 7;
     }
 
     public boolean IsPhone() // TODO: implement this
@@ -144,7 +142,7 @@ public class WarMedia extends WarGamepad
     }
 
     public String GetAndroidBuildinfo(int i) {
-        System.out.println("**** GetAndroidBuildinfo");
+        System.out.println("**** GetAndroidBuildinfo " + i);
         switch (i) {
             case 0:
                 return Build.MANUFACTURER;
@@ -162,14 +160,15 @@ public class WarMedia extends WarGamepad
         return "no id";
     }
 
-    public String FileGetArchiveName(int type) {
-        switch (type) {
+    public String FileGetArchiveName(int i) {
+        System.out.println("**** FileGetArchiveName " + i);
+        switch (i) {
             case 0:
-                return this.apkFileName;
+                return ""; // apkFileName
             case 1:
-                return "main.8.com.rockstargames.gtasa.obb";
+                return ""; // expansionFileName
             case 2:
-                return "patch.8.com.rockstargames.gtasa.obb";
+                return ""; // this.patchFileName;
             default:
                 return "";
         }
@@ -284,12 +283,8 @@ public class WarMedia extends WarGamepad
         System.out.println("**** ScreenSetWakeLock");
     }
 
-    public boolean ServiceAppCommand(String cmd, String str2) {
-        System.out.println("**** ServiceAppCommand " + cmd + " " + str2);
-
-        if (cmd.equalsIgnoreCase("ForceGermanBuild")) {
-            return true;
-        }
+    public boolean ServiceAppCommand(String str, String str2) {
+        System.out.println("**** ServiceAppCommand " + str + " " + str2);
         return false;
     }
 

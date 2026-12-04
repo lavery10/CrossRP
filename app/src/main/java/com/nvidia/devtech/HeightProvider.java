@@ -1,7 +1,6 @@
 package com.nvidia.devtech;
 
 import android.app.Activity;
-import android.content.res.Configuration;
 import android.graphics.Rect;
 import android.graphics.drawable.ColorDrawable;
 import android.view.Gravity;
@@ -10,12 +9,6 @@ import android.view.ViewTreeObserver;
 import android.view.WindowManager;
 import android.widget.LinearLayout;
 import android.widget.PopupWindow;
-import android.widget.Toast;
-
-import java.io.BufferedWriter;
-import java.io.File;
-import java.io.FileWriter;
-import java.io.IOException;
 
 public class HeightProvider extends PopupWindow implements ViewTreeObserver.OnGlobalLayoutListener {
     private Activity mActivity;
