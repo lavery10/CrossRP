@@ -25,12 +25,12 @@ ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE
 POSSIBILITY OF SUCH DAMAGE.
 ***********************************************************************/
 #ifdef HAVE_CONFIG_H
-# include "config.h"
+# include "../../win32/config.h"
 #endif
 
-#include "main_FIX.h"
-#include "NSQ.h"
-#include "SigProc_FIX.h"
+#include "../fixed/main_FIX.h"
+#include "../NSQ.h"
+#include "../SigProc_FIX.h"
 
 #if defined(OPUS_HAVE_RTCD)
 

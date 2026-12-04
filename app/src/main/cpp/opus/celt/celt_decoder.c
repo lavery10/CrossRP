@@ -28,7 +28,7 @@
 */
 
 #ifdef HAVE_CONFIG_H
-#include "config.h"
+#include "../win32/config.h"
 #endif
 
 #define CELT_DECODER_C

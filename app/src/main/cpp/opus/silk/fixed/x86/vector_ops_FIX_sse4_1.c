@@ -26,7 +26,7 @@
 */
 
 #ifdef HAVE_CONFIG_H
-#include "config.h"
+#include "../../../win32/config.h"
 #endif
 
 #include <xmmintrin.h>
@@ -34,9 +34,9 @@
 #include <smmintrin.h>
 #include "main.h"
 
-#include "SigProc_FIX.h"
-#include "pitch.h"
-#include "celt/x86/x86cpu.h"
+#include "../../SigProc_FIX.h"
+#include "../../../celt/pitch.h"
+#include "../../../celt/x86/x86cpu.h"
 
 opus_int64 silk_inner_prod16_sse4_1(
     const opus_int16            *inVec1,            /*    I input vector 1                                              */

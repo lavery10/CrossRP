@@ -26,16 +26,16 @@
 */
 
 #ifdef HAVE_CONFIG_H
-#include "config.h"
+#include "../win32/config.h"
 #endif
 
 #include "opus_multistream.h"
 #include "opus.h"
 #include "opus_private.h"
-#include "stack_alloc.h"
+#include "../celt/stack_alloc.h"
 #include <stdarg.h>
-#include "float_cast.h"
-#include "os_support.h"
+#include "../celt/float_cast.h"
+#include "../celt/os_support.h"
 
 
 int validate_layout(const ChannelLayout *layout)

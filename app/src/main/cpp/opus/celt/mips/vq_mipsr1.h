@@ -30,11 +30,11 @@
 #define __VQ_MIPSR1_H__
 
 #ifdef HAVE_CONFIG_H
-#include "config.h"
+#include "../../win32/config.h"
 #endif
 
-#include "mathops.h"
-#include "arch.h"
+#include "../mathops.h"
+#include "../arch.h"
 
 #define OVERRIDE_vq_exp_rotation1
 static void exp_rotation1(celt_norm *X, int len, int stride, opus_val16 c, opus_val16 s)

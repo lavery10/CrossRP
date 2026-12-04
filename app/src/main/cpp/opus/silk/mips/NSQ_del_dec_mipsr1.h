@@ -29,11 +29,11 @@ POSSIBILITY OF SUCH DAMAGE.
 #define __NSQ_DEL_DEC_MIPSR1_H__
 
 #ifdef HAVE_CONFIG_H
-#include "config.h"
+#include "../../win32/config.h"
 #endif
 
 #include "main.h"
-#include "stack_alloc.h"
+#include "../../celt/stack_alloc.h"
 
 #define OVERRIDE_silk_noise_shape_quantizer_del_dec
 static inline void silk_noise_shape_quantizer_del_dec(

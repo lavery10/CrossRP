@@ -26,12 +26,12 @@ POSSIBILITY OF SUCH DAMAGE.
 ***********************************************************************/
 
 #ifdef HAVE_CONFIG_H
-#include "config.h"
+#include "../../win32/config.h"
 #endif
 
 #include "main_FIX.h"
-#include "stack_alloc.h"
-#include "tuning_parameters.h"
+#include "../../celt/stack_alloc.h"
+#include "../tuning_parameters.h"
 
 /* Find pitch lags */
 void silk_find_pitch_lags_FIX(

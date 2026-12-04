@@ -26,16 +26,16 @@
 */
 
 #ifdef HAVE_CONFIG_H
-#include "config.h"
+#include "../../win32/config.h"
 #endif
 
 #include <stdio.h>
 
-#include "mdct.h"
-#include "stack_alloc.h"
-#include "kiss_fft.h"
-#include "mdct.h"
-#include "modes.h"
+#include "../mdct.h"
+#include "../stack_alloc.h"
+#include "../kiss_fft.h"
+#include "../mdct.h"
+#include "../modes.h"
 
 #ifndef M_PI
 #define M_PI 3.141592653

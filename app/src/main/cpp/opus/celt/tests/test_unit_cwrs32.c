@@ -27,7 +27,7 @@
 */
 
 #ifdef HAVE_CONFIG_H
-#include "config.h"
+#include "../../win32/config.h"
 #endif
 
 #include <stdio.h>
@@ -40,13 +40,13 @@
 #endif
 
 #define CELT_C
-#include "stack_alloc.h"
-#include "entenc.c"
-#include "entdec.c"
-#include "entcode.c"
-#include "cwrs.c"
-#include "mathops.c"
-#include "rate.h"
+#include "../stack_alloc.h"
+#include "../entenc.c"
+#include "../entdec.c"
+#include "../entcode.c"
+#include "../cwrs.c"
+#include "../mathops.c"
+#include "../rate.h"
 
 #define NMAX (240)
 #define KMAX (128)

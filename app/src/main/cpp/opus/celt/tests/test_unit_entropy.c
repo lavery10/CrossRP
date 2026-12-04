@@ -27,7 +27,7 @@
 */
 
 #ifdef HAVE_CONFIG_H
-#include "config.h"
+#include "../../win32/config.h"
 #endif
 
 #include <stdlib.h>
@@ -35,14 +35,14 @@
 #include <math.h>
 #include <time.h>
 #define CELT_C
-#include "entcode.h"
-#include "entenc.h"
-#include "entdec.h"
+#include "../entcode.h"
+#include "../entenc.h"
+#include "../entdec.h"
 #include <string.h>
 
-#include "entenc.c"
-#include "entdec.c"
-#include "entcode.c"
+#include "../entenc.c"
+#include "../entdec.c"
+#include "../entcode.c"
 
 #ifndef M_LOG2E
 # define M_LOG2E    1.4426950408889634074

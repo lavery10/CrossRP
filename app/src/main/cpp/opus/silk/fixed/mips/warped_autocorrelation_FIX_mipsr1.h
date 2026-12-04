@@ -29,10 +29,10 @@ POSSIBILITY OF SUCH DAMAGE.
 #define __WARPED_AUTOCORRELATION_FIX_MIPSR1_H__
 
 #ifdef HAVE_CONFIG_H
-#include "config.h"
+#include "../../../win32/config.h"
 #endif
 
-#include "main_FIX.h"
+#include "../main_FIX.h"
 
 #undef QC
 #define QC  10

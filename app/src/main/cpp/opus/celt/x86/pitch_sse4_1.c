@@ -26,17 +26,17 @@
 */
 
 #ifdef HAVE_CONFIG_H
-#include "config.h"
+#include "../../win32/config.h"
 #endif
 
 #include <xmmintrin.h>
 #include <emmintrin.h>
 
-#include "macros.h"
-#include "celt_lpc.h"
-#include "stack_alloc.h"
-#include "mathops.h"
-#include "pitch.h"
+#include "../../silk/macros.h"
+#include "../celt_lpc.h"
+#include "../stack_alloc.h"
+#include "../mathops.h"
+#include "../pitch.h"
 
 #if defined(OPUS_X86_MAY_HAVE_SSE4_1) && defined(FIXED_POINT)
 #include <smmintrin.h>

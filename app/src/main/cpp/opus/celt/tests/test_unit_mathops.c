@@ -27,7 +27,7 @@
 */
 
 #ifdef HAVE_CONFIG_H
-#include "config.h"
+#include "../../win32/config.h"
 #endif
 
 #ifndef CUSTOM_MODES
@@ -36,8 +36,8 @@
 
 #include <stdio.h>
 #include <math.h>
-#include "mathops.h"
-#include "bands.h"
+#include "../mathops.h"
+#include "../bands.h"
 
 #ifdef FIXED_POINT
 #define WORD "%d"
