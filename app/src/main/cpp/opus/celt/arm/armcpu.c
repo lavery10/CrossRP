@@ -28,16 +28,16 @@
 /* Original code from libtheora modified to suit to Opus */
 
 #ifdef HAVE_CONFIG_H
-#include "config.h"
+#include "../../win32/config.h"
 #endif
 
 #ifdef OPUS_HAVE_RTCD
 
 #include "armcpu.h"
-#include "cpu_support.h"
-#include "os_support.h"
+#include "../cpu_support.h"
+#include "../os_support.h"
 #include "opus_types.h"
-#include "arch.h"
+#include "../arch.h"
 
 #define OPUS_CPU_ARM_V4_FLAG    (1<<OPUS_ARCH_ARM_V4)
 #define OPUS_CPU_ARM_EDSP_FLAG  (1<<OPUS_ARCH_ARM_EDSP)

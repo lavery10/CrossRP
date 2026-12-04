@@ -26,7 +26,7 @@
 */
 
 #ifdef HAVE_CONFIG_H
-#include "config.h"
+#include "../../win32/config.h"
 #endif
 
 #ifndef CUSTOM_MODES
@@ -35,9 +35,9 @@
 
 #include <stdio.h>
 #include <stdlib.h>
-#include "vq.h"
-#include "bands.h"
-#include "stack_alloc.h"
+#include "../vq.h"
+#include "../bands.h"
+#include "../stack_alloc.h"
 #include <math.h>
 
 

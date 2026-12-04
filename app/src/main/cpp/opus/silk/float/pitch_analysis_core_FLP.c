@@ -26,16 +26,16 @@ POSSIBILITY OF SUCH DAMAGE.
 ***********************************************************************/
 
 #ifdef HAVE_CONFIG_H
-#include "config.h"
+#include "../../win32/config.h"
 #endif
 
 /*****************************************************************************
 * Pitch analyser function
 ******************************************************************************/
 #include "SigProc_FLP.h"
-#include "SigProc_FIX.h"
-#include "pitch_est_defines.h"
-#include "pitch.h"
+#include "../SigProc_FIX.h"
+#include "../pitch_est_defines.h"
+#include "../../celt/pitch.h"
 
 #define SCRATCH_SIZE        22
 

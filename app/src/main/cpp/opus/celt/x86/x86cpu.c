@@ -26,13 +26,13 @@
 */
 
 #ifdef HAVE_CONFIG_H
-#include "config.h"
+#include "../../win32/config.h"
 #endif
 
-#include "cpu_support.h"
-#include "macros.h"
+#include "../cpu_support.h"
+#include "../../silk/macros.h"
 #include "main.h"
-#include "pitch.h"
+#include "../pitch.h"
 #include "x86cpu.h"
 
 #if defined(OPUS_HAVE_RTCD) && \

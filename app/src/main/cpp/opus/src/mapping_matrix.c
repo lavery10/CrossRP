@@ -26,11 +26,11 @@
 */
 
 #ifdef HAVE_CONFIG_H
-#include "config.h"
+#include "../win32/config.h"
 #endif
 
-#include "arch.h"
-#include "float_cast.h"
+#include "../celt/arch.h"
+#include "../celt/float_cast.h"
 #include "opus_private.h"
 #include "opus_defines.h"
 #include "mapping_matrix.h"

@@ -26,7 +26,7 @@ POSSIBILITY OF SUCH DAMAGE.
 ***********************************************************************/
 
 #ifdef HAVE_CONFIG_H
-#include "config.h"
+#include "../../win32/config.h"
 #endif
 
 #include <arm_neon.h>
@@ -34,7 +34,7 @@ POSSIBILITY OF SUCH DAMAGE.
 # include <string.h>
 #endif
 #include "main.h"
-#include "stack_alloc.h"
+#include "../../celt/stack_alloc.h"
 
 /* NEON intrinsics optimization now can only parallelize up to 4 delay decision states.    */
 /* If there are more states, C function is called, and this optimization must be expanded. */

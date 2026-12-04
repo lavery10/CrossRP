@@ -32,14 +32,14 @@
 
 #ifndef SKIP_CONFIG_H
 #ifdef HAVE_CONFIG_H
-#include "config.h"
+#include "../../win32/config.h"
 #endif
 #endif
 
-#include "kiss_fft.h"
-#include "_kiss_fft_guts.h"
-#include "mdct.h"
-#include "stack_alloc.h"
+#include "../kiss_fft.h"
+#include "../_kiss_fft_guts.h"
+#include "../mdct.h"
+#include "../stack_alloc.h"
 
 void clt_mdct_forward_neon(const mdct_lookup *l,
                            kiss_fft_scalar *in,

@@ -26,12 +26,12 @@ POSSIBILITY OF SUCH DAMAGE.
 ***********************************************************************/
 
 #ifdef HAVE_CONFIG_H
-#include "config.h"
+#include "../win32/config.h"
 #endif
 #ifdef FIXED_POINT
-#include "main_FIX.h"
+#include "fixed/main_FIX.h"
 #else
-#include "main_FLP.h"
+#include "float/main_FLP.h"
 #endif
 #include "tuning_parameters.h"
 

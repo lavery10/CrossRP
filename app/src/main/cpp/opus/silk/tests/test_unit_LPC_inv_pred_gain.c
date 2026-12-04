@@ -26,14 +26,14 @@ POSSIBILITY OF SUCH DAMAGE.
 ***********************************************************************/
 
 #ifdef HAVE_CONFIG_H
-#include "config.h"
+#include "../../win32/config.h"
 #endif
 
 #include <stdio.h>
 #include <stdlib.h>
-#include "celt/stack_alloc.h"
-#include "cpu_support.h"
-#include "SigProc_FIX.h"
+#include "../../celt/stack_alloc.h"
+#include "../../celt/cpu_support.h"
+#include "../SigProc_FIX.h"
 
 /* Computes the impulse response of the filter so we
    can catch filters that are definitely unstable. Some

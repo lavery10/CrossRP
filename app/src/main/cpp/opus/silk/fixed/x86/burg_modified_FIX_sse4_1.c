@@ -26,18 +26,18 @@
 */
 
 #ifdef HAVE_CONFIG_H
-#include "config.h"
+#include "../../../win32/config.h"
 #endif
 
 #include <xmmintrin.h>
 #include <emmintrin.h>
 #include <smmintrin.h>
 
-#include "SigProc_FIX.h"
-#include "define.h"
-#include "tuning_parameters.h"
-#include "pitch.h"
-#include "celt/x86/x86cpu.h"
+#include "../../SigProc_FIX.h"
+#include "../../define.h"
+#include "../../tuning_parameters.h"
+#include "../../../celt/pitch.h"
+#include "../../../celt/x86/x86cpu.h"
 
 #define MAX_FRAME_SIZE              384             /* subfr_length * nb_subfr = ( 0.005 * 16000 + 16 ) * 4 = 384 */
 

@@ -26,19 +26,19 @@ POSSIBILITY OF SUCH DAMAGE.
 ***********************************************************************/
 
 #ifdef HAVE_CONFIG_H
-#include "config.h"
+#include "../win32/config.h"
 #endif
 #include "define.h"
 #include "API.h"
 #include "control.h"
 #include "typedef.h"
-#include "stack_alloc.h"
+#include "../celt/stack_alloc.h"
 #include "structs.h"
 #include "tuning_parameters.h"
 #ifdef FIXED_POINT
-#include "main_FIX.h"
+#include "fixed/main_FIX.h"
 #else
-#include "main_FLP.h"
+#include "float/main_FLP.h"
 #endif
 
 /***************************************/
