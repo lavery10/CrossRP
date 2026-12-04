@@ -1737,9 +1737,15 @@ void CGame__Process_hook()
         g_procStep = 24;
         JNIEnv* env = g_pJavaWrapper->GetEnv();
         g_procStep = 25;
-        jclass clazz = env->GetObjectClass(g_pJavaWrapper->activity);
+        jobject act = g_pJavaWrapper
+            ? g_pJavaWrapper->activity : nullptr;
+        CrashLog("splash env=%p act=%p", env, act);
+        jclass clazz = (env && act)
+            ? env->GetObjectClass(act) : nullptr;
         g_procStep = 26;
-        jmethodID method = env->GetStaticMethodID(clazz, "hideBackGroundSplash", "()V");
+        jmethodID method = clazz
+            ? env->GetStaticMethodID(clazz, "hideBackGroundSplash", "()V")
+            : nullptr;
         g_procStep = 27;
         if (method) {
             env->CallStaticVoidMethod(clazz, method);
