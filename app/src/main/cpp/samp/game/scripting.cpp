@@ -3,7 +3,7 @@
 
 GAME_SCRIPT_THREAD* gst;
 char ScriptBuf[0xFF];
-uintptr_t *pdwParamVars[18];
+uint32_t *pdwParamVars[18];
 
 uint8_t ExecuteScriptBuf()
 {
@@ -71,7 +71,7 @@ int ScriptCommand(const SCRIPT_COMMAND *pScriptCommand, ...)
                     va_end(ap);
                     return 0;
                 }
-                uintptr *v = va_arg(ap, uintptr*);
+                uint32_t *v = va_arg(ap, uint32_t*);
                 ScriptBuf[buf_pos++] = 0x03;
                 pdwParamVars[var_pos] = v;
                 gst->dwLocalVar[var_pos] = *v;
