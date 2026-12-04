@@ -1,3 +1,4 @@
+void CrashLog(const char *fmt, ...);
 #ifndef VTOFF
 #define VTOFF(x) ((x) * sizeof(void*) / 4)
 #endif
