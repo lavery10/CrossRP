@@ -495,6 +495,19 @@ void CStreaming__Init2_hook()
 }
 
 void CrashLog(const char *fmt, ...);
+static void (*EntityAdd_orig)(void*) = nullptr;
+static void EntityAdd_hook(void* e) {
+    int idx = *(short*)((uintptr_t)e + 0x32);
+    void** tbl = (void**)(g_libGTASA + 0xb666e0);
+    uintptr_t mi = (idx >= 0 && idx < 30000)
+        ? (uintptr_t)tbl[idx] : 0;
+    if (!mi || !*(uintptr_t*)(mi + 0x30)) {
+        static int n = 0;
+        if (n++ < 20) CrashLog("EntityAdd skip idx=%d", idx);
+        return;
+    }
+    EntityAdd_orig(e);
+}
 static int (*CdStreamRead_orig)(int, void*, unsigned int, unsigned int) = nullptr;
 static int CdStreamRead_hook(int ch, void* buf, unsigned int off, unsigned int cnt) {
     uintptr_t* tbl = (uintptr_t*)(g_libGTASA + 0x8EAA40);
@@ -1160,6 +1173,7 @@ void InstallSpecialHooks()
 
     CHook::HookFunc(OBFUSCATE("_Z11OS_FileOpen14OSFileDataAreaPPvPKc16OSFileAccessType"), OS_FileOpen_hook, &OS_FileOpen);
     CHook::HookFunc(OBFUSCATE("_Z12CdStreamReadiPvjj"), CdStreamRead_hook, &CdStreamRead_orig);
+    if (!VER_x32) CHook::HookFunc(OBFUSCATE("_ZN7CEntity3AddEv"), EntityAdd_hook, &EntityAdd_orig);
 
 
 //	CHook::InlineHook(g_libGTASA, 0x00570C70, &cHandlingDataMgr__FindExactWord_hook, &cHandlingDataMgr__FindExactWord);
