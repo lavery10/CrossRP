@@ -32,6 +32,7 @@ jobs:
       - name: Fix build files for CI
         run: |
           rm -f local.properties
+          python3 fix_case.py
           # мёртвые/лишние репозитории
           sed -i "/artifacts.applovin.com/d; /mint.splunk.com/d" build.gradle
           echo "sdk.dir=$ANDROID_HOME" > local.properties
