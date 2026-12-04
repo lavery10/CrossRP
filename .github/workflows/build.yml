@@ -17,12 +17,12 @@ jobs:
           distribution: temurin
           java-version: 17
 
-      - uses: android-actions/setup-android@v3
 
       - name: Install NDK + CMake
         run: |
-          yes | sdkmanager --licenses >/dev/null || true
-          sdkmanager "platforms;android-34" "build-tools;34.0.0" "ndk;26.2.11394342" "cmake;3.22.1"
+          SM=$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager
+          yes | $SM --licenses >/dev/null || true
+          $SM "platforms;android-34" "build-tools;34.0.0" "ndk;26.2.11394342" "cmake;3.22.1"
 
       # AGP 8.2.1 не работает с gradle-9.0-milestone из wrapper, берём Gradle 8.4
       - uses: gradle/actions/setup-gradle@v4
