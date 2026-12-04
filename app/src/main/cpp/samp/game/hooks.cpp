@@ -1697,7 +1697,7 @@ void CGame__Process_hook()
         ((void (*)(uintptr_t* )) (g_libGTASA + (VER_x32 ? 0x004571A0 + 1 : 0x54077C)))(g_procObjMan); // ProcObjectMan_c::Update
 
         auto g_waterCreatureMan = (uintptr_t *) (g_libGTASA + (VER_x32 ? 0x00A14350 : 0xcb4540));
-        ((void (*)(uintptr_t*, float )) (g_libGTASA + (VER_x32 ? 0x004571A0 + 1 : 0x54077C)))(g_waterCreatureMan, CTimer::ms_fTimeStep / 50.0f); // WaterCreatureManager_c::Update
+        ((void (*)(uintptr_t*, float )) (g_libGTASA + (VER_x32 ? 0x004571A0 + 1 : 0x6b8098)))(g_waterCreatureMan, CTimer::ms_fTimeStep / 50.0f); // WaterCreatureManager_c::Update
 
         ((void (*)()) (g_libGTASA + (VER_x32 ? 0x00596540 + 1 : 0x6bb3a8)))(); // CWaterLevel::PreRenderWater()
     }
