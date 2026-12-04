@@ -11,20 +11,27 @@
 extern CJavaWrapper* g_pJavaWrapper;
 extern CGame *pGame;
 extern CNetGame *pNetGame;
+void CrashLog(const char *fmt, ...);
 RwTexture* CSnapShots::CreatePedSnapShot(int iModel, uint32_t dwColor, CVector *vecRot, float fZoom) {
     Log("CreatePedSnapShot: %d, %f, %f, %f", iModel, vecRot->x, vecRot->y, vecRot->z);
 
     CPlayerPed *pPed = new CPlayerPed(208, 0, 0.0f, 0.0f, 0.0f, 0.0f);
+    CrashLog("CPS new");
 
     float posZ = iModel == 162 ? 50.15f : 50.05f;
     float posY = fZoom * -2.25f;
     pPed->TeleportTo(0.0f, posY, posZ);
+    CrashLog("CPS tp");
     pPed->SetModelIndex(iModel);
+    CrashLog("CPS smi");
     pPed->SetGravityProcessing(false);
+    CrashLog("CPS grav");
     pPed->SetCollisionChecking(false);
+    CrashLog("CPS col");
 
     RwMatrix mat;
     pPed->GetMatrix(&mat);
+    CrashLog("CPS mat");
 
     if(vecRot->x != 0.0f) {
         //RwMatrixRotate(&mat, eAxis::X, vecRot->x);

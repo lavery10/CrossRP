@@ -801,6 +801,7 @@ void CPlayerPed::TogglePlayerControllable(bool bToggle, bool isTemp)
 }
 
 // 0.3.7
+void CrashLog(const char *fmt, ...);
 void CPlayerPed::SetModelIndex(unsigned int uiModel)
 {
 	if(!CUtil::GetPoolPed(m_dwGTAId)) return;
@@ -808,11 +809,14 @@ void CPlayerPed::SetModelIndex(unsigned int uiModel)
 	if(m_pPed)
 	{
 		DestroyFollowPedTask();
+		CrashLog("PSMI follow");
 		CEntity::SetModelIndex(uiModel);
+		CrashLog("PSMI entity");
 
 		// reset the Ped Audio Attributes
 	//	(( void (*)(uintptr_t, uintptr_t))(g_libGTASA+0x34B2A8+1))(((uintptr_t)m_pPed+660), (uintptr_t)m_pPed);
 	}
+        CrashLog("PSMI end");
 }
 
 bool CPlayerPed::IsAnimationPlaying(char* szAnimName)
