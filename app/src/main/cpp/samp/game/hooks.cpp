@@ -792,6 +792,8 @@ int CustomPipeRenderCB_hook(uintptr_t resEntry, uintptr_t object, uint8_t type, 
 int (*rxOpenGLDefaultAllInOneRenderCB)(uintptr_t resEntry, uintptr_t object, uint8_t type, uint32_t flags);
 int rxOpenGLDefaultAllInOneRenderCB_hook(uintptr_t resEntry, uintptr_t object, uint8_t type, uint32_t flags)
 {
+    if (!VER_x32)
+        return rxOpenGLDefaultAllInOneRenderCB(resEntry, object, type, flags);
     if (!resEntry)
         return 0;
     uint16_t size = *(uint16_t *)(resEntry + 26);
