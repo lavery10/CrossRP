@@ -39,6 +39,7 @@ RwTexture* CSnapShots::CreatePedSnapShot(int iModel, uint32_t dwColor, CVector *
         a2a.y = 0.0;
         a2a.z = 0.0;
         a2a.x = 1.0;
+        CrashLog("CPS2 rot");
         ((void (*)(RwMatrix*, CVector*, float, int))(g_libGTASA + (VER_x32 ? 0x001E38F4 + 1 : 0x27E710)))(&mat, &a2a, vecRot->x, 1);
     }
     if(vecRot->y != 0.0f) {
@@ -47,6 +48,7 @@ RwTexture* CSnapShots::CreatePedSnapShot(int iModel, uint32_t dwColor, CVector *
         a2a.z = 0.0;
         a2a.x = 0.0;
         a2a.y = 1.0;
+        CrashLog("CPS2 rot");
         ((void (*)(RwMatrix*, CVector*, float, int))(g_libGTASA + (VER_x32 ? 0x001E38F4 + 1 : 0x27E710)))(&mat, &a2a, vecRot->y, 1);
     }
     if(vecRot->z != 0.0f) {
@@ -55,21 +57,29 @@ RwTexture* CSnapShots::CreatePedSnapShot(int iModel, uint32_t dwColor, CVector *
         a2a.z = 1.0;
         a2a.x = 0.0;
         a2a.y = 0.0;
+        CrashLog("CPS2 rot");
         ((void (*)(RwMatrix*, CVector*, float, int))(g_libGTASA + (VER_x32 ? 0x001E38F4 + 1 : 0x27E710)))(&mat, &a2a, vecRot->z, 1);
     }
 
+    CrashLog("CPS2 before um");
     pPed->UpdateMatrix(mat);
 
 
 
+    CrashLog("CPS2 before add");
     pPed->Add();
 
+    CrashLog("CPS2 before begin");
     CRenderTarget::Begin(512, 512, (RwRGBA*)&dwColor,false);
+    CrashLog("CPS2 before anim");
     pPed->ClumpUpdateAnimations(100.0f, 1);
+    CrashLog("CPS2 before render");
     pPed->Render();
 
+    CrashLog("CPS2 before remove");
     pPed->Remove();
 
+    CrashLog("CPS2 before delete");
     delete pPed;
 
     return CRenderTarget::End();
