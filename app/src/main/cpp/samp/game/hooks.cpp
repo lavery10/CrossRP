@@ -1729,13 +1729,18 @@ void CGame__Process_hook()
     static bool once = false;
     if (!once)
     {
+        g_procStep = 23;
         CRenderTarget::Initialise();
 //		CCustomPlateManager::Initialise();
 
         // hide load
+        g_procStep = 24;
         JNIEnv* env = g_pJavaWrapper->GetEnv();
+        g_procStep = 25;
         jclass clazz = env->GetObjectClass(g_pJavaWrapper->activity);
+        g_procStep = 26;
         jmethodID method = env->GetStaticMethodID(clazz, "hideBackGroundSplash", "()V");
+        g_procStep = 27;
         if (method) {
             env->CallStaticVoidMethod(clazz, method);
         } else {
@@ -1745,6 +1750,7 @@ void CGame__Process_hook()
 
         once = true;
     }else{
+        g_procStep = 28;
         CSnapShotWrapper::Process();
     }
 
