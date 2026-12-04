@@ -1520,14 +1520,14 @@ uintptr_t GetTextureFromTXDStore(const char* szTxd, const char* szTexture)
 	return tex;
 
 #else
-    int iTXD = ((int(*)(const char*))(g_libGTASA + 0x005D3EB0 + 1))(szTxd); //FindTxDSlot
+    int iTXD = ((int(*)(const char*))(g_libGTASA + (VER_x32 ? 0x005D3EB0 + 1 : 0x6F8EA0)))(szTxd); //FindTxDSlot
     if (iTXD == -1)
     {
         Log("no txd");
         return 0;
     }
     ((int(*)())(g_libGTASA + (VER_x32 ? 0x005D41D4 + 1 : 0x6F92A8)))(); // pushCurrentTXD
-    ((int(*)(int, int))(g_libGTASA + 0x005D4144 + 1))(iTXD, 0); // setCurrentTXD
+    ((int(*)(int, int))(g_libGTASA + (VER_x32 ? 0x005D4144 + 1 : 0x6f91ec)))(iTXD, 0); // setCurrentTXD
     uintptr_t tex = ((uintptr_t(*)(const char*, const char*))(g_libGTASA + (VER_x32 ? 0x001DBA3C + 1 : 0x2742c8)))(szTexture, 0); // rwTextureRead
     ((int(*)())(g_libGTASA + (VER_x32 ? 0x005D4214 + 1 : 0x6F92D4)))(); // popCurrentTXD
     return tex;

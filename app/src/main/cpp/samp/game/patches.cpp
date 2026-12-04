@@ -321,7 +321,7 @@ void ApplyInGamePatches()
 void readVehiclesAudioSettings()
 {
     char vehicleModel[50];
-    int16_t pIndex = 0;
+    int32_t pIndex = 0;
 
     FILE* pFile;
 
@@ -368,7 +368,7 @@ void readVehiclesAudioSettings()
                &CurrentVehicleAudioProperties.field_14,
                &CurrentVehicleAudioProperties.field_16);
 
-        int result = ((int (*)(const char* thiz, int16_t* a2))(g_libGTASA + 0x00336110 + 1))(vehicleModel, &pIndex);
+        int result = ((int (*)(const char* thiz, int32_t* a2))(g_libGTASA + (VER_x32 ? 0x00336110 + 1 : 0x45c6cc)))(vehicleModel, &pIndex);
         memcpy(&VehicleAudioProperties[pIndex-400], &CurrentVehicleAudioProperties, sizeof(VehicleAudioPropertiesStruct));
 
 

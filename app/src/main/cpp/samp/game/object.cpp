@@ -232,10 +232,10 @@ RwTexture* LoadFromTxdSlot(const char* szSlot, const char* szTexture)
 	if (strncmp(szSlot, "none", 5u))
 	{
 		uintptr_t v10 = ((int (*)(const char*))(g_libGTASA + (VER_x32 ? 0x005D3EB0 + 1 : 0x6F8EA0)))(szSlot);
-		CHook::CallFunction<void>(g_libGTASA + 0x005D41D4 + 1);
-		CHook::CallFunction<void>(g_libGTASA + 0x005D41D4 + 1, v10, 0);
+		CHook::CallFunction<void>(g_libGTASA + (VER_x32 ? 0x005D41D4 + 1 : 0x6f92a8));
+		CHook::CallFunction<void>(g_libGTASA + (VER_x32 ? 0x005D41D4 + 1 : 0x6f92a8), v10, 0);
 		tex = CHook::CallFunction<RwTexture*>(g_libGTASA + (VER_x32 ? 0x001DBA3C + 1 : 0x2742C8), szTexture, 0);
-		CHook::CallFunction<void>(g_libGTASA + 0x005D4214 + 1);
+		CHook::CallFunction<void>(g_libGTASA + (VER_x32 ? 0x005D4214 + 1 : 0x6f92d4));
 	}
 
 	if(!tex && strncmp(szTexture, "none", 5u))
