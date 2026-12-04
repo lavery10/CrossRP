@@ -37,6 +37,7 @@ char *g_pszStorage = nullptr;
 const cryptor::string_encryptor encLib = cryptor::create("libsamp.so", 11);
 
 void CrashLog(const char *fmt, ...);
+extern volatile int g_procStep;
 
 bool g_bIsTestMode = false;
 int h_int;
@@ -340,6 +341,7 @@ static void DumpMaps(ucontext_t* c) {
     CrashLog("ent=%llx modelIdx=%d",
       (unsigned long long)c->uc_mcontext.regs[19],
       (int)*(short*)(c->uc_mcontext.regs[19] + 0x32));
+    CrashLog("procStep=%d", g_procStep);
 #endif
 }
 struct sigaction act_old;

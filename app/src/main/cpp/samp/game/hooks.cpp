@@ -1566,6 +1566,7 @@ void CVehicle__ResetAfterRender_hook(uintptr_t thiz)
 #include "CSnapShotWrapper.h"
 
 void (*CGame__Process)();
+volatile int g_procStep = 0;
 void CGame__Process_hook()
 {
     if(pGame->bIsGameExiting)return;
@@ -1615,12 +1616,16 @@ void CGame__Process_hook()
 
     if ( !CTimer::m_CodePause && !CTimer::m_UserPause )
     {
+        g_procStep = 1;
         ((void (*)()) (g_libGTASA + (VER_x32 ? 0x005C8884 + 1 : 0x6ECCE4)))(); // CSprite2d::SetRecipNearClip();
+        g_procStep = 2;
         ((void (*)()) (g_libGTASA + (VER_x32 ? 0x005C89F8 + 1 : 0x6ecf00)))(); // CSprite2d::InitPerFrame();
+        g_procStep = 3;
         ((void (*)()) (g_libGTASA + (VER_x32 ? 0x005A8A74 + 1 : 0x6cc898)))(); // CFont::InitPerFrame()
 //		((void (*)()) (g_libGTASA + 0x002FEB2C + 1))(); // CCheat::DoCheats();
 //		((void (*)()) (g_libGTASA + 0x003E33C8 + 1))(); // CClock::Update()
 
+        g_procStep = 4;
         ((void (*)()) (g_libGTASA + (VER_x32 ? 0x005CC2E8 + 1 : 0x6F0BD8)))(); // CWeather::Update()
         ((void(*)())(g_libGTASA + (VER_x32 ? 0x0032AED8 + 1 : 0x3f3ad8)))(); // CTheScripts::Process()
         ((void(*)())(g_libGTASA + (VER_x32 ? 0x002D9818 + 1 : 0x39c3d8)))(); // CCollision::Update()
@@ -1638,16 +1643,20 @@ void CGame__Process_hook()
         ((void(*)())(g_libGTASA + (VER_x32 ? 0x0035E4AC + 1 : 0x42CD30)))(); // CSetPieces::Update();
 
         auto gFireManager = (uintptr_t *) (g_libGTASA + (VER_x32 ? 0x00958800 : 0xbc12d8));
+        g_procStep = 5;
         ((void (*)(uintptr_t *)) (g_libGTASA + (VER_x32 ? 0x003F1628 + 1 : 0x4D361C)))(gFireManager); // CFireManager::Update
 
 
         ((void(*)(bool))(g_libGTASA + (VER_x32 ? 0x004CC380 + 1 : 0x5CB5E0)))(false); // CPopulation::Update нужно (
 
+        g_procStep = 6;
         ((void (*)()) (g_libGTASA + (VER_x32 ? 0x005DB8E8 + 1 : 0x700af4)))(); // CWeapon::UpdateWeapons()
         // ((void (*)()) (g_libGTASA + 0x0059EB48 + 1))(); // CClouds::Update()
+        g_procStep = 7;
         ((void (*)()) (g_libGTASA + (VER_x32 ? 0x005A6720 + 1 : 0x6CA130)))(); // CMovingThings::Update();
         ((void(*)())(g_libGTASA + (VER_x32 ? 0x005CBB20 + 1 : 0x6f04cc)))(); // CWaterCannons::Update()
         //((void (*)()) (g_libGTASA + 0x004213FC + 1))(); // CUserDisplay::Process()
+        g_procStep = 8;
         ((void (*)()) (g_libGTASA + (VER_x32 ? 0x00427744 + 1 : 0x50BE40)))(); // CWorld::Process()
 
         if ( !CTimer::bSkipProcessThisFrame )
@@ -1655,16 +1664,21 @@ void CGame__Process_hook()
             // ((void (*)()) (g_libGTASA + 0x0059CFC0 + 1))(); // CBirds::Update()
             //((void (*)()) (g_libGTASA + 0x0031D17C + 1))(); // CPickups::Update()
             CPickups::Update();
+            g_procStep = 9;
             ((void (*)()) (g_libGTASA + (VER_x32 ? 0x005C03E4 + 1 : 0x6E4A7C)))(); // CSpecialFX::Update()
         }
 //		auto g_InterestingEvents = *(uint8_t*)(g_libGTASA + 0x009EF9D8);
 //		if ( *((uint8_t *)&g_InterestingEvents + 0x12C) << 0x1F )
 //			((void (*)(uint8_t*)) (g_libGTASA + 0x004C1EC0 + 1))(&g_InterestingEvents); // CInterestingEvents::ScanForNearbyEntities
 
+        g_procStep = 10;
         ((void (*)()) (g_libGTASA + (VER_x32 ? 0x005B28D8 + 1 : 0x6D6E34)))(); // CPostEffects::Update()
+        g_procStep = 11;
         ((void (*)()) (g_libGTASA + (VER_x32 ? 0x0041EF78 + 1 : 0x502adc)))(); // CTimeCycle::Update()
+        g_procStep = 12;
         ((void (*)()) (g_libGTASA + (VER_x32 ? 0x004CA834 + 1 : 0x5c9c1c)))(); // CPopCycle::Update()
 
+        g_procStep = 13;
         ((void (*)(uintptr_t *)) (g_libGTASA + (VER_x32 ? 0x003DC7D0 + 1 : 0x4BAB78)))(TheCamera); // CCamera::Process()
 
         //((void (*)()) (g_libGTASA + 0x005CF8D0 + 1))(); // CCullZones::Update()
@@ -1673,9 +1687,13 @@ void CGame__Process_hook()
         //((void (*)()) (g_libGTASA + 0x003006C4 + 1))(); // CConversations::Update()
         //((void (*)()) (g_libGTASA + 0x00301B68 + 1))(); // CPedToPlayerConversations::Update()
         //((void (*)()) (g_libGTASA + 0x002E388E + 1))(); // CBridge::Update()
+        g_procStep = 14;
         ((void (*)()) (g_libGTASA + (VER_x32 ? 0x005A3E40 + 1 : 0x6C75E4)))(); // CCoronas::DoSunAndMoon()
+        g_procStep = 15;
         ((void (*)()) (g_libGTASA + (VER_x32 ? 0x005A22C8 + 1 : 0x6c5be0)))(); // CCoronas::Update()
+        g_procStep = 16;
         ((void (*)()) (g_libGTASA + (VER_x32 ? 0x005BD370 + 1 : 0x6e1bc4)))(); // CShadows::UpdatePermanentShadows()
+        g_procStep = 17;
         ((void (*)()) (g_libGTASA + (VER_x32 ? 0x002CA3A4 + 1 : 0x38B6DC)))(); // CCustomBuildingRenderer::Update()
 
         //
@@ -1688,17 +1706,22 @@ void CGame__Process_hook()
 
         auto g_fx = *(uintptr_t *) (g_libGTASA + (VER_x32 ? 0x00820520 : 0xa062a8));
         auto temp = VER_x32 ? (*(uintptr_t*)&TheCamera + 0x8D8) : *(uintptr_t*)((uintptr_t)TheCamera + 0x930);
+        g_procStep = 18;
         ((void (*)(uintptr_t*, uintptr_t, float )) (g_libGTASA + (VER_x32 ? 0x00363DE0 + 1 : 0x433F48)))(VER_x32 ? &g_fx : (uintptr_t*)(g_libGTASA + 0xa062a8), temp, CTimer::ms_fTimeStep / 50.0f); // Fx_c::Update
 
         auto g_breakMan = (uintptr_t *) (g_libGTASA + (VER_x32 ? 0x0099DD14 : 0xc31cf0));
+        g_procStep = 19;
         ((void (*)(uintptr_t*, float )) (g_libGTASA + (VER_x32 ? 0x0045267C + 1 : 0x53AFDC)))(g_breakMan, CTimer::ms_fTimeStep); // BreakManager_c::Update
 
         auto g_procObjMan = (uintptr_t *) (g_libGTASA + (VER_x32 ? 0x009A1F3C : 0xc36618));
+        g_procStep = 20;
         ((void (*)(uintptr_t* )) (g_libGTASA + (VER_x32 ? 0x004571A0 + 1 : 0x54077C)))(g_procObjMan); // ProcObjectMan_c::Update
 
         auto g_waterCreatureMan = (uintptr_t *) (g_libGTASA + (VER_x32 ? 0x00A14350 : 0xcb4540));
+        g_procStep = 21;
         ((void (*)(uintptr_t*, float )) (g_libGTASA + (VER_x32 ? 0x004571A0 + 1 : 0x6b8098)))(g_waterCreatureMan, CTimer::ms_fTimeStep / 50.0f); // WaterCreatureManager_c::Update
 
+        g_procStep = 22;
         ((void (*)()) (g_libGTASA + (VER_x32 ? 0x00596540 + 1 : 0x6bb3a8)))(); // CWaterLevel::PreRenderWater()
     }
 //
