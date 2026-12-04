@@ -74,13 +74,17 @@ CPlayerPed::CPlayerPed(uint8_t bytePlayerNumber, int iSkin, float fX, float fY, 
 	ScriptCommand(&set_actor_money, m_dwGTAId, 0); // ������ ������ ��� ������
 
 	SetModelIndex(iSkin);
+	CrashLog("CTOR smi");
 	ForceTargetRotation(fRotation);
+	CrashLog("CTOR rot");
 	RwMatrix mat;
 	GetMatrix(&mat);
+	CrashLog("CTOR getm");
 	mat.pos.x = fX;
 	mat.pos.y = fY;
 	mat.pos.z = fZ+ 0.15f;
 	SetMatrix(mat);
+	CrashLog("CTOR setm");
 	
 	for (int i = 0; i < MAX_ATTACHED_OBJECTS; i++)
 	{
@@ -88,6 +92,7 @@ CPlayerPed::CPlayerPed(uint8_t bytePlayerNumber, int iSkin, float fX, float fY, 
 	}
 
 	memset(&RemotePlayerKeys[m_bytePlayerNumber], 0, sizeof(PAD_KEYS));
+	CrashLog("CTOR keys");
 
 }
 
