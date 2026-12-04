@@ -226,6 +226,7 @@ bool CEntity::IsAdded()
 }
 
 // 0.3.7
+void CrashLog(const char *fmt, ...);
 bool CEntity::SetModelIndex(unsigned int uiModel)
 {
 	if(!m_pEntity) return false;
@@ -251,13 +252,21 @@ bool CEntity::SetModelIndex(unsigned int uiModel)
 		}
 	}
 
+	CrashLog("SMI m=%u ent=%p vt=%llx",
+	  uiModel, m_pEntity,
+	  (unsigned long long)m_pEntity->vtable);
+	CrashLog("SMI del=%llx set=%llx",
+	  (unsigned long long)*(uintptr_t*)(m_pEntity->vtable + VTOFF(0x24)) - g_libGTASA,
+	  (unsigned long long)*(uintptr_t*)(m_pEntity->vtable + VTOFF(0x18)) - g_libGTASA);
 	// CEntity::DeleteRWObject()
 	(( void (*)(CEntityGta*))(*(void**)(m_pEntity->vtable + VTOFF(0x24))))(m_pEntity);
+	CrashLog("SMI deleted");
 
 	m_pEntity->nModelIndex = uiModel;
 
 	// CEntity::SetModelIndex()
 	(( void (*)(CEntityGta*, unsigned int))(*(void**)(m_pEntity->vtable + VTOFF(0x18))))(m_pEntity, uiModel);
+	CrashLog("SMI done");
 
 	return true;
 }
