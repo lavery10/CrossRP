@@ -1,8 +1,8 @@
 #pragma once
 
 #include <deque>
-#include "multiplayer/vendor/raknet/BitStream.h"
-#include "multiplayer/vendor/raknet/RakClient.h"
+#include "vendor/raknet/BitStream.h"
+#include "vendor/raknet/RakClient.h"
 
 #include "include/SPSCQueue.h"
 
