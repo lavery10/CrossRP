@@ -53,7 +53,7 @@ public class LoadGameActivity extends AppCompatActivity {
 
     private static final String CACHE_URL = "https://github.com/lavery10/Cross-RP-tex/releases/download/cache/gamecache.zip";
     private static final String CACHE_ZIP_PATH = Environment.getExternalStorageDirectory() + "/Android/data/com.bkuzn.game/gamecache.zip";
-    private static final String EXTRACT_DIR = Environment.getExternalStorageDirectory() + "/Android/data/com.bkuzn.game/";
+    private static final String EXTRACT_DIR = Environment.getExternalStorageDirectory() + "/Android/data/com.bkuzn.game/files/";
     private static final String VERSION_DIR = Environment.getExternalStorageDirectory() + "/Android/data/com.bkuzn.game/files/";
     private static final String VERSION_FILE = VERSION_DIR + "version.txt";
     private static final String VERSION = "ver: 1.0.0";
