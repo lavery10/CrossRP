@@ -29,9 +29,9 @@
 #include "config.h"
 #endif
 
-#include "pitch.h"
-#include "kiss_fft.h"
-#include "mdct.h"
+#include "../pitch.h"
+#include "../kiss_fft.h"
+#include "../mdct.h"
 
 #if defined(OPUS_HAVE_RTCD)
 

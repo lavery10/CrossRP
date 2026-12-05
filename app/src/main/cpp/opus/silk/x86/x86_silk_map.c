@@ -29,17 +29,17 @@
 #include "config.h"
 #endif
 
-#include "celt/x86/x86cpu.h"
-#include "structs.h"
-#include "SigProc_FIX.h"
-#include "pitch.h"
+#include "../../celt/x86/x86cpu.h"
+#include "../structs.h"
+#include "../SigProc_FIX.h"
+#include "../../celt/pitch.h"
 #include "main.h"
 
 #if defined(OPUS_HAVE_RTCD) && !defined(OPUS_X86_PRESUME_SSE4_1)
 
 #if defined(FIXED_POINT)
 
-#include "fixed/main_FIX.h"
+#include "../fixed/main_FIX.h"
 
 opus_int64 (*const SILK_INNER_PROD16_IMPL[ OPUS_ARCHMASK + 1 ] )(
     const opus_int16 *inVec1,

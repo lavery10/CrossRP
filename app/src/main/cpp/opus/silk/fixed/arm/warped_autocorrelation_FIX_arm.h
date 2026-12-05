@@ -28,7 +28,7 @@ POSSIBILITY OF SUCH DAMAGE.
 #ifndef SILK_WARPED_AUTOCORRELATION_FIX_ARM_H
 # define SILK_WARPED_AUTOCORRELATION_FIX_ARM_H
 
-# include "celt/arm/armcpu.h"
+# include "../../../celt/arm/armcpu.h"
 
 # if defined(FIXED_POINT)
 

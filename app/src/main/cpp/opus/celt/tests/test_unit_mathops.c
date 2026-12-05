@@ -36,8 +36,8 @@
 
 #include <stdio.h>
 #include <math.h>
-#include "mathops.h"
-#include "bands.h"
+#include "../mathops.h"
+#include "../bands.h"
 
 #ifdef FIXED_POINT
 #define WORD "%d"

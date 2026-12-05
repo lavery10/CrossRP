@@ -4,7 +4,6 @@ buildscript {
         google()
         mavenCentral()
         gradlePluginPortal()
-        maven { url 'https://artifacts.applovin.com/android' }
     }
     dependencies {
         classpath 'com.android.tools.build:gradle:8.2.1'
@@ -22,7 +21,6 @@ allprojects {
         mavenCentral()
         gradlePluginPortal()
         maven { url 'https://jitpack.io' }
-        maven { url 'https://mint.splunk.com/gradle/'}
         maven { url "https://oss.sonatype.org/content/repositories/snapshots/" }
     }
 }

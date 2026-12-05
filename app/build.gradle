@@ -7,16 +7,8 @@ plugins {
 android {
     signingConfigs {
         ver_debug {
-            storeFile file('bkuzn.jks')
-            storePassword 'bkuzn228'
-            keyAlias 'bkuzn0'
-            keyPassword 'bkuzn228'
         }
         ver_release {
-            storeFile file('bkuzn.jks')
-            storePassword 'bkuzn228'
-            keyAlias 'bkuzn0'
-            keyPassword 'bkuzn228'
         }
     }
 
@@ -26,7 +18,6 @@ android {
         ver_debug {
             dimension "version"
             versionNameSuffix "-ver_debug"
-            signingConfig signingConfigs.ver_debug
 
             buildConfigField("boolean", "IS_DEBUG", "true")
             buildConfigField("String", "FLAVOR_NAME", "\"ver_debug\"")
@@ -39,7 +30,6 @@ android {
 
         ver_release {
             dimension "version"
-            signingConfig signingConfigs.ver_release
 
             buildConfigField("boolean", "IS_DEBUG", "false")
             buildConfigField("String", "FLAVOR_NAME", "\"ver_release\"")

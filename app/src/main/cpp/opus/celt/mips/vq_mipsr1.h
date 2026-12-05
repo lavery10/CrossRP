@@ -33,8 +33,8 @@
 #include "config.h"
 #endif
 
-#include "mathops.h"
-#include "arch.h"
+#include "../mathops.h"
+#include "../arch.h"
 
 #define OVERRIDE_vq_exp_rotation1
 static void exp_rotation1(celt_norm *X, int len, int stride, opus_val16 c, opus_val16 s)

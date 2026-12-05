@@ -32,7 +32,7 @@
 #include <math.h>
 #include "opus_types.h"
 #include "opus_defines.h"
-#include "arch.h"
+#include "../celt/arch.h"
 #include "tansig_table.h"
 #include "mlp.h"
 

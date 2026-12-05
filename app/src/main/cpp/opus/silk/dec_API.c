@@ -30,8 +30,8 @@ POSSIBILITY OF SUCH DAMAGE.
 #endif
 #include "API.h"
 #include "main.h"
-#include "stack_alloc.h"
-#include "os_support.h"
+#include "../celt/stack_alloc.h"
+#include "../celt/os_support.h"
 
 /************************/
 /* Decoder Super Struct */

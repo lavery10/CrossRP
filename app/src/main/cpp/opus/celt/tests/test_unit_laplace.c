@@ -32,13 +32,13 @@
 #include <stdio.h>
 #include <stdlib.h>
 #define CELT_C
-#include "laplace.h"
-#include "stack_alloc.h"
+#include "../laplace.h"
+#include "../stack_alloc.h"
 
-#include "entenc.c"
-#include "entdec.c"
-#include "entcode.c"
-#include "laplace.c"
+#include "../entenc.c"
+#include "../entdec.c"
+#include "../entcode.c"
+#include "../laplace.c"
 
 #define DATA_SIZE 40000
 

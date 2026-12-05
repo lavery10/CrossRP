@@ -31,10 +31,10 @@
 
 #include <stdio.h>
 
-#include "stack_alloc.h"
-#include "kiss_fft.h"
-#include "mathops.h"
-#include "modes.h"
+#include "../stack_alloc.h"
+#include "../kiss_fft.h"
+#include "../mathops.h"
+#include "../modes.h"
 
 #ifndef M_PI
 #define M_PI 3.141592653

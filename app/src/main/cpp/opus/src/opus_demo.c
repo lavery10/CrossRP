@@ -35,7 +35,7 @@
 #include <math.h>
 #include <string.h>
 #include "opus.h"
-#include "debug.h"
+#include "../silk/debug.h"
 #include "opus_types.h"
 #include "opus_private.h"
 #include "opus_multistream.h"

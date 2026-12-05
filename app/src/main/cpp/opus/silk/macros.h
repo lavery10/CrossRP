@@ -34,7 +34,7 @@ POSSIBILITY OF SUCH DAMAGE.
 
 #include "opus_types.h"
 #include "opus_defines.h"
-#include "arch.h"
+#include "../celt/arch.h"
 
 /* This is an OPUS_INLINE header file for general platform. */
 
@@ -108,7 +108,7 @@ POSSIBILITY OF SUCH DAMAGE.
 #include "mips/macros_mipsr1.h"
 #endif
 
-#include "ecintrin.h"
+#include "../celt/ecintrin.h"
 #ifndef OVERRIDE_silk_CLZ16
 static OPUS_INLINE opus_int32 silk_CLZ16(opus_int16 in16)
 {

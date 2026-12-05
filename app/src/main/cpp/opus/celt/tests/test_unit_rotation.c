@@ -35,9 +35,9 @@
 
 #include <stdio.h>
 #include <stdlib.h>
-#include "vq.h"
-#include "bands.h"
-#include "stack_alloc.h"
+#include "../vq.h"
+#include "../bands.h"
+#include "../stack_alloc.h"
 #include <math.h>
 
 

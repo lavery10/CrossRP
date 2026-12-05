@@ -33,13 +33,13 @@
 #include <stdlib.h>
 #include <stdint.h>
 #include <string.h>
-#include "float_cast.h"
+#include "../celt/float_cast.h"
 #include "opus.h"
 #include "test_opus_common.h"
 #include "opus_projection.h"
-#include "mathops.h"
+#include "../celt/mathops.h"
 #include "../src/mapping_matrix.h"
-#include "mathops.h"
+#include "../celt/mathops.h"
 
 #define BUFFER_SIZE 960
 #define MAX_DATA_BYTES 32768
