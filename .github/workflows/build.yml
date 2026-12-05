@@ -57,6 +57,14 @@ jobs:
 
       - name: Build release APK
         run: gradle :app:assembleVer_release --no-daemon --stacktrace
+      - name: Publish APK to release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: apk-latest
+          name: Latest APK
+          prerelease: true
+          files: app/build/outputs/apk/**/*.apk
+
 
 
       - name: Save generated keystore (первый запуск)
